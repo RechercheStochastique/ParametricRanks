@@ -1,0 +1,321 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{dutchcal}
+\usepackage{graphicx}
+\usepackage{hhline}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+%\usepackage{subfig}
+\usepackage{mathrsfs}
+%\usepackage{xfrac}
+\usepackage[toc,page]{appendix}
+\usepackage{booktabs}
+\graphicspath{ {/mnt/D/Denys/VSCode/Images/} }
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\usepackage{pgfplots}
+\usepackage{url}
+\usepackage{csquotes}
+%\usepackage{unicode-math}
+
+\providecommand{\keywords}[1]
+{
+  \small	
+  \textbf{\textit{Keywords---}} #1
+}
+
+\pgfplotsset{width=10cm,compat=1.9}
+
+% We will externalize the figures
+\usepgfplotslibrary{external}
+%\tikzexternalize
+
+\hyphenation{classi-fi-ca-tion}
+\hyphenation{diffe-rent}
+\begin{document}
+
+\title{Pseudo nonparametric test of hypothesis using ranks}
+
+\author{Denys Gagnon}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+We propose a method, based on ranks to perform hypothesis testing of factorial models with more than one factor.
+\end{abstract}
+
+\keywords{Factorial model, ANOVA, ranks, nonparametric, parameter estimation, hypothesis testing.}
+
+\tableofcontents
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+ANOVA is arguably one of the greatest ahivement in the theory of statistics. One of the main reason for this success is the natural way that variance is
+decomposed into the effect of the factors and the remaining variance left once the impact of model is removed. The formula make sense event before 
+probabilities are considered. As a matter of fact, one could argue that the ANOVA table can be explained and justified almost entirely without considering 
+probabilities. These are only needed at the end to compute the p-value, providing a maximum value over which there is a agreement that the null
+hypothesis should be rejected. The assumption of a normally distributed independant random noise with constant variance is only needed then to 
+provide a limit that makes sense.
+
+Issues with ANOVA are well known since it has been studied extensively in the past to validate, or not, its power. One of the main weakness is itslack of 
+robustness raising concerns about the p-value for small samples or with random errors having distribution very dissimilar to the Gauss-Laplace equation.
+The introduction of rank based tests of hypothesis was mainly drived by the need to find an alternative not suffering the same shortcommings. 
+Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruscal-Wallis statistics
+has remained the limits so far given that the behaviour of the ranks when comparing two or more groups not having the exact same distribution is 
+complex and very dependant of these distributions.
+
+In this paper we propose a partial solution to this limitation. The approach we take is to assume a certain form for the distribution of the ranks 
+when the populations being compared are not the same. This will allow us to design a testing methodology which, we hope, will make as much sense to 
+the potential users as the ANOVA does. The assumption on the ranks distribution will be used to compute reasonnable limit of hypothesis
+rejection (p-value). We argue that the p-value obtained by our method are no more arbitrary than for ANOVA and provide a reasonnable robust alternative 
+to the dtanard Fisher distribution used in ANOVA.
+
+In section 1 we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
+an estimation of the unique parameter characterizing this distribution. In section two we then use this model to provide the estimation of the joint 
+distribution of four populations of a $2 \times 2$ factorial model with an example. We determine the rejection region of the null hypothesis of now interaction 
+effect in the model. In section three we generalize this approach of $2 \times J$ and an $I \times J$ experiments with examples. Section four present some 
+Monte Carlo simulations comparing the power of the proposed approach under different conditions.
+
+\section{Comparing two populations with ranks}
+Assume that we want to perform a statistical comparison of two populations using ranks. It is not assumed that the observations made on the first population 
+have the same distribution as those of the second population. Also, assume that we have $N_1$ obeservations from the first group and $N_2$ observation
+from the second. Instead of performing statistical analysis on the measurements, these are ranked. Population 1 and 2 will then have $N_1$ ranks between 1 
+and $N_1+N_2$ with no ties. We can restrict ourselves to the analysis of the ranks of population 2.
+
+There are $M=\binom{N_1+N_2}{N_2}$ ways to observe the ranks of the $N_2$ observations of group 2 when compared to all $N_1+N_2$ observations of 
+the two groups. Each possibility is called a ``configuration''. Let $c_i$ with $i=1,\ldots,M$ be all the configurations with $c_1$ being the configuration where all
+$N_2$ observations of group 2 have the lowest ranks $1,\ldots,N_2$, so all observations of the first group have the highest ranks: $N_2+1,\ldots,N_1+N_2$. 
+We call configuration $c_1$ the ``origin'' and define the distance between the origin and any other configuration $c_i$ by the number of permutation of the ranks
+with the first group are needed in order to move from $c_1$ to $c_i$. This distance is equal to the sum of ranks of $c_i$ minus the sum of ranks of the origin. Also, 
+we define $c_M$ to be the maximal configuration where the $N_2$ observations of group 2 have the maximum value.
+
+ \[
+ l(C_i, c_1) = l(c_i)= W(c_i)-W(c_1) \; i=1,\ldots,M
+ \]
+where function $W$ is the sum of ranks (Wilcoxon statistic). The minimum value of $l$ is zero and occurs only for $c_1$, i.e. $l(c_1)=0$. The maximum value of $l$ is 
+for configuration $c_M$. In this case $l(c_M)=N_1N_2$. Similarly, there is only one configuration at a distance equal to 1 and only one
+configuration at distance $N_1N_2-1$. But for other values there may be several configurations being at the same distance from the origin. Let $t_d$
+be the number of configurations at distance $d$ from the origin and $\mathcal{c}_d$ the set of all these configurations. We then have $N1N_2$ sets
+$\mathcal{c}_0,\ldots,\mathcal{c}_{N_1N_2}$, and $\sum_{d=0}^{N_1N_2} t_d = M$
+
+In the standard setup of a Wilcoxon rank sum test, it is assume that, under the null hypotesis, all configurations have an equal probability and 
+therefore that all set $\mathcal{c}_d$ have a probability of $P(\mathcal{c}_d)=t_d/M$. The probability of the configurations is unknown under the 
+alternative distribution but it is assumed that the rank sum will be more likely to have high or low values. One of the major advantage of the
+ranks sum test is that the level is exact as long as the distribution of the $N_1$ observations is the same as the distribution of the $N_2$ observations
+of the other group; no matter what the distribution is. The other main advantage is its robustness given the very general assumption made on the 
+statistical distributions under the null hypothesis and the fact that ranks are not affected by outliers.
+
+\subsection{Low shifted distributions} 
+We will make an additional assumption in this paper on the distribution of the ranks under the alternative hypothesis that the the distribution 
+of both groups are different. In that regard we propose a viewpoint that is not perfectly ``nonparametric'' but rather ``quasi nonparametric''. Namely, 
+we assume that the probability of a given configuration is related to its distance from the origin:
+ \[
+ P_l(c_i)=\frac{{(1-\alpha)}^{d_l(c_i)}}{k}
+ \]
+Where $k$ is the normalising constant so that the sum of probabilities equal to unity. 
+ 
+In other words, the farther a cofiguration is from the origin, the less likely it is to happen, unless $\alpha=0$, in which case we are back to the 
+null hypothesis. Now suppose that observations are made and the distance $L$ from the origin of the rank configuration of the second population is measured. 
+ \begin{equation}\label{lowshiftprob}
+ P_l(L=d;\alpha)=\frac{t_d/M {(1-\alpha)}^d}{K}
+\end{equation}
+where 
+ \[
+ K = \sum_{i=0}^{N_1N_2} t_i/M {(1-\alpha)}^i
+ \]
+and $\sum_{i=0}^{N_1N_2} t_i = M$.
+
+
+When $\alpha=0$, then $L$ is a random variable having the same distribution than the Wilcoxon rank sum minus $N_2(N_2+1)/2$. Therefore:
+\[
+E(L; \alpha=0) = 
+\]
+and
+\[
+V(L; \alpha=0) = 
+\]
+Furthermore $L$ has an asymptotical normal distribution:
+\[
+ \lim_{N_2 \to \infty} P\left(\sqrt{N_2}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\alpha = 0
+\]
+If $\alpha > 0$ then the distribution progressively shifts to the lower values as can be seen in figure~\ref{fig:histogram}.
+
+We defer to section~\ref{sect:simulations} for a validation of this model and its representativeness of real cases.
+
+We now look at $P_l(L=d;\alpha)$ as a function of $\alpha$ and seek the maximum likelyhood if a given configuration set $\mathcal{c}_d$ is observed. 
+So, to simplify notation, let $g(\alpha)= P_l(\mathcal{c}_d;\alpha)$. The derivative of $g(\alpha)$ with respect to $\alpha$ is given by:
+ \[
+ \begin{aligned}
+ g'(\alpha) = & 
+ \frac{t_d }{MK^2} \left[-d (1-\alpha)^{d-1}\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\alpha)}^i + (1-\alpha)^d \sum_{i=0}^{N_1N_2} i t_i (1-\alpha)^{i-1} \right] \\
+  = &\frac{ t_d (1-\alpha)^{d-1}}{MK^2} \left[-d\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\alpha)}^i + (1-\alpha) \sum_{i=0}^{N_1N_2} i \frac{t_i}{M} (1-\alpha)^{i-1} \right]\\
+  = &\frac{t_d(1-\alpha)^d }{MK^2} \left[ \sum_{i=0}^{N_1N_2} \frac{t_i}{M}(i -d) (1-\alpha)^{i} 
+   \right]
+ \end{aligned}
+ \]
+The parameter $\alpha$ favors ranks with lower values, we may speak of a ``shift to the lowest values''. It is unknown but may be estimated by the maximum likelihood value given an observed configuration in set $\mathcal{c}_d$. This makes
+sense if the likelyhood function has such a maximum. 
+
+We have, for $d<N_1N_2/2$
+\begin{equation}
+\label{gprime}
+\begin{aligned}
+g'(0) =& \frac{t_d}{MK^2} \left[\sum_{i=0}^{N_1N_2} \frac{t_i}{M}(i-d) \right] \\
+	= & \frac{t_d}{MK^2} 
+		\left[ 
+			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d) + \sum_{i=d}^{N_1N_2-d}  \frac{t_i}{M}(i-d) + \sum_{i=N_1N_2-d+1}^{N_1N_2}\frac{t_i}{M}(i-d)
+		\right]  \\
+		 \mbox{substituting }& \mbox{$j=N_1N_2-i$ in the third sum,} \\
+       = & \frac{t_d}{MK^2} 
+       		\left[
+       			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d) + \sum_{i=d}^{N_1N_2-d}  \frac{t_i}{M}(i-d) + \sum_{j=d-1}^{0}\frac{t_{N_1N_2-j}}{M}(N_1N_2-j-d) 
+       		\right] \\
+       		 \mbox{since } & \mbox{$t_i = t_{N_1N_2-i}$ for all $i < N_1N_2/2$ we can combine the first and third sum} \\
+	= &  \frac{t_d}{MK^2}
+		\left[
+       			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d+N_2N_2-i-d) + \sum_{i=d}^{N_1N_2-d}  \frac{t_i}{M}(i-d)  
+       		\right] \\
+	= &  \frac{t_d}{MK^2}
+		\left[
+       			\sum_{i=0}^{d-1} \frac{t_i}{M}(N_2N_2-2d) + \sum_{i=d}^{N_1N_2-d}  \frac{t_i}{M}(i-d)  
+       		\right] \\
+\end{aligned}
+\end{equation}
+From the last line of~\ref{gprime} we see that both sums are positive. In contrast, using the same decomposition and substitution for the case
+$d> N_1N_2/2$ we can see that $g'(0)<0$ and that $g'(0)=0$ for $d=N_1N_2/2$ in the case that $N_1N_2$ is even. 
+
+So, we have:
+ \begin{enumerate}
+    \item $g(\alpha) = > 0  \forall \alpha \in [0, 1]$
+    \item $g(0) = t_d/M > 0$ since $K=1$ when $\alpha=0$
+    \item $\lim_{\alpha \to 1}g(\alpha) = 0$ for $d>0$
+    \item $g'(0)  > 0$  when  $d<N_1N_2/2$
+ \end{enumerate}
+We can conclude that there is at least one maximum for the function $g(\alpha)$ when  $d<N_1N_2/2$.
+
+Let $h(\alpha) = 1/g(\alpha)$. Then $h(0)= M/t_d$, has at least a minimum and increases limitless as $\alpha$ aproches 1. We shall look at the root(s) of $h$ instead of $g$.
+\[
+h'(\hat{\alpha)} = \frac{-1}{t_d} \sum_{i=0}^{N_1N_2} (i-d) t_i (1-\hat{\alpha})^{i-d-1}
+\]
+We can see that $h'(0) < 0$ and $h(\alpha)$ increases unboudedsly as $\alpha$ aproaches 1 so it must equal 0 at least once.
+Now,
+\[
+h''(\alpha) =  \frac{1}{t_d} \sum_{i=0}^{N_1N_2} (i-d)(i-d-1) t_i (1-\hat{\alpha})^{i-d-2}
+\]
+But the product $(i-d)(i-d-1)$ is never negative so $h''(\alpha) > 0 \forall \alpha \in [0,1]$. This mean that $h$ has only one minimum and hence that $g$ has only 
+one maximum. Let $\hat{\alpha(d)}$ be the value maximizing $g(\alpha)$ when configuration distance $d$ is observed and is inferior to $N_1N_2/2$. 
+We have therefore defined an estimator of $\alpha$, provided that $L<N_1N_2/2$. For $L>N_1N_2/2$ we will esimate $\alpha$ to be equal to 0 since 
+we are seeing a shift to higher values rather than toward the origin.
+
+\begin{equation}\label{alphahat}
+\hat{\alpha(d)} = 
+	\begin{cases} 
+		&\mbox{value of  $\alpha$ maximising $P(L=d; \alpha)$ if $d<N_1N_2/2$ } \\
+		&\mbox{0 otherwise}
+	\end{cases}
+\end{equation}
+Since there is only a finite number of possible distances, ranging from 0 to $N_1N_2$, there are only that same
+number of possible values for $\hat{\alpha(d)}$. These can be calculated once and for all for a given pair $N_1$ and $N_2$. Ascan be see in table XXX, 
+for some of the 144 possible values of $L$ we ha provided the maximum likelyhood estimator. 
+
+For a given, but unknown, value of $\alpha$ it is therefor possible to compute the expected value  and the variance of our estimator by:
+\[
+E(\hat{\alpha}) = \sum_{d=0}^{N_1N_2} \hat{\alpha(d)} \frac{t_d/M {(1-\alpha)}^d}{K}
+\]
+and
+\[
+V(\hat{\alpha}) = \sum_{d=0}^{N_1N_2} \big(\hat{\alpha(d)} - E(\hat{\alpha}) \big)^2 \frac{t_d/M {(1-\alpha)}^d}{K}
+\]
+
+\subsection{High shifted distributions and combining} 
+The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. Instead of measuring the distance from $c_1$ we measure it from $c_{N_1N_2}$, which becomes our new origin.
+In this case the parameter $\beta$ will play de same role as $\alpha$ but in the opposit direction: $H$ is the number of
+permutation of ranks needed to go from the configuration $c_{N_0N_1}$ to the observed configuration. 
+Probabilities have the same form, except for the index:
+ \begin{equation}\label{{highshiftprob}}
+P(H=h;\beta)=\frac{t_d/M {(1-\beta)}^h}{K}
+ \end{equation}
+ The value of $K$ is exactly the same as for the low shift case given the symetry of the $t_i$s. And the resonning made above to get a maximum likelyhood
+ estimator is identical. We therefore have define
+\begin{equation}\label{betahat}
+\hat{\beta(d)} = 
+	\begin{cases} 
+		&\mbox{value of  $\beta$ maximising $P(H=h; \beta)$ if $d>N_1N_2/2$ } \\
+		&\mbox{0 otherwise}
+	\end{cases}
+\end{equation}
+
+So, when comparing two populations using ranks and distance the first thing to check is whether the distance d of the observed ranks is less when 
+calculated from $c_1$ or $c_{N_1N_2}$ and pick either $\hat{\alpha(d)}$ or $\hat{\beta(d)} $ accordingly and use the appropriate probability distribution.
+
+% Finally both estimator can be combined into by setting:
+% \[
+% \begin{aligned}
+% & l = (d(c_1, c)\mbox{ and } h=d(c_{N_1N_2}, c)\\
+% & d = \max(l,h) \\
+% & \hat{\gamma} = \max (\hat{\alpha(l)}, \hat{\beta(h)}) \\
+% &\mathbf{I} = \begin{cases}  1 &\mbox{if } \hat{\alpha} > \hat{\beta} \\ 0 &\mbox{otherwise }\end{cases}
+% \end{aligned}
+% \]
+% and the probability is given by
+% \[
+% P(d) = \frac{t_i}{M} (1-\alpha)^{\mathbf{I}d}(1-\beta)^{(1-\mathbf{I})d}
+% \]
+
+\subsection{Fitting the model with distributions simulations}\label{sect:simulations}
+The models presented above has been, so far, assumed to be representative of real situations. We now look at the distribution of ranks when comparing
+two populations with know distributions using Monte Carlo simulation. 
+
+Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
+values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
+distance. Using the estimators probosed above, we estimated the $\alpha$ parameter that would best fit the histogram. 
+A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by~\ref{lowshiftprob} would math the observed 
+distribution observed with the simulation.
+
+
+\section{The case $2 \times 2$}
+Given the setup of the previous section, we can now address the problem of an experiment with two factors with each two possible values. In a standard ANOVA setup the following model is used:
+ \[
+ E(X_{ijn}) = \mu + \_mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \;\;i=1,2\mbox{ and }j=1,2
+ \]
+with $mu_1 + \mu_2 = 0$, $\mu_{11}+\mu_{12}+\mu{21}+\mu{22} = 0$ and where $\epsilon{ijn}$ are independant random variables with a normal distribution of null mean 
+and constant variance $\sigma$.
+
+The first step is to validate that there is no statistically significant interaction factor, that is: $\mu_{11}=\mu_{12}=\mu{21}=\mu{22} = 0$. If that is the case, then
+a standard Wilcoxon rank sum test would be feasible to test the effect of either factors. However, this can't be done until the interaction effect is removed. So far
+no ranks based methods has been proposed. The closest to it is the so-called ``rank transform'' which amount to replacing the observed values by their global ranks 
+and preforming an standard ANOVA analysis on the result. This approach has the advantage of being robust and leverge the intuitive wisdom of the ANOVA theory.
+
+Testing the hypothesis of no interacting effect is equivalent to say that comparing the observation with treatment combination (1,1) compared with those
+having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that $[\alpha, \beta ]$ should be the same regardless of the value of the first factor.
+
+For treatment 1 of factor 1 we compute the distances $L_1$ and $H_1$ of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with $L_2$ and $H_2$. The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
+
+ The maximum likelyhood ratio test can be done with a common estimetion of $[\alpha, \beta ]$ regardless of the value of factor 1 versus the likelyhood
+when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelyhoods
+
+\begin{figure}
+\centering
+  \includegraphics[totalheight=8cm]{histograms.jpg}
+  \caption{Histograms for different values of $\epsilon$}
+  \label{fig:histogram}
+\end{figure}
+
+\begin{figure}
+\centering
+  \includegraphics[totalheight=8cm]{likelyhood.jpg}
+  \caption{likelyhood function for different values of $l$}
+  \label{fig:likelyhood}
+\end{figure}
+
+\newpage
+\bibliography{ReferencesDenys}{}
+\bibliographystyle{unsrt}
+\end{document}
