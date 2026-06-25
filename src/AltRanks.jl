@@ -7,6 +7,7 @@ using DataFrames
 using Plots
 using Optim
 using Latexify
+using LaTeXStrings
 using Distributions
 using StatsBase
 
@@ -29,17 +30,17 @@ end
 
 export MWdistribution
 function MWdistribution(lambda::Float64, distances_vect::Vector{Integer}, rel_freq::Vector{Float64}, low::Bool)::Vector{Float64}
-	max = maximum(distances_vect[1])
+	max = maximum(distances_vect)
 	rel_freq2 = zeros(Float64, size(rel_freq)[1])
 	K = 0.0
 	if low== true
-		for i in 1:size(distances_vect[1])[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^distances_vect[1][i]
+		for i in 1:size(distances_vect)[1]
+			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^distances_vect[i]
 			K += rel_freq2[i]
 		end
 	else
-		for i in 1:size(distances_vect[1])[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances_vect[1][i])
+		for i in 1:size(distances_vect)[1]
+			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances_vect[i])
 			K += rel_freq2[i]
 		end
 	end
@@ -48,19 +49,15 @@ function MWdistribution(lambda::Float64, distances_vect::Vector{Integer}, rel_fr
 end
 
 function MWdistribution(lambda::Float64, frequencies::NamedVector, low::Bool)::Vector{Float64}
-	println("ici-1")
 	distances_vect = names(frequencies)
 	freq = collect(frequencies)
 	rel_freq = zeros(Float64, size(freq)[1])
 	total = sum(freq)
 	rel_freq = freq ./ total
-	println("ici0")
 	if lambda == 0.0
-		println("ici1")
 		return(rel_freq)
 	end
-	println("ici2")
-	return(MWdistribution(lambda, distances_vect, rel_freq, low))
+	return(MWdistribution(lambda, distances_vect[1], rel_freq, low))
 end
 
 function MWdistribution(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::Vector{Float64}
@@ -203,13 +200,53 @@ println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
 
 lambda = res.minimizer
 
-distribution1 = Normal(0,1)
-distribution2 = Normal(-1.5,1)
-simulLabel = string(distribution1) * " vs " * string(distribution2) * ", N1=" * string(N1) * " N2=" * string(N2)
+#
+# Ici on va générer des échantionns de distributions normale avec des moyennes différentes et 
+# calculer la distance moyenne pour estimer le lambda moyen.
+# Ultimement il serait préférable de calculer la lambda moyen des distances. On verra...
+#
+N1 = 11
+N2 = 13
+low = true
+mu1 = 0.0
+sigma1 = 1.0
+mu2 = -1.5
+sigma2 = 1.0
+distribution1 = Normal(mu1,sigma1)
+distribution2 = Normal(mu2,sigma2)
+simulLabel = "μ1=" * string(mu1) * " σ1=" * string(sigma1) * "\nμ2=" * string(mu2) * " σ2=" * string(sigma2) * "\nN1=" * string(N1) * ", N2=" * string(N2)
+tutu = "\$μ_1=0.0\\;σ_1=1.0\$\n\$μ_2=-1.5\\;σ_2=1.0\$\n\$N_1=11\\;,N_2=13\$" # Alternative à travailler
 Taillesimul = 10000
+simuleranks = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
+#
+# option 1 on prend la distance moyenne et on estime lambda
+#
+distancemoy = Integer(round(sum(simuleranks)/size(simuleranks)[1]))
+lambda = 0.0
+res = optimize(lambda -> MWdistribution(lambda, frequencies, distancemoy, true), 0.0, 1.0) # MWdistribution(lambda, frequencies, true, distance)
+println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
+lambda = res.minimizer
+#
+# option 2 on estime lambda pour chaque distance obtenue et on en fait la moyenne.
+#
+lambdas = Vector{Float64}(undef, size(simuleranks)[1])
+for i in [1:size(simuleranks)[1]]
+	lambda = 0.0
+	res = optimize(lambda -> MWdistribution(lambda, frequencies, simuleranks[i], true), 0.0, 1.0) # MWdistribution(lambda, frequencies, true, distance)
+	lambdas[i] = res.minimizer
+end
+lambda = Integer(round(sum(lambdas)/size(lambdas)[1]))
 
+FreqD = freqtable(simuleranks)
+FreqDcol = collect(FreqD)
+Distances = range(0, size(FreqDcol)[1])
 FreqRelD = FreqD./sum(FreqD)
-graphique = histogram(FreqD, label = simulLabel, xlims=(0, N1*N2))
+graphique = bar(Distances, FreqDcol, label = simulLabel, xlims=(0, N1*N2))
+
+frequencies = twopopulations(N1, N2)
+theorique = MWdistribution(0.2, frequencies, true)
+theorique2 = theorique .* Taillesimul
+bar!(StrDistances, theorique2, label="λ=0.2", xlims=[0,143])
 =#
 
 end # module AltRanks
