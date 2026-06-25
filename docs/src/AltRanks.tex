@@ -280,6 +280,21 @@ A $\chi$-square goodnes of fit was then applied to see how far the fitted shifte
 distribution observed with the simulation.
 
 
+\subsection{Comparing the model with simulations}\label{simulations}
+Now having a method to estimate the true parameter $\lambda$ we can roughly asses if the model presented above does come close to situations when 
+populations of two different distributions are ranked. For instance, we can compare a sample from a normal distribution with $\mu=0$ and $\sigma=1$ ($N(0,1)
+$), and a population  with $\mu < 0$. 
+
+We first generate a large number $S$ of samples of size $N1$ from the first distribution and a samples of size $N2$ from the second and ranks the observations at 
+each iteration. From each iteration $i$ in the simulation we compute $d_i$ which allows us to get $\hat{\lambda_{d_i}}$. Taking the mean of these estimates 
+$\bar{\lambda} = \sum_i \hat{\lambda_{d_i}}/S$ , it ispossible to compute the distribution of $D$ using this value. The resulting distribution should not be too 
+far from the observed distribution of $d_1,\ldots,d_S$. This comparison can be done graphically be plotting the observed cumulative distribution of the $d_i$s 
+against the cumulative distribution with $\bar{\lambda}$.
+
+Another option to a simple graphical display is a $\chi^2$ goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
+pretend that the fit should be exact, but rather, that it should not be too far.
+
+
 \section{The case $2 \times 2$}
 Given the setup of the previous section, we can now address the problem of an experiment with two factors with each two possible values. In a standard ANOVA setup the following model is used:
  \[
