@@ -4,4 +4,5 @@
 likelihood
 wilcoxon
 shiftedwilcoxon
+simulranks
 ```
