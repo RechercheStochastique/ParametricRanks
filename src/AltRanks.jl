@@ -10,9 +10,17 @@ using Latexify
 using LaTeXStrings
 using Distributions
 using StatsBase
+using Documenter
 
-export twopopulations
-function twopopulations(N1::Integer, N2::Integer)::NamedVector
+export wilcoxon
+"""
+	function wilcoxon(N1::Integer, N2::Integer)
+
+Will generate the frequency distribution of a standard Wilcoxon distribution with sample sizes N1 and N2.
+
+Return the result in a NamedTable
+"""
+function wilcoxon(N1::Integer, N2::Integer)::NamedVector
 	iter_combi = CoolLexCombinations(N1+N2,N2)
 	vect_combi = collect(iter_combi);
 	vect_distance = zeros(Integer, size(vect_combi));
@@ -27,8 +35,19 @@ function twopopulations(N1::Integer, N2::Integer)::NamedVector
 	return(freq_distance)
 end
 
-export MWdistribution
-function MWdistribution(lambda::Float64, rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
+export shiftedwilcoxon
+"""
+	shiftedwilcoxon(lambda::Float64, rel_freq::NamedArrays.NamedVector{Float64}, low::Bool)
+
+Generate the distribution of the shifted Wilcoxon distribution using the distribution of the standard wilcoxon.
+
+	shiftedwilcoxon(lambda::Float64, N1::Integer, N2::Integer, low::Bool)
+Generate the distribution of the shifted Wilcoxon distribution using the sample sizes needed to generate a standard Wilcoxon
+
+	shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)
+Provides the value of the shifted Wilcoxon distribution for a specific distance.
+"""
+function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
 	rel_freq2 = copy(rel_freq)
 	distances = names(rel_freq2)[1]
 	max = maximum(distances)
@@ -48,64 +67,59 @@ function MWdistribution(lambda::Float64, rel_freq::NamedVector{Float64}, low::Bo
 	return(rel_freq2)
 end
 
-function MWdistribution(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::NamedVector
-	rel_freq = prop(twopopulations(N1, N2))
+function shiftedwilcoxon(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::NamedVector
+	rel_freq = prop(wilcoxon(N1, N2))
 	if lambda == 0.0
 		return(rel_freq)
 	end
-	return(MWdistribution(lambda, rel_freq, low))
+	return(shiftedwilcoxon(lambda, rel_freq, low))
 end
 
-function MWdistribution(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)
-	rel_freq2 = MWdistribution(lambda, rel_freq, low)
+function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
+	rel_freq2 = shiftedwilcoxon(lambda, rel_freq, low)
 	return(rel_freq2[distance+1])
 end
 
-"""
-Attention, il faut envoyer la distribution non shiftéée ici
-"""
 export likelihood
-function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step, low)  #rel_freq::NamedVector{Float64}, distance::Integer, nb_step, low)
-	rel_freq = MWdistribution(0.0, N1, N2, low::Bool) # on calcule la distribution de base, non shiftée
+"""
+	function likelihood(rel_freq::NamedVector{Float64}, distance::Integer, nb_step::Integer, low::Bool)
+
+Returns two vectors using the Wilcoxon distribution.
+	
+	function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Integer, low::Bool)
+
+Returns two vectors using the sample sizes needed to build the Wilcoxon distribution. This method is slower than the method
+using directly the Wilcoxon distribution. It should be avoided if it needs to be used repeatidely with the same sample sizes
+In this case the Wilcoxon distribution should be generated using the function twodistribution and fed into the
+first version of the likelihood function.
+"""
+function likelihood(rel_freq::NamedVector{Float64}, distance::Integer, nb_step::Integer, low::Bool)
 	increment = 10.0/Float64(nb_step-1)
 	likelihood = zeros(Float64, nb_step)
 	lambda = zeros(Float64, nb_step)
 	i = 1
 	for step in -10:increment:0
 		lambda[i] = exp(step)
-		rel_freq2 = MWdistribution(lambda[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
+		rel_freq2 = shiftedwilcoxon(lambda[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
 		likelihood[i] = rel_freq2[distance+1]
 		i += 1
 	end
 	return(lambda, likelihood)
 end
-#=
-function likelihood(frequencies::NamedVector, distance::Integer, nb_step, low)
-	distances_vect = names(frequencies)
-	freq = collect(frequencies)
-	rel_freq = zeros(Float64, size(freq)[1])
-	total = sum(freq)
-	rel_freq = freq ./ total
-	likelihood = zeros(Float64, nb_step) 
-	lambda = zeros(Float64, nb_step)
-	step = 10.0/Float64(nb_step-1)
-	i = 1
-	for step in -10:step:0
-		lambda[i] = exp(step)
-		rel_freq2 = MWdistribution(distances_vect, rel_freq, lambda[i], low)
-		likelihood[i] = rel_freq2[distance]
-		i += 1
-	end
-	return(lambda, rel_freq2)
+
+function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Integer, low::Bool)
+	rel_freq = shiftedwilcoxon(0.0, N1, N2, low) # on calcule la distribution de Wilcoxon non shiftée
+	lambda, likelihood = likelihood(rel_freq, distance, nb_step, low)
+	return(lambda, likelihood)
 end
-=#
+
 export lambdahat
 function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer, low)::Float64
 	lambdahat = 0.0
 	lower = [0.0]
 	upper = [1.0]
 	initial_x = [0.0]
-	res = optimize(lambdahat -> MWdistribution(lambdahat, frequencies, distance, low), 0.0, 1.0) 
+	res = optimize(lambdahat -> shiftedwilcoxon(lambdahat, frequencies, distance, low), 0.0, 1.0) 
 #	println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
 
 	return(res.minimizer)
@@ -118,7 +132,7 @@ function lambdahat(frequencies::NamedVector, low=true)::NamedVector{Float64}
 	for distance in 1:size(frequencies)[1]
 		lambdahat = 0.0
 		println("ici1")
-		res = optimize(lambdahat -> MWdistribution(lambdahat, frequencies, distance, low), 0.0, 1.0) 
+		res = optimize(lambdahat -> shiftedwilcoxon(lambdahat, frequencies, distance, low), 0.0, 1.0) 
 		lambdahatvect[i] = res.minimizer
 		println(res.minimizer)
 	end
@@ -128,7 +142,7 @@ function lambdahat(frequencies::NamedVector, low=true)::NamedVector{Float64}
 end
 
 function lambdahat(N1::Integer, N2::Integer, low=true)::NamedVector{Float64}
-	frequencies = twopopulations(N1, N2)
+	frequencies = wilcoxon(N1, N2)
 	return(lambdahat(frequencies, low))
 end
 
@@ -155,11 +169,11 @@ end
 #
 N1 = 5
 N2 = 7
-frequencies = twopopulations(N1, N2)
+frequencies = wilcoxon(N1, N2)
 StrDistances = string.(names(frequencies)[1])
 graphe_histo = bar()
 for lambda in [0.0, 0.1, 0.2, 0.3]
-	distance_vect, distribution = MWdistribution(lambda, frequencies, true)
+	distance_vect, distribution = shiftedwilcoxon(lambda, frequencies, true)
 	etiquette = "α = " * string(lambda)
 	graphe_histo = bar!(StrDistances, distribution, label=etiquette, xlim=(0,N1*N2))
 end
@@ -186,7 +200,7 @@ distance=11
 lower = [0.0]
 upper = [1.0]
 initial_x = [0.0]
-res = optimize(lambda -> MWdistribution(lambda, frequencies, distance, true), 0.0, 1.0) # MWdistribution(lambda, frequencies, true, distance)
+res = optimize(lambda -> shiftedwilcoxon(lambda, frequencies, distance, true), 0.0, 1.0) # shiftedwilcoxon(lambda, frequencies, true, distance)
 println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
 
 lambda = res.minimizer
@@ -214,7 +228,7 @@ simuleranks = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
 #
 distancemoy = Integer(round(sum(simuleranks)/size(simuleranks)[1]))
 lambda = 0.0
-res = optimize(lambda -> MWdistribution(lambda, frequencies, distancemoy, true), 0.0, 1.0) # MWdistribution(lambda, frequencies, true, distance)
+res = optimize(lambda -> shiftedwilcoxon(lambda, frequencies, distancemoy, true), 0.0, 1.0) # shiftedwilcoxon(lambda, frequencies, true, distance)
 println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
 lambda = res.minimizer
 #
@@ -223,7 +237,7 @@ lambda = res.minimizer
 lambdas = Vector{Float64}(undef, size(simuleranks)[1])
 for i in [1:size(simuleranks)[1]]
 	lambda = 0.0
-	res = optimize(lambda -> MWdistribution(lambda, frequencies, simuleranks[i], true), 0.0, 1.0) # MWdistribution(lambda, frequencies, true, distance)
+	res = optimize(lambda -> shiftedwilcoxon(lambda, frequencies, simuleranks[i], true), 0.0, 1.0) # shiftedwilcoxon(lambda, frequencies, true, distance)
 	lambdas[i] = res.minimizer
 end
 lambda = Integer(round(sum(lambdas)/size(lambdas)[1]))
@@ -234,8 +248,8 @@ Distances = range(0, size(FreqDcol)[1])
 FreqRelD = FreqD./sum(FreqD)
 graphique = bar(Distances, FreqDcol, label = simulLabel, xlims=(0, N1*N2))
 
-frequencies = twopopulations(N1, N2)
-theorique = MWdistribution(0.2, frequencies, true)
+frequencies = wilcoxon(N1, N2)
+theorique = shiftedwilcoxon(0.2, frequencies, true)
 theorique2 = theorique .* Taillesimul
 StrDistances = string.(names(frequencies)[1])
 bar!(StrDistances, theorique2, label="λ=0.2", xlims=[0,N1*N2])
