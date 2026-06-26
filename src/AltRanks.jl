@@ -17,7 +17,6 @@ function twopopulations(N1::Integer, N2::Integer)::NamedVector
 	vect_combi = collect(iter_combi);
 	vect_distance = zeros(Integer, size(vect_combi));
 	min = Integer(N2*(N2+1)/2)
-	max = Integer(N1*N2)
 	i = 1
 	for item in vect_combi
 		vect_distance[i] = sum(item) - min
@@ -29,18 +28,19 @@ function twopopulations(N1::Integer, N2::Integer)::NamedVector
 end
 
 export MWdistribution
-function MWdistribution(lambda::Float64, distances_vect::Vector{Integer}, rel_freq::Vector{Float64}, low::Bool)::Vector{Float64}
-	max = maximum(distances_vect)
-	rel_freq2 = zeros(Float64, size(rel_freq)[1])
+function MWdistribution(lambda::Float64, rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
+	rel_freq2 = copy(rel_freq)
+	distances = names(rel_freq2)[1]
+	max = maximum(distances)
 	K = 0.0
 	if low== true
-		for i in 1:size(distances_vect)[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^distances_vect[i]
+		for i in 1:size(rel_freq2)[1]
+			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^distances[i]
 			K += rel_freq2[i]
 		end
 	else
 		for i in 1:size(distances_vect)[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances_vect[i])
+			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances[i])
 			K += rel_freq2[i]
 		end
 	end
@@ -48,44 +48,39 @@ function MWdistribution(lambda::Float64, distances_vect::Vector{Integer}, rel_fr
 	return(rel_freq2)
 end
 
-function MWdistribution(lambda::Float64, frequencies::NamedVector, low::Bool)::Vector{Float64}
-	distances_vect = names(frequencies)
-	freq = collect(frequencies)
-	rel_freq = zeros(Float64, size(freq)[1])
-	total = sum(freq)
-	rel_freq = freq ./ total
+function MWdistribution(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::NamedVector
+	rel_freq = prop(twopopulations(N1, N2))
 	if lambda == 0.0
 		return(rel_freq)
 	end
-	return(MWdistribution(lambda, distances_vect[1], rel_freq, low))
+	return(MWdistribution(lambda, rel_freq, low))
 end
 
-function MWdistribution(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::Vector{Float64}
-	freq_distance = twopopulations(N1, N2)
-	return(MWdistribution(lambda, freq_distance, low))
+function MWdistribution(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)
+	rel_freq2 = MWdistribution(lambda, rel_freq, low)
+	return(rel_freq2[distance+1])
 end
 
-function MWdistribution(lambda::Float64, frequencies::NamedVector, distance::Integer, low::Bool)
-	rel_freq = MWdistribution(lambda, frequencies, low)
-	return(rel_freq[distance+1])
-end
-
+"""
+Attention, il faut envoyer la distribution non shiftéée ici
+"""
 export likelihood
-function likelihood(distances_vect::Vector{Integer}, rel_freq::Vector{Float64}, distance::Integer, nb_step=100, low=true) 
-	likelihood = zeros(Float64, nb_step) 
+function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step, low)  #rel_freq::NamedVector{Float64}, distance::Integer, nb_step, low)
+	rel_freq = MWdistribution(0.0, N1, N2, low::Bool) # on calcule la distribution de base, non shiftée
+	increment = 10.0/Float64(nb_step-1)
+	likelihood = zeros(Float64, nb_step)
 	lambda = zeros(Float64, nb_step)
-	step = 10.0/Float64(nb_step-1)
 	i = 1
-	for step in -10:step:0
+	for step in -10:increment:0
 		lambda[i] = exp(step)
-		rel_freq2 = MWdistribution(lambda[i], distances_vect, rel_freq, true)
-		likelihood[i] = rel_freq2[distance]
+		rel_freq2 = MWdistribution(lambda[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
+		likelihood[i] = rel_freq2[distance+1]
 		i += 1
 	end
-	return(lambda, rel_freq2)
+	return(lambda, likelihood)
 end
-
-function likelihood(frequencies::NamedVector, distance::Integer, nb_step=100, low=true)
+#=
+function likelihood(frequencies::NamedVector, distance::Integer, nb_step, low)
 	distances_vect = names(frequencies)
 	freq = collect(frequencies)
 	rel_freq = zeros(Float64, size(freq)[1])
@@ -97,17 +92,16 @@ function likelihood(frequencies::NamedVector, distance::Integer, nb_step=100, lo
 	i = 1
 	for step in -10:step:0
 		lambda[i] = exp(step)
-		rel_freq2 = MWdistribution(distances_vect, rel_freq, lambda[i], true)
+		rel_freq2 = MWdistribution(distances_vect, rel_freq, lambda[i], low)
 		likelihood[i] = rel_freq2[distance]
 		i += 1
 	end
 	return(lambda, rel_freq2)
 end
-
+=#
 export lambdahat
-function lambdahat(frequencies::NamedVector, distance::Integer, low=true)::Float64
+function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer, low)::Float64
 	lambdahat = 0.0
-	distance=11
 	lower = [0.0]
 	upper = [1.0]
 	initial_x = [0.0]
@@ -123,9 +117,6 @@ function lambdahat(frequencies::NamedVector, low=true)::NamedVector{Float64}
 	println("size(frequencies)[1] = ", size(frequencies)[1])
 	for distance in 1:size(frequencies)[1]
 		lambdahat = 0.0
-		#lower = [0.0]
-		#upper = [1.0]
-		#initial_x = [0.0]
 		println("ici1")
 		res = optimize(lambdahat -> MWdistribution(lambdahat, frequencies, distance, low), 0.0, 1.0) 
 		lambdahatvect[i] = res.minimizer
@@ -246,7 +237,8 @@ graphique = bar(Distances, FreqDcol, label = simulLabel, xlims=(0, N1*N2))
 frequencies = twopopulations(N1, N2)
 theorique = MWdistribution(0.2, frequencies, true)
 theorique2 = theorique .* Taillesimul
-bar!(StrDistances, theorique2, label="λ=0.2", xlims=[0,143])
+StrDistances = string.(names(frequencies)[1])
+bar!(StrDistances, theorique2, label="λ=0.2", xlims=[0,N1*N2])
 =#
 
 end # module AltRanks
