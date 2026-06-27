@@ -3,7 +3,6 @@ module AltRanks
 using Combinatorics
 using NamedArrays
 using FreqTables
-using DataFrames
 using Plots
 using Optim
 using Latexify
@@ -18,7 +17,13 @@ export wilcoxon
 
 Will generate the frequency distribution of a standard Wilcoxon distribution with sample sizes N1 and N2.
 
-Return the result in a NamedTable
+Usage:
+```
+julia> freqW = wilcoxon(N1,N2) # to get the absolute frequencies of the distances
+julia> rel_freqW = prop(freqW) # to get the distribution (summing to 1)
+```
+
+Returns the result in a NamedTable
 """
 function wilcoxon(N1::Integer, N2::Integer)::NamedVector
 	iter_combi = CoolLexCombinations(N1+N2,N2)
@@ -86,6 +91,15 @@ function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distan
 	return(rel_freq2[distance+1])
 end
 
+export jointshiftedwilcoxon
+function jointshiftedwilcoxon(lambda::Float64, rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
+	rel_freq1s = shiftedwilcoxon(lambda, rel_freq1, low)
+	rel_freq2s = shiftedwilcoxon(lambda, rel_freq2, low)
+	joint = rel_freq1s[distance+1]*rel_freq2s[distance+1]
+	return(joint)
+end
+
+
 export likelihood
 """
 	function likelihood(rel_freq::NamedVector{Float64}, distance::Integer, nb_step::Integer, low::Bool)
@@ -130,35 +144,67 @@ function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Intege
 end
 
 export lambdahat
+"""
+	function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)
+
+Function to compute the maximum likelihood estimator of the shift parameter ``\\lambda`` given that "distance" is the observed value of the 
+distance of the ranks of population 2 from the origin.
+
+Usage: In this example we have to populations of size 11 and 13 and we observe a distance of '30' for poipulation 2. We estimate
+lambda and compute the value of the probability of '30' with this estimated parameter.
+```
+julia> rel_freq = prop(wilcoxon(11,13))
+julia> distance = 30	# Say, we have a distance of '30' for the observations of population 2 and we want to estimate the shift parameter lambda
+julia> lambdahat = lambdahat(rel_freq, distance, true)	# This is the maximum likelihood estimator
+julia> likelihat = shiftedwilcoxon(lambdahat, rel_freq, distance, true) # This is the probability of the observation if lambda  equals lambdahat
+```
+
+	function lambdahat(N1::Integer, N2::Integer, low::Bool)
+
+Same as previous, except that you don't need to generate the wilcoxon distribution, it will be done for you.
+
+	function lambdahat(rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
+
+Function to compute the maximum likelihood estimator for all possible observed distance from 0 to ``N1N2/2``.
+
+Usage:
+```
+julia> rel_freq = prop(wilcoxon(11,13))
+julia> lambdahatlist = lambdahat(rel_freq)
+julia> bar(collect(lambdahatlist), label=L"N_1=11, N_2=13", title="Values of " * L"\\hat{\\lambda}")
+julia> latexexport = [names(lambdahatlist)[1] collect(lambdahatlist)]
+julia> latexify(latexexport, env=:tabular)
+```
+"""
 function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
 	lambdahat = 0.0
-	lower = [0.0]
-	upper = [1.0]
-	initial_x = [0.0]
 	res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
-#	println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
-
 	return(res.minimizer)
 end
 
-function lambdahat(rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
-	lambdahatvect = zeros(Float64, size(rel_freq)[1])
-	lambdahatvect[1] = 1.0
-	#println("size(rel_freq)[1] = ", size(rel_freq)[1])
-	for distance in 1:size(rel_freq)[1]
+function lambdahat(rel_freq::NamedVector{Float64})::NamedVector{Float64}
+	halfsize = Integer(trunc((size(rel_freq)[1]/2)))
+	lambdahatvect = zeros(Float64, halfsize)
+	low = true
+	for distance in 0:halfsize-1
 		lambdahat = 0.0
 		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
-		lambdahatvect[i] = res.minimizer
-		println(distance, " ", res.minimizer)
+		lambdahatvect[distance+1] = res.minimizer
 	end
-	n = NamedArray(lambdahatvect, ( names(frequencies)[1] ,))
-	setdimnames(n, ["Distance"])
-	return(n)
+	lambdahats = NamedArray(lambdahatvect, ( names(rel_freq)[1][1:size(lambdahatvect)[1]] ,))
+	setdimnames!(lambdahats, ["Distance"])
+	return(lambdahats)
 end
 
-function lambdahat(N1::Integer, N2::Integer, low=true)::NamedVector{Float64}
-	frequencies = wilcoxon(N1, N2)
-	return(lambdahat(frequencies, low))
+function lambdahat(N1::Integer, N2::Integer, low::Bool)::NamedVector{Float64}
+	rel_freq = prop(wilcoxon(N1, N2))
+	return(lambdahat(rel_freq, low))
+end
+
+function lambdahat(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
+	lambdahat = 0.0
+	res = optimize(lambdahat -> -jointshiftedwilcoxon(lambdahat, rel_freq1, rel_freq2, distance, low), 0.0, 1.0) 
+	return(res.minimizer)
 end
 
 export simulranks
