@@ -1,15 +1,6 @@
 module AltRanks
 
-using Combinatorics
-using NamedArrays
-using FreqTables
-using Plots
-using Optim
-using Latexify
-using LaTeXStrings
-using Distributions
-using StatsBase
-using Documenter
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter
 
 export wilcoxon
 """
@@ -99,6 +90,8 @@ Function that returns the product of the likelihoods from two different shifted 
 but with the same lambda. It is used primarily to find the joint maximum likelihood estimator under the hylpothesis that both 
 sample (with different sizes) have the same shift parameter. The function is fed into an optimising mechanism such as 
 in the Optim package.
+
+	function jointshiftedwilcoxon(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer,	nb_step::Integer, low::Bool)
 """
 function jointshiftedwilcoxon(lambda::Float64, rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, 
 		distance1::Integer, distance2::Integer, low::Bool)::Float64
@@ -108,6 +101,23 @@ function jointshiftedwilcoxon(lambda::Float64, rel_freq1::NamedVector{Float64}, 
 	return(joint)
 end
 
+function jointshiftedwilcoxon(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer,	nb_step::Integer,
+			low::Bool)
+	increment = 10.0/Float64(nb_step-1)
+	likelihoods = zeros(Float64, nb_step)
+	lambdas = zeros(Float64, nb_step)
+	i = 1
+	for step in -10:increment:0
+		lambdas[i] = exp(step)
+		rel_freqtmp = shiftedwilcoxon(lambdas[i], rel_freq1, low) 
+		temp1 = rel_freqtmp[distance1+1]
+		rel_freqtmp = shiftedwilcoxon(lambdas[i], rel_freq2, low) 
+		temp2 = rel_freqtmp[distance2+1]
+		likelihoods[i] = temp1 * temp2
+		i += 1
+	end
+	return(lambdas, likelihoods)
+end
 
 export likelihood
 """
