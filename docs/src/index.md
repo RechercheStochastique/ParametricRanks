@@ -11,6 +11,7 @@ wilcoxon
 shiftedwilcoxon
 simulranks
 lambdahat
+jointshiftedwilcoxon
 ```
 
 ## Index
