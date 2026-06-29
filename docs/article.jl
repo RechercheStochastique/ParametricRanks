@@ -1,0 +1,49 @@
+using AltRanks
+
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter
+
+N11 = 11
+N12 = 13
+N21 = 12
+N22 = 14
+wilcox1 = wilcoxon(N11,N12)
+wilcox2 = wilcoxon(N21,N22)
+freq_relW1 = prop(wilcox1)
+freq_relW2 = prop(wilcox2)
+
+freq_relSW1 = shiftedwilcoxon(0.1, freq_relW1, true)
+freq_relSW2 = shiftedwilcoxon(0.2, freq_relW1, true)
+freq_relSW3 = shiftedwilcoxon(0.3, freq_relW1, true)
+Distances1 = names(freq_relW1)[1]
+bar(Distances1, collect(freq_relSW3), label=L"\lambda=0.3", xlabel="Distance", ylabel="Probability", xlims=[0, N11*N12])
+bar!(Distances1, collect(freq_relSW2), label=L"\lambda=0.2", xlims=[0, N11*N12])
+bar!(Distances1, collect(freq_relSW1), label=L"\lambda=0.1", xlims=[0, N11*N12])
+bar!(Distances1, collect(freq_relW1), label=L"\lambda=0.0", xlims=[0, N11*N12])
+savefig("docs\\src\\images\\Shiftedwilcoxondistributions.png")
+
+nb_step = 500
+distance = 10
+lambdas, likelihoods = likelihood(freq_relW1, distance, nb_step)
+likelilabel = "Distance = 10"
+plot(lambdas, likelihoods, label=likelilabel, xlim=[0.0, 0.70])
+distance = 20
+lambdas, likelihoods = likelihood(freq_relW1, distance, nb_step)
+likelilabel = "Distance = 20"
+plot!(lambdas, likelihoods, label=likelilabel)
+distance = 30
+lambdas, likelihoods = likelihood(freq_relW1, distance, nb_step)
+likelilabel = "Distance = 30"
+plot!(lambdas, likelihoods, label=likelilabel)
+distance = 50
+lambdas, likelihoods = likelihood(freq_relW1, distance, nb_step)
+likelilabel = "Distance = 50"
+plot!(lambdas, likelihoods, label=likelilabel)
+savefig("docs\\src\\images\\likelihoodlambdabydistance.png")
+
+lambda = 0.2
+distance1 = Integer(trunc(lambda*N11*N12))-10
+distance2 = Integer(trunc(lambda*N21*N22))+30
+low = true
+lambdas, likelihoods = jointshiftedwilcoxon(freq_relW1, freq_relW2, distance1, distance2, nb_step, low)
+labelcommon = "D_1=" * string(distance1) * "," * "D_2=" * string(distance2)
+plot(lambdas, likelihoods, label=latexstring(labelcommon))
