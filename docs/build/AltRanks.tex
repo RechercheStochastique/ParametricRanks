@@ -14,7 +14,7 @@
 %\usepackage{xfrac}
 \usepackage[toc,page]{appendix}
 \usepackage{booktabs}
-\graphicspath{ {/mnt/D/Denys/VSCode/Images/} }
+\graphicspath{ {./images/} }
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
 \usepackage{pgfplots}
@@ -75,7 +75,7 @@ In this paper we propose a partial solution to this limitation. The approach we 
 when the populations being compared are not the same. This will allow us to design a testing methodology which, we hope, will make as much sense to 
 the potential users as the ANOVA does. The assumption on the ranks distribution will be used to compute reasonnable limit of hypothesis
 rejection (p-value). We argue that the p-value obtained by our method are no more arbitrary than for ANOVA and provide a reasonnable robust alternative 
-to the dtanard Fisher distribution used in ANOVA.
+to the stadnard Fisher distribution.
 
 In section 1 we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
 an estimation of the unique parameter characterizing this distribution. In section two we then use this model to provide the estimation of the joint 
@@ -117,51 +117,104 @@ We will make an additional assumption in this paper on the distribution of the r
 of both groups are different. In that regard we propose a viewpoint that is not perfectly ``nonparametric'' but rather ``quasi nonparametric''. Namely, 
 we assume that the probability of a given configuration is related to its distance from the origin:
  \[
- P_l(c_i)=\frac{{(1-\alpha)}^{d_l(c_i)}}{k}
+ P_l(c_i)=\frac{{(1-\lambda)}^{d_l(c_i)}}{k}
  \]
 Where $k$ is the normalising constant so that the sum of probabilities equal to unity. 
  
-In other words, the farther a cofiguration is from the origin, the less likely it is to happen, unless $\alpha=0$, in which case we are back to the 
+In other words, the farther a cofiguration is from the origin, the less likely it is to happen, unless $\lambda=0$, in which case we are back to the 
 null hypothesis. Now suppose that observations are made and the distance $L$ from the origin of the rank configuration of the second population is measured. 
- \begin{equation}\label{lowshiftprob}
- P_l(L=d;\alpha)=\frac{t_d/M {(1-\alpha)}^d}{K}
+ \begin{equation}\label{eq.lowshiftprob}
+ P_l(L=d;\lambda)=\frac{t_d/M {(1-\lambda)}^d}{K}
 \end{equation}
 where 
  \[
- K = \sum_{i=0}^{N_1N_2} t_i/M {(1-\alpha)}^i
+ K = \sum_{i=0}^{N_1N_2} t_i/M {(1-\lambda)}^i
  \]
 and $\sum_{i=0}^{N_1N_2} t_i = M$.
 
-
-When $\alpha=0$, then $L$ is a random variable having the same distribution than the Wilcoxon rank sum minus $N_2(N_2+1)/2$. Therefore:
+The probability generating function for the Mann-Whitney statistic~\cite{DiBucchianico} is given by:
+\begin{equation}
+\sum_{k=0}^{mn}P\big(M_{m,n}=k\big)q^k = \frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}= 
+\frac{\binom{n}{m}_q}{\binom{m+n}{n}}
+\end{equation}\label{eq.generating}
+where
 \[
-E(L; \alpha=0) = 
+{(a;b)}_n = (1-a)(1-ab)\cdots(1-ab^{n-1})
 \]
 and
 \[
-V(L; \alpha=0) = 
+\binom{n}{m}_q = \frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
+\]
+is the Gaussian binomial coefficient.
+
+Replacing $q$ in~\ref{eq.generating} by $(1-\lambda)$ and simplifying, we have 
+${(1-\lambda;1-\lambda)}_n=\prod_{i=1}^n(1-{(1-\lambda)}^i)$. So,
+\begin{equation}
+f(\lambda) = \sum_{k=0}^{mn}P\big(M_{m,n}=k\big){(1-\lambda)}^k = 
+\frac{1}{\binom{m+n}{n}}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^n(1-{(1-\lambda)}^i)\prod_{i=1}^m(1-{(1-\lambda)}^i)} = K
+\label{eq.fdelambda}
+\end{equation}
+Hence, probability generating function of the WMW distribution $f(\lambda)$, gives the value of the normaliszing constant $K$ 
+in equation~\ref{eq.lowshiftprob}.
+
+\[
+E(L; \lambda) = \sum_{k=0}^{nm}k\,\frac{P\big(M_{m,n}=k\big)}{K}{(1-\lambda)}^k = \frac{(1-\lambda)}{K} \frac{df(\lambda)}{d\lambda}
+= \frac{(1-\lambda)}{f(\lambda)} \frac{df(\lambda)}{d\lambda}
+\]
+
+Since
+\[
+\log\big( f(\lambda) \big) = \log \left( {\binom{n+m}{n}}^{-1} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
+\sum_{i=0}^{n}\log \big(  1-{(1-\lambda)}^i \big) - \sum_{i=0}^{m}\log \big(  1-{(1-\lambda)}^i \big)
+\]
+we have
+\begin{equation}
+\frac{d \log \big( f(\lambda) \big)}{d\lambda} = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{{(1-\lambda)}^{i}} \right) -
+\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{{(1-\lambda)}^{i}} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{{(1-\lambda)}^{i}} \right)
+\label{eq.derivlogfdelambda}
+\end{equation}
+So,
+\[
+E(L; \lambda) = (1-\lambda) \frac{df(\lambda)}{d\lambda} = (1-\lambda) f(\lambda) \frac{d \log \big( f(\lambda) \big)}{d\lambda}
+\]
+where $f(\lambda)$ is given by equation~\ref{eq.fdelambda} and $d \log \big( f(\lambda) \big)/d\lambda$ by equation~\ref{eq.derivlogfdelambda}
+and
+\[
+V(L; \lambda=0) = 
 \]
 Furthermore $L$ has an asymptotical normal distribution:
 \[
- \lim_{N_2 \to \infty} P\left(\sqrt{N_2}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\alpha = 0
+ \lim_{N_2 \to \infty} P\left(\sqrt{N_2}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\lambda = 0
 \]
-If $\alpha > 0$ then the distribution progressively shifts to the lower values as can be seen in figure~\ref{fig:histogram}.
+If $\lambda > 0$ then the distribution progressively shifts to the lower values as can be seen in figure~\ref{fig:histogram}.
 
-We defer to section~\ref{sect:simulations} for a validation of this model and its representativeness of real cases.
+\begin{figure}
+\centering
+\includegraphics[totalheight=8cm]{Shiftedwilcoxondistributions.png}
+\caption{Histograms for different values of $\epsilon$}\label{fig:histogram}
+\end{figure}
 
-We now look at $P_l(L=d;\alpha)$ as a function of $\alpha$ and seek the maximum likelyhood if a given configuration set $\mathcal{c}_d$ is observed. 
-So, to simplify notation, let $g(\alpha)= P_l(\mathcal{c}_d;\alpha)$. The derivative of $g(\alpha)$ with respect to $\alpha$ is given by:
+We defer to section~(\ref{sect:simulations}) for a validation of this model and its representativeness of real cases.
+
+We now look at $P_l(L=d;\lambda)$ as a function of $\lambda$ and seek the maximum likelyhood if a given configuration set $\mathcal{c}_d$ is observed. 
+So, to simplify notation, let $g(\lambda)= P_l(\mathcal{c}_d;\lambda)$. The derivative of $g(\lambda)$ with respect to $\lambda$ is given by:
  \[
  \begin{aligned}
- g'(\alpha) = & 
- \frac{t_d }{MK^2} \left[-d (1-\alpha)^{d-1}\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\alpha)}^i + (1-\alpha)^d \sum_{i=0}^{N_1N_2} i t_i (1-\alpha)^{i-1} \right] \\
-  = &\frac{ t_d (1-\alpha)^{d-1}}{MK^2} \left[-d\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\alpha)}^i + (1-\alpha) \sum_{i=0}^{N_1N_2} i \frac{t_i}{M} (1-\alpha)^{i-1} \right]\\
-  = &\frac{t_d(1-\alpha)^d }{MK^2} \left[ \sum_{i=0}^{N_1N_2} \frac{t_i}{M}(i -d) (1-\alpha)^{i} 
+ g'(\lambda) = & 
+ \frac{t_d }{MK^2} \left[-d {(1-\lambda)}^{d-1}\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\lambda)}^i + {(1-\lambda)}^d \sum_{i=0}^{N_1N_2} i t_i {(1-\lambda)}^{i-1} \right] \\
+  = &\frac{ t_d {(1-\lambda)}^{d-1}}{MK^2} \left[-d\sum_{i=0}^{N_1N_2} \frac{t_i}{M} {(1-\lambda)}^i + (1-\lambda) \sum_{i=0}^{N_1N_2} i \frac{t_i}{M} {(1-\lambda)}^{i-1} \right]\\
+  = &\frac{t_d{(1-\lambda)}^d }{MK^2} \left[ \sum_{i=0}^{N_1N_2} \frac{t_i}{M}(i -d) {(1-\lambda)}^{i} 
    \right]
  \end{aligned}
  \]
-The parameter $\alpha$ favors ranks with lower values, we may speak of a ``shift to the lowest values''. It is unknown but may be estimated by the maximum likelihood value given an observed configuration in set $\mathcal{c}_d$. This makes
+The parameter $\lambda$ favors ranks with lower values, we may speak of a ``shift to the lowest values''. It is unknown but may be estimated by the maximum likelihood value given an observed configuration in set $\mathcal{c}_d$. This makes
 sense if the likelyhood function has such a maximum. 
+
+\begin{figure}
+\centering
+\includegraphics[totalheight=8cm]{likelihoodlambdabydistance.png}
+\caption{likelyhood function for different values of $l$}\label{fig:likelyhood}
+\end{figure}
 
 We have, for $d<N_1N_2/2$
 \begin{equation}
@@ -193,50 +246,50 @@ $d> N_1N_2/2$ we can see that $g'(0)<0$ and that $g'(0)=0$ for $d=N_1N_2/2$ in t
 
 So, we have:
  \begin{enumerate}
-    \item $g(\alpha) = > 0  \forall \alpha \in [0, 1]$
-    \item $g(0) = t_d/M > 0$ since $K=1$ when $\alpha=0$
-    \item $\lim_{\alpha \to 1}g(\alpha) = 0$ for $d>0$
+    \item $g(\lambda) = > 0  \forall \lambda \in [0, 1]$
+    \item $g(0) = t_d/M > 0$ since $K=1$ when $\lambda=0$
+    \item $\lim_{\lambda \to 1}g(\lambda) = 0$ for $d>0$
     \item $g'(0)  > 0$  when  $d<N_1N_2/2$
  \end{enumerate}
-We can conclude that there is at least one maximum for the function $g(\alpha)$ when  $d<N_1N_2/2$.
+We can conclude that there is at least one maximum for the function $g(\lambda)$ when  $d<N_1N_2/2$.
 
-Let $h(\alpha) = 1/g(\alpha)$. Then $h(0)= M/t_d$, has at least a minimum and increases limitless as $\alpha$ aproches 1. We shall look at the root(s) of $h$ instead of $g$.
+Let $h(\lambda) = 1/g(\lambda)$. Then $h(0)= M/t_d$, has at least a minimum and increases limitless as $\lambda$ aproches 1. We shall look at the roots of $h$ instead of $g$.
 \[
-h'(\hat{\alpha)} = \frac{-1}{t_d} \sum_{i=0}^{N_1N_2} (i-d) t_i (1-\hat{\alpha})^{i-d-1}
+h'(\hat{\lambda}) = \frac{-1}{t_d} \sum_{i=0}^{N_1N_2} (i-d) t_i {(1-\hat{\lambda})}^{i-d-1}
 \]
-We can see that $h'(0) < 0$ and $h(\alpha)$ increases unboudedsly as $\alpha$ aproaches 1 so it must equal 0 at least once.
+We can see that $h'(0) < 0$ and $h(\lambda)$ increases unboudedsly as $\lambda$ aproaches 1 so it must equal 0 at least once.
 Now,
 \[
-h''(\alpha) =  \frac{1}{t_d} \sum_{i=0}^{N_1N_2} (i-d)(i-d-1) t_i (1-\hat{\alpha})^{i-d-2}
+h''(\lambda) =  \frac{1}{t_d} \sum_{i=0}^{N_1N_2} (i-d)(i-d-1) t_i {(1-\hat{\lambda})}^{i-d-2}
 \]
-But the product $(i-d)(i-d-1)$ is never negative so $h''(\alpha) > 0 \forall \alpha \in [0,1]$. This mean that $h$ has only one minimum and hence that $g$ has only 
-one maximum. Let $\hat{\alpha(d)}$ be the value maximizing $g(\alpha)$ when configuration distance $d$ is observed and is inferior to $N_1N_2/2$. 
-We have therefore defined an estimator of $\alpha$, provided that $L<N_1N_2/2$. For $L>N_1N_2/2$ we will esimate $\alpha$ to be equal to 0 since 
+But the product $(i-d)(i-d-1)$ is never negative so $h''(\lambda) > 0 \forall \lambda \in [0,1]$. This mean that $h$ has only one minimum and hence that $g$ has only 
+one maximum. Let $\hat{\lambda(d)}$ be the value maximizing $g(\lambda)$ when configuration distance $d$ is observed and is inferior to $N_1N_2/2$. 
+We have therefore defined an estimator of $\lambda$, provided that $L<N_1N_2/2$. For $L>N_1N_2/2$ we will esimate $\lambda$ to be equal to 0 since 
 we are seeing a shift to higher values rather than toward the origin.
 
-\begin{equation}\label{alphahat}
-\hat{\alpha(d)} = 
+\begin{equation}\label{lambdahat}
+\hat{\lambda(d)} = 
 	\begin{cases} 
-		&\mbox{value of  $\alpha$ maximising $P(L=d; \alpha)$ if $d<N_1N_2/2$ } \\
+		&\mbox{value of  $\lambda$ maximising $P(L=d; \lambda)$ if $d<N_1N_2/2$ } \\
 		&\mbox{0 otherwise}
 	\end{cases}
 \end{equation}
 Since there is only a finite number of possible distances, ranging from 0 to $N_1N_2$, there are only that same
-number of possible values for $\hat{\alpha(d)}$. These can be calculated once and for all for a given pair $N_1$ and $N_2$. Ascan be see in table XXX, 
+number of possible values for $\hat{\lambda(d)}$. These can be calculated once and for all for a given pair $N_1$ and $N_2$. Ascan be see in table XXX, 
 for some of the 144 possible values of $L$ we ha provided the maximum likelyhood estimator. 
 
-For a given, but unknown, value of $\alpha$ it is therefor possible to compute the expected value  and the variance of our estimator by:
+For a given, but unknown, value of $\lambda$ it is therefor possible to compute the expected value  and the variance of our estimator by:
 \[
-E(\hat{\alpha}) = \sum_{d=0}^{N_1N_2} \hat{\alpha(d)} \frac{t_d/M {(1-\alpha)}^d}{K}
+E(\hat{\lambda}) = \sum_{d=0}^{N_1N_2} \hat{\lambda(d)} \frac{t_d/M {(1-\lambda)}^d}{K}
 \]
 and
 \[
-V(\hat{\alpha}) = \sum_{d=0}^{N_1N_2} \big(\hat{\alpha(d)} - E(\hat{\alpha}) \big)^2 \frac{t_d/M {(1-\alpha)}^d}{K}
+V(\hat{\lambda}) = \sum_{d=0}^{N_1N_2} {\big(\hat{\lambda(d)} - E(\hat{\lambda}) \big)}^2 \frac{t_d/M {(1-\lambda)}^d}{K}
 \]
 
 \subsection{High shifted distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. Instead of measuring the distance from $c_1$ we measure it from $c_{N_1N_2}$, which becomes our new origin.
-In this case the parameter $\beta$ will play de same role as $\alpha$ but in the opposit direction: $H$ is the number of
+In this case the parameter $\beta$ will play de same role as $\lambda$ but in the opposit direction: $H$ is the number of
 permutation of ranks needed to go from the configuration $c_{N_0N_1}$ to the observed configuration. 
 Probabilities have the same form, except for the index:
  \begin{equation}\label{{highshiftprob}}
@@ -253,20 +306,20 @@ P(H=h;\beta)=\frac{t_d/M {(1-\beta)}^h}{K}
 \end{equation}
 
 So, when comparing two populations using ranks and distance the first thing to check is whether the distance d of the observed ranks is less when 
-calculated from $c_1$ or $c_{N_1N_2}$ and pick either $\hat{\alpha(d)}$ or $\hat{\beta(d)} $ accordingly and use the appropriate probability distribution.
+calculated from $c_1$ or $c_{N_1N_2}$ and pick either $\hat{\lambda(d)}$ or $\hat{\beta(d)} $ accordingly and use the appropriate probability distribution.
 
 % Finally both estimator can be combined into by setting:
 % \[
 % \begin{aligned}
 % & l = (d(c_1, c)\mbox{ and } h=d(c_{N_1N_2}, c)\\
 % & d = \max(l,h) \\
-% & \hat{\gamma} = \max (\hat{\alpha(l)}, \hat{\beta(h)}) \\
-% &\mathbf{I} = \begin{cases}  1 &\mbox{if } \hat{\alpha} > \hat{\beta} \\ 0 &\mbox{otherwise }\end{cases}
+% & \hat{\gamma} = \max (\hat{\lambda(l)}, \hat{\beta(h)}) \\
+% &\mathbf{I} = \begin{cases}  1 &\mbox{if } \hat{\lambda} > \hat{\beta} \\ 0 &\mbox{otherwise }\end{cases}
 % \end{aligned}
 % \]
 % and the probability is given by
 % \[
-% P(d) = \frac{t_i}{M} (1-\alpha)^{\mathbf{I}d}(1-\beta)^{(1-\mathbf{I})d}
+% P(d) = \frac{t_i}{M} {(1-\lambda)}^{\mathbf{I}d}(1-\beta)^{(1-\mathbf{I})d}
 % \]
 
 \subsection{Fitting the model with distributions simulations}\label{sect:simulations}
@@ -275,8 +328,8 @@ two populations with know distributions using Monte Carlo simulation.
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
-distance. Using the estimators probosed above, we estimated the $\alpha$ parameter that would best fit the histogram. 
-A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by~\ref{lowshiftprob} would math the observed 
+distance. Using the estimators probosed above, we estimated the $\lambda$ parameter that would best fit the histogram. 
+A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by~\ref{eq.lowshiftprob} would math the observed 
 distribution observed with the simulation.
 
 
@@ -287,7 +340,7 @@ $), and a population  with $\mu < 0$.
 
 We first generate a large number $S$ of samples of size $N1$ from the first distribution and a samples of size $N2$ from the second and ranks the observations at 
 each iteration. From each iteration $i$ in the simulation we compute $d_i$ which allows us to get $\hat{\lambda_{d_i}}$. Taking the mean of these estimates 
-$\bar{\lambda} = \sum_i \hat{\lambda_{d_i}}/S$ , it ispossible to compute the distribution of $D$ using this value. The resulting distribution should not be too 
+$\bar{\lambda} = \sum_i \hat{\lambda_{d_i}}/S$, it ispossible to compute the distribution of $D$ using this value. The resulting distribution should not be too 
 far from the observed distribution of $d_1,\ldots,d_S$. This comparison can be done graphically be plotting the observed cumulative distribution of the $d_i$s 
 against the cumulative distribution with $\bar{\lambda}$.
 
@@ -309,26 +362,12 @@ no ranks based methods has been proposed. The closest to it is the so-called ``r
 and preforming an standard ANOVA analysis on the result. This approach has the advantage of being robust and leverge the intuitive wisdom of the ANOVA theory.
 
 Testing the hypothesis of no interacting effect is equivalent to say that comparing the observation with treatment combination (1,1) compared with those
-having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that $[\alpha, \beta ]$ should be the same regardless of the value of the first factor.
+having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that $[\lambda, \beta ]$ should be the same regardless of the value of the first factor.
 
 For treatment 1 of factor 1 we compute the distances $L_1$ and $H_1$ of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with $L_2$ and $H_2$. The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
 
- The maximum likelyhood ratio test can be done with a common estimetion of $[\alpha, \beta ]$ regardless of the value of factor 1 versus the likelyhood
+ The maximum likelyhood ratio test can be done with a common estimetion of $[\lambda, \beta ]$ regardless of the value of factor 1 versus the likelyhood
 when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelyhoods
-
-\begin{figure}
-\centering
-  \includegraphics[totalheight=8cm]{histograms.jpg}
-  \caption{Histograms for different values of $\epsilon$}
-  \label{fig:histogram}
-\end{figure}
-
-\begin{figure}
-\centering
-  \includegraphics[totalheight=8cm]{likelyhood.jpg}
-  \caption{likelyhood function for different values of $l$}
-  \label{fig:likelyhood}
-\end{figure}
 
 \newpage
 \bibliography{ReferencesDenys}{}

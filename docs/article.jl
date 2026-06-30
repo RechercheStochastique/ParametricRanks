@@ -19,7 +19,7 @@ bar(Distances1, collect(freq_relSW3), label=L"\lambda=0.3", xlabel="Distance", y
 bar!(Distances1, collect(freq_relSW2), label=L"\lambda=0.2", xlims=[0, N11*N12])
 bar!(Distances1, collect(freq_relSW1), label=L"\lambda=0.1", xlims=[0, N11*N12])
 bar!(Distances1, collect(freq_relW1), label=L"\lambda=0.0", xlims=[0, N11*N12])
-savefig("docs\\src\\images\\Shiftedwilcoxondistributions.png")
+savefig("src\\images\\Shiftedwilcoxondistributions.png")
 
 nb_step = 500
 distance = 10

@@ -31,6 +31,23 @@ function wilcoxon(N1::Integer, N2::Integer)::NamedVector
 	return(freq_distance)
 end
 
+function shiftcoeff(a::Float64, n::Integer)
+	coef = 1.0 - a
+	c = a
+	for i in 2:n
+		coef *=  (1 - c)
+		c *= a
+	end
+	return(coef)
+end
+
+function normalizingconst(lambda::Float64, N1::Integer, N2::Integer)::Float64
+	a = 1 - lambda
+	K = shiftcoeff(a, N1+N2)/(shiftcoeff(a, N1)*shiftcoeff(a, N2))
+	K /= binomial(N1+N2, N2)
+	return(K)
+end
+
 export shiftedwilcoxon
 """
 	shiftedwilcoxon(lambda::Float64, rel_freq::NamedArrays.NamedVector{Float64}, low::Bool)
