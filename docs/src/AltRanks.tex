@@ -102,7 +102,7 @@ will provide those. So, let
 P_0\big( M = k) = w_k \;\; k=0,\ldots,nm
 \end{equation}\label{eq.wmw}
 We call equation~\ref{eq.wmw} the Wilcoxon-Mann-Withney (WMW) distribution.
-The index 0 for the probability symbol will become useful in section~\ref{sect.lowshift} below. We will build on this probability function to model
+The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. We will build on this probability function to model
 the behaviour of population 1 and 2 in the case when $f\neq g$.
 We have the following property for $P_0$:
 \[
@@ -113,7 +113,7 @@ V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,f_k = 
 \]
 And the probability generating function of the distribution $P_0$ is given by~\cite{DiBucchianico}:
 \begin{equation}
-\sum_{k=0}^{mn}P_0\big(M=k\big)q^k = \frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
+\sum_{k=0}^{mn}P_0\big(M=k\big)q^k = \sum_{k=0}^{mn}w_k\, q^k = \frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
 \end{equation}\label{eq.generating}
 where
 \[
@@ -124,7 +124,7 @@ where
 Having introduced the Mann-Whitney statistic and its characteristics under the null hypothesis, we now proceed by assuming that the this
 distribution of $M$ under the alternate hypothesis is given by: 
  \begin{equation}\label{eq.lowshiftprob}
- P_\lambda \left( M=k \right)=\frac{w_w {(1-\lambda)}^k}{K_\lambda} \;\;\lambda \in[0,1]
+ P_\lambda \left( M=k \right)=\frac{w_k {(1-\lambda)}^k}{K_\lambda} = \frac{P_0(M=k){(1-\lambda)}^k}{K_\lambda} \;\;\lambda \in[0,1]
 \end{equation}
 where 
  \[
@@ -132,7 +132,7 @@ where
  \]
 is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution $P_\lambda$
 the low-shifted WMW distribution with parameter $\lambda$. Graphs of this distribution
-for different values of $\lambda$ are shown in figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
+for different values of $\lambda$ are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
 values as $\lambda$ increases. The case $\lambda=0$ corresponds to the standard WMW distribution, 
 valid under the null hypothesis.
 
@@ -144,12 +144,12 @@ valid under the null hypothesis.
 
 This class of distributions is arbitrary, but not more that the standard assumption of independant, identically distributed errors with a $N(0,\sigma)$ distribution.
 As long as the theory leads to meaningfull testing statistics, the distribution is only relavant when the rejection limit is set using this hypothesis. We shall discuss 
-later in section~\ref{sect:simulations} how well it fits with standard continuous distributions.
+later in Section~\ref{sect:simulations} how well it fits with standard continuous distributions.
 
 Replacing $q$ by $(1-\lambda)$ in equation~\ref{eq.generating}, and simplifying, we have 
 ${(1-\lambda;1-\lambda)}_n=\prod_{i=1}^n(1-{(1-\lambda)}^i)$. So:
 \begin{equation}
-f(\lambda) = \sum_{k=0}^{mn}P\big(M=k\big){(1-\lambda)}^k = 
+g(\lambda) = \sum_{k=0}^{mn}w_k\,{(1-\lambda)}^k = 
 \frac{1}{\binom{m+n}{n}}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^n(1-{(1-\lambda)}^i)\prod_{i=1}^m(1-{(1-\lambda)}^i)} 
 = K_\lambda
 \label{eq.fdelambda}
@@ -159,43 +159,58 @@ of $P_\lambda$.
 
 We have:
 \[
-E_\lambda \left[ M \right] = \sum_{k=0}^{nm}k\,\frac{P\big(M=k\big)}{K_\lambda}{(1-\lambda)}^k = \frac{(1-\lambda)}{K_\lambda} \frac{df(\lambda)}{d\lambda}
-= \frac{(1-\lambda)}{f(\lambda)} \frac{df(\lambda)}{d\lambda} = (1-\lambda)\frac{d\log(f(\lambda))}{d\lambda}
+E_\lambda \left[ M \right] = \frac{1}{K_\lambda}\sum_{k=0}^{nm}k\,w_k{(1-\lambda)}^k = -\frac{(1-\lambda)}{K_\lambda} \frac{dg(\lambda)}{d\lambda}
+= -\frac{(1-\lambda)}{g(\lambda)} \frac{dg(\lambda)}{d\lambda} = -(1-\lambda)\frac{d\log(f(\lambda))}{d\lambda}
 \]
 
 Since
 \[
-\log\big( f(\lambda) \big) = -\log \left( {\binom{n+m}{n}} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
+\log\big( g(\lambda) \big) = -\log \left( {\binom{n+m}{n}} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
 \sum_{i=0}^{n}\log \big(  1-{(1-\lambda)}^i \big) - \sum_{i=0}^{m}\log \big(  1-{(1-\lambda)}^i \big)
 \]
 we have
 \begin{equation}
-\frac{d \log \big( f(\lambda) \big)}{d\lambda} = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i}} \right) -
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i}} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i}} \right)
+\frac{d \log \big( g(\lambda) \big)}{d\lambda} = -\sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right) +
+\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^i)} \right) + \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right)
 \label{eq.derivlogfdelambda}
 \end{equation}
 So,
 \[
-E_\lambda(M) = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i}} \right) -
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i}} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i}} \right)
+E_\lambda(M) = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \right) -
+\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i})} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^i}{(1-{(1-\lambda)}^i)} \right)
 \]
 Also,
 \[
 V_\lambda(M) = 
 \]
-Furthermore $L$ has an asymptotical normal distribution:
+% Furthermore $L$ has an asymptotical normal distribution:
+% \[
+%  \lim_{m \to \infty} P\left(\sqrt{m}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\lambda = 0
+% \]
+% If $\lambda > 0$ then the distribution progressively shifts to the lower values as can be seen in Figure~\ref{fig:histogram}.
+
+We defer to Section~\ref{sect:simulations} for a validation of this model and its representativeness of real cases.
+
+\subsection{Maximum likelihood estimator}\label{sect.maximumlikelihood}
+We now look at the estimation of $\lambda$. A common method is to find the value $\lambda$ maximizing the probability, or likelihood, 
+of the observations. So assume that the statistic $M$ has been measured and we now want to maximize $P_\lambda(M)$. 
+
+When $M=0$ the likelihood is an increasing function of $\lambda$ so the maximum is at 1. And when $M>nm/2$ 
+We know that 
+$P_\lambda(M=k)$ is trickly greater than 0 for all values of $k$ in $\{0,1,\ldots,nm\}$, when $\lambda<1$. For instance, $w_0=1/B$, so
+$P_\lambda(M=0) = 1/(B\,K_\lambda) > 0$. We also have:
 \[
- \lim_{m \to \infty} P\left(\sqrt{m}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\lambda = 0
+\lim_{\lambda \to 1} P_\lambda(M=k) = 0
 \]
-If $\lambda > 0$ then the distribution progressively shifts to the lower values as can be seen in figure~\ref{fig:histogram}.
-
-We defer to section~(\ref{sect:simulations}) for a validation of this model and its representativeness of real cases.
-
-We now look at $P_l(L=d;\lambda)$ as a function of $\lambda$ and seek the maximum likelyhood if a given configuration set $\mathcal{c}_d$ is observed. 
-So, to simplify notation, let $g(\lambda)= P_l(\mathcal{c}_d;\lambda)$. The derivative of $g(\lambda)$ with respect to $\lambda$ is given by:
+and 
+\[
+h(\lambda) = \frac{w_k{(1-\lambda)}^{k-1}}{K_\lambda^2}\left[ \sum_{i=0}^{nm} iw_i{(1-\lambda)}^{i} -kK_\lambda \right]
+\]
+So we know that there is at least one maximum. It is easier to look for the minimum of $1/P_\lambda(M=k)$. So, we consider the derivative of 
+$h(\lambda) = 1/P_\lambda(M=k)$ ith respect to $\lambda$, we have:
  \[
  \begin{aligned}
- g'(\lambda) = & 
+ \frac{dh(\lambda)}{d\lambda} = & 
  \frac{t_d }{MK^2} \left[-d {(1-\lambda)}^{d-1}\sum_{i=0}^{nm} \frac{t_i}{M} {(1-\lambda)}^i + {(1-\lambda)}^d \sum_{i=0}^{nm} i t_i {(1-\lambda)}^{i-1} \right] \\
   = &\frac{ t_d {(1-\lambda)}^{d-1}}{MK^2} \left[-d\sum_{i=0}^{nm} \frac{t_i}{M} {(1-\lambda)}^i + (1-\lambda) \sum_{i=0}^{nm} i \frac{t_i}{M} {(1-\lambda)}^{i-1} \right]\\
   = &\frac{t_d{(1-\lambda)}^d }{MK^2} \left[ \sum_{i=0}^{nm} \frac{t_i}{M}(i -d) {(1-\lambda)}^{i} 
@@ -236,7 +251,7 @@ g'(0) =& \frac{t_d}{MK^2} \left[\sum_{i=0}^{nm} \frac{t_i}{M}(i-d) \right] \\
        		\right] \\
 \end{aligned}
 \end{equation}
-From the last line of~\ref{gprime} we see that both sums are positive. In contrast, using the same decomposition and substitution for the case
+From the last line of equation~\ref{gprime} we see that both sums are positive. In contrast, using the same decomposition and substitution for the case
 $d> nm/2$ we can see that $g'(0)<0$ and that $g'(0)=0$ for $d=nm/2$ in the case that $nm$ is even. 
 
 So, we have:
@@ -324,7 +339,7 @@ two populations with know distributions using Monte Carlo simulation.
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
 distance. Using the estimators probosed above, we estimated the $\lambda$ parameter that would best fit the histogram. 
-A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by~\ref{eq.lowshiftprob} would math the observed 
+A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
 distribution observed with the simulation.
 
 

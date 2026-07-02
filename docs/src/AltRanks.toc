@@ -1,7 +1,8 @@
 \contentsline {section}{\numberline {1}Introduction}{1}{}%
 \contentsline {section}{\numberline {2}Comparing two populations with ranks}{2}{}%
 \contentsline {subsection}{\numberline {2.1}Low shifted WMW distributions}{3}{}%
-\contentsline {subsection}{\numberline {2.2}High shifted distributions and combining}{6}{}%
-\contentsline {subsection}{\numberline {2.3}Fitting the model with distributions simulations}{7}{}%
-\contentsline {subsection}{\numberline {2.4}Comparing the model with simulations}{7}{}%
+\contentsline {subsection}{\numberline {2.2}Maximum likelihood estimator}{4}{}%
+\contentsline {subsection}{\numberline {2.3}High shifted distributions and combining}{7}{}%
+\contentsline {subsection}{\numberline {2.4}Fitting the model with distributions simulations}{7}{}%
+\contentsline {subsection}{\numberline {2.5}Comparing the model with simulations}{8}{}%
 \contentsline {section}{\numberline {3}The case $2 \times 2$}{8}{}%
