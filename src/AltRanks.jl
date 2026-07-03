@@ -1,6 +1,6 @@
 module AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog
 
 export wilcoxon
 """
@@ -134,6 +134,61 @@ function jointshiftedwilcoxon(rel_freq1::NamedVector{Float64}, rel_freq2::NamedV
 		i += 1
 	end
 	return(lambdas, likelihoods)
+end
+export esperance
+function esperance(lambda::Float64, n::Integer, m::Integer)
+    somme1 = 0.0
+    for i in 1:(n+m)
+        somme1 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+    end
+    somme2 = 0.0
+    for i in 1:n
+        somme2 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+     end
+    somme3 = 0.0
+    for i in 1:m
+        somme3 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+    end
+    println("s1= ", somme1, "  s2= ", somme2, "  s3= ", somme3)
+    println("E[M]= ", somme2+somme3-somme1)
+end
+
+function esperance(n::Integer, m::Integer)
+	lambdas = zeros(Float64, 19)
+	EM = zeros(Float64, 19)
+	i = 1
+	for lambda in range(0.1, step=0.05, stop=1.0)
+		lambdas[i] = lambda
+		somme1 = 0.0
+		for i in 1:(n+m)
+			somme1 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+		end
+		somme2 = 0.0
+		for i in 1:n
+			somme2 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+		end
+		somme3 = 0.0
+		for i in 1:m
+			somme3 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
+		end
+		EM[i] = somme2+somme3-somme1
+		i += 1
+	end
+	return(lambdas, EM)
+end
+
+function approxsomme(lambda::Float64, n::Integer)::Float64
+	estim = 0.0
+	a = log(1.0-lambda)
+	# essai 1
+	#estim = 2.0*reli3(exp(n*a))-2.0*n*a*reli2(exp(n*a))
+	#estim -= n*n*a*a*log(1-exp(n*a)) - 2.0*zeta(3)
+	#estim /= a*a*a
+	#essai 2
+	estim = (reli2(exp(a*n))+a*n*log(1-exp(a*n))-reli2(exp(a))-a*log(1-exp(a)))/(a*a)
+	#essai 3
+	estim = pi*pi/(6*a*a) - (reli2(exp(a*n))+a*n*log(1.0-exp(a*n)))/(a*a)
+	return(estim)
 end
 
 export likelihood

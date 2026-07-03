@@ -106,10 +106,10 @@ The index 0 for the probability symbol will become useful in Section~\ref{sect.l
 the behaviour of population 1 and 2 in the case when $f\neq g$.
 We have the following property for $P_0$:
 \[
-E_0\left[ M \right] = \sum_{k=0}^{nm} k\,f_k = \frac{nm}{2}
+E_0\left[ M \right] = \sum_{k=0}^{nm} k\,w_k = \frac{nm}{2}
 \]
 \[
-V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,f_k = \frac{(nm(n+m+1))}{12}
+V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,w_k = \frac{(nm(n+m+1))}{12}
 \]
 And the probability generating function of the distribution $P_0$ is given by~\cite{DiBucchianico}:
 \begin{equation}
@@ -218,12 +218,12 @@ $h(\lambda) = 1/P_\lambda(M=k)$ ith respect to $\lambda$, we have:
  \end{aligned}
  \]
 The parameter $\lambda$ favors ranks with lower values, we may speak of a ``shift to the lowest values''. It is unknown but may be estimated by the maximum likelihood value given an observed configuration in set $\mathcal{c}_d$. This makes
-sense if the likelyhood function has such a maximum. 
+sense if the likelihood function has such a maximum. 
 
 \begin{figure}
 \centering
 \includegraphics[totalheight=8cm]{likelihoodlambdabydistance.png}
-\caption{likelihood function for different values of $l$}\label{fig:likelyhood}
+\caption{likelihood function for different values of $l$}\label{fig:likelihood}
 \end{figure}
 
 We have, for $d<nm/2$
@@ -284,9 +284,10 @@ we are seeing a shift to higher values rather than toward the origin.
 		&\mbox{0 otherwise}
 	\end{cases}
 \end{equation}
-Since there is only a finite number of possible distances, ranging from 0 to $nm$, there are only that same
-number of possible values for $\hat{\lambda(d)}$. These can be calculated once and for all for a given pair $n$ and $m$. Ascan be see in table XXX, 
-for some of the 144 possible values of $L$ we ha provided the maximum likelyhood estimator. 
+
+Since there is only a finite number of values for $M$, ranging from 0 to $nm$, there are only that same
+number of possible values for $\hat{\lambda(d)}$. These can be calculated once and for all for a given pair $n$ and $m$. As can be see in table XXX, 
+for some of the 144 possible values of $L$ we ha provided the maximum likelihood estimator. 
 
 For a given, but unknown, value of $\lambda$ it is therefor possible to compute the expected value  and the variance of our estimator by:
 \[
@@ -305,7 +306,7 @@ Probabilities have the same form, except for the index:
  \begin{equation}\label{{highshiftprob}}
 P(H=h;\beta)=\frac{t_d/M {(1-\beta)}^h}{K}
  \end{equation}
- The value of $K$ is exactly the same as for the low shift case given the symetry of the $t_i$s. And the resonning made above to get a maximum likelyhood
+ The value of $K$ is exactly the same as for the low shift case given the symetry of the $t_i$s. And the resonning made above to get a maximum likelihood
  estimator is identical. We therefore have define
 \begin{equation}\label{betahat}
 \hat{\beta(d)} = 
@@ -376,8 +377,8 @@ having treament (1,2) should be the same as comparing those with treatment (2,1)
 
 For treatment 1 of factor 1 we compute the distances $L_1$ and $H_1$ of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with $L_2$ and $H_2$. The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
 
- The maximum likelyhood ratio test can be done with a common estimetion of $[\lambda, \beta ]$ regardless of the value of factor 1 versus the likelyhood
-when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelyhoods
+ The maximum likelihood ratio test can be done with a common estimetion of $[\lambda, \beta ]$ regardless of the value of factor 1 versus the likelihood
+when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelihoods
 
 \newpage
 \bibliography{ReferencesDenys}{}
