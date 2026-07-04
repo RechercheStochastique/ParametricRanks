@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex AltRanks"] 1782864899.04042 "AltRanks.aux" "AltRanks.bbl" "AltRanks" 1782864899.48395 0
-  "./ReferencesDenys.bib" 1782864822.2222 8729 80a05cf8e7bfe0b77d38b3f3efd121ef ""
+["bibtex AltRanks"] 1783187479.42628 "AltRanks.aux" "AltRanks.bbl" "AltRanks" 1783187544.80537 0
+  "./ReferencesDenys.bib" 1782864822.22779 8729 80a05cf8e7bfe0b77d38b3f3efd121ef ""
   "/home/denys/.TinyTeX/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "AltRanks.aux" 1782864899.43405 1938 bb80e3ed9964e528f9f44549c006cf47 "pdflatex"
+  "AltRanks.aux" 1783187544.75768 2347 3b60639a8c28923da8e1a1ec7f65d181 "pdflatex"
   (generated)
   "AltRanks.bbl"
   "AltRanks.blg"
   (rewritten before read)
-["pdflatex"] 1782864899.05371 "/mnt/D/Denys/git/ParametricRanks/docs/build/AltRanks.tex" "AltRanks.pdf" "AltRanks" 1782864899.48427 0
+["pdflatex"] 1783187544.40437 "/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex" "AltRanks.pdf" "AltRanks" 1783187544.80553 0
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -31,8 +31,6 @@
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1136768653 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
-  "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm" 1312757873 1220 4c924a529eed21f3f06063fac4990a96 ""
-  "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/rdutchcalr.tfm" 1312757873 788 cc57e533b334fddbbfda99bf60deb3fd ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm" 1229303445 688 37338d6ab346c2f1466b29e195316aa4 ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs5.tfm" 1229303445 684 3a51bd4fd9600428d5264cf25f04bb9a ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
@@ -51,8 +49,7 @@
   "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1248133631 37944 359e864bd06cde3b1cf57bb20757fb06 ""
-  "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb" 1312757873 16376 3cc3bcaf9cfea44b57c6a6e8f2fdb4ca ""
-  "/home/denys/.TinyTeX/texmf-dist/fonts/vf/public/dutchcal/dutchcal-r.vf" 1312757873 640 8f562c804a337883aab4b644a302aee6 ""
+  "/home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/home/denys/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty" 1734129479 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
   "/home/denys/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
   "/home/denys/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty" 1575499628 8356 7bbb2c2373aa810be568c29e333da8ed ""
@@ -177,7 +174,6 @@
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def" 1779220465 22334 1233affb950683ab8014b8f34ef92279 ""
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty" 1779220465 62807 72abe6c8e8c35eabaacb81f69e6f1983 ""
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/dutchcal.sty" 1312757873 443 a1fa71999419a59830a1130b887cbee2 ""
-  "/home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd" 1312757873 609 d4599a7b61f7f19dcf1164b82a1c7771 ""
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/enumitem/enumitem.sty" 1738874546 52272 63d293bc0d496619edb57585740861a2 ""
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/home/denys/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1759437024 46885 8953c67ffba03252c6090aa19568b8ba ""
@@ -215,13 +211,13 @@
   "/home/denys/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1781133187 93121 27db1fd052204c88dab7e5a6430a2f40 ""
   "/home/denys/.TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1780893715 2250861 0b0ba3850b6b907813283e4e22454d91 ""
   "/home/denys/.TinyTeX/texmf.cnf" 1780893697 637 edd806fb06a89761a6034e1968af9017 ""
-  "/mnt/D/Denys/git/ParametricRanks/docs/build/AltRanks.tex" 1782864822.2209 22537 e16c07d4a1c9ee6db8843ba38b0374c6 ""
-  "AltRanks.aux" 1782864899.43405 1938 bb80e3ed9964e528f9f44549c006cf47 "pdflatex"
-  "AltRanks.bbl" 1782864899.05027 250 1f9e11fb83b8317fc39c1cc012b896c3 "bibtex AltRanks"
-  "AltRanks.tex" 1782864822.2209 22537 e16c07d4a1c9ee6db8843ba38b0374c6 ""
-  "AltRanks.toc" 1782864899.43443 567 ba6e4e2739feb1438de4527131e0f0bb "pdflatex"
-  "images/Shiftedwilcoxondistributions.png" 1782864822.22255 33439 f8b842ff661ea26387c1e243f647d95f ""
-  "images/likelihoodlambdabydistance.png" 1782864822.22289 39006 c7b200417d156ec72e527c7f2703c1fc ""
+  "/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex" 1783187544.25343 21258 8147421f4be9300ec87145db3570d23e ""
+  "AltRanks.aux" 1783187544.75768 2347 3b60639a8c28923da8e1a1ec7f65d181 "pdflatex"
+  "AltRanks.bbl" 1783187479.43353 250 1f9e11fb83b8317fc39c1cc012b896c3 "bibtex AltRanks"
+  "AltRanks.tex" 1783187544.25343 21258 8147421f4be9300ec87145db3570d23e ""
+  "AltRanks.toc" 1783187544.75811 653 94dd60ea6a4f243d987f61d63e4a04d3 "pdflatex"
+  "images/Shiftedwilcoxondistributions.png" 1782864822.22811 27514 289eeca9c2519d56ce24d33bbbd31c58 ""
+  "images/likelihoodlambdabydistance.png" 1782864822.22842 39006 c7b200417d156ec72e527c7f2703c1fc ""
   (generated)
   "AltRanks.aux"
   "AltRanks.log"

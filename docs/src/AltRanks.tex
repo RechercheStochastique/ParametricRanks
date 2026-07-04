@@ -79,245 +79,223 @@ to the stadnard Fisher distribution.
 
 In section 1 we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
 an estimation of the unique parameter characterizing this distribution. In section two we then use this model to provide the estimation of the joint 
-distribution of four populations of a $2 \times 2$ factorial model with an example. We determine the rejection region of the null hypothesis of now interaction 
-effect in the model. In section three we generalize this approach of $2 \times J$ and an $I \times J$ experiments with examples. Section four present some 
+distribution of four populations of a \(2 \times 2\) factorial model with an example. We determine the rejection region of the null hypothesis of now interaction 
+effect in the model. In section three we generalize this approach of \(2 \times J\) and an \(I \times J\) experiments with examples. Section four present some 
 Monte Carlo simulations comparing the power of the proposed approach under different conditions.
 
 \section{Comparing two populations with ranks}
 Assume that we want to perform a statistical comparison of two populations using ranks. It is not assumed that the observations made on the first population 
-have the same distribution as those of the second population. Also, assume that we have $n$ observations $X_1,\ldots,X_n$ from the first group with continous 
-probability distribution $f$ and $m$ observations $Y_1,\ldots,Y_m$ from the second with probability distribution $g$. 
+have the same distribution as those of the second population. Also, assume that we have \(n\) observations \(X_1,\ldots,X_n\) from the first group with continous 
+probability distribution \(f\) and \(m\) observations \(Y_1,\ldots,Y_m\) from the second with probability distribution \(g\). 
 Instead of performing statistical analysis on the measurements, we will use the Mann-Whitney statistic:
 \[
-M = \sum_{i=1}^m \#\{j\,:\, Y_j < X_i\}
+M = \sum_{i=1}^m \# \{j\,:\, Y_j < X_i\}
 \]
-The Mann-Whitney statistics is equal to the Wilcoxon sum of ranks minus $n(n+1)/2$.
+The Mann-Whitney statistics is equal to the Wilcoxon sum of ranks minus \(n(n+1)/2\).
 
-There are $B=\binom{n+m}{n}$ ordering of the $n+m$ observations of the two groups. Under the null hypothesis that the probability distributons 
-$f$ anf $g$ are the same the distribution of the statistic $M$ can be easily computed given that all $B$ results have the same probability. The 
-probability than $M$ has a given value $k$ is therefore equal to the number of orderings giving a value $k$ for $M$. There is no closed-form expression 
-for that finite probability distribution, but table, for different values of $n$ and $m$, are availables and most statistical packages
+There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis that the probability distributons 
+ \(f\) and \(g\) are the same the distribution of the statistic \(M\) can be easily computed given that all \(B\) results have the same probability. The 
+probability than \(M\) has a given value \(k\) is therefore equal to the number of orderings giving a value \(k\) for \(M\). There is no closed-form expression 
+for that finite probability distribution, but table, for different values of \(n\) and \(m\), are availables and most statistical packages
 will provide those. So, let
 \begin{equation}
-P_0\big( M = k) = w_k \;\; k=0,\ldots,nm
+P_0\big( M = k) = w_k \; \; k=0,\ldots,nm
 \end{equation}\label{eq.wmw}
 We call equation~\ref{eq.wmw} the Wilcoxon-Mann-Withney (WMW) distribution.
 The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. We will build on this probability function to model
-the behaviour of population 1 and 2 in the case when $f\neq g$.
-We have the following property for $P_0$:
+the behaviour of population 1 and 2 in the case when \(f\neq g\).
+We have the following property for \(P_0\):
 \[
 E_0\left[ M \right] = \sum_{k=0}^{nm} k\,w_k = \frac{nm}{2}
 \]
 \[
-V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,w_k = \frac{(nm(n+m+1))}{12}
+V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,w_k = \frac{nm(n+m+1)}{12}
 \]
-And the probability generating function of the distribution $P_0$ is given by~\cite{DiBucchianico}:
+And the probability generating function of the distribution \(P_0\) is given by~\cite{DiBucchianico}:
 \begin{equation}
-\sum_{k=0}^{mn}P_0\big(M=k\big)q^k = \sum_{k=0}^{mn}w_k\, q^k = \frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
+\sum_{k=0}^{mn}P_0\big(M=k\big)q^k = \sum_{k=0}^{mn}w_k\, q^k = 
+{\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-q^i)}{\prod_{i=1}^{n}(1-q^i)\prod_{i=1}^{m}(1-q^i)}
+%\frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
 \end{equation}\label{eq.generating}
-where
-\[
-{(a;b)}_n = (1-a)(1-ab)\cdots(1-ab^{n-1})
-\]
 
 \subsection{Low shifted WMW distributions}\label{sect.lowshift}
 Having introduced the Mann-Whitney statistic and its characteristics under the null hypothesis, we now proceed by assuming that the this
-distribution of $M$ under the alternate hypothesis is given by: 
+distribution of \(M\) under the alternate hypothesis is given by: 
  \begin{equation}\label{eq.lowshiftprob}
- P_\lambda \left( M=k \right)=\frac{w_k {(1-\lambda)}^k}{K_\lambda} = \frac{P_0(M=k){(1-\lambda)}^k}{K_\lambda} \;\;\lambda \in[0,1]
+ P_\lambda \left( M=k \right)=\frac{w_k {(1-\lambda)}^k}{K_\lambda} = \frac{P_0(M=k){(1-\lambda)}^k}{K_\lambda} \; \; \lambda \in[0,1]
 \end{equation}
-where 
+where
  \[
  K_\lambda = \sum_{k=0}^{nm} w_k {(1-\lambda)}^k
  \]
-is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution $P_\lambda$
-the low-shifted WMW distribution with parameter $\lambda$. Graphs of this distribution
-for different values of $\lambda$ are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
-values as $\lambda$ increases. The case $\lambda=0$ corresponds to the standard WMW distribution, 
+is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution \(P_\lambda \) 
+the low-shifted WMW distribution with parameter \(\lambda \). 
+
+From equation~\ref{eq.generating}, we have:
+\[
+K_\lambda = {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^{n}(1-{(1-\lambda)}^i)\prod_{i=1}^{m}(1-{(1-\lambda)}^i)}
+\]
+
+Graphs of this distribution
+for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
+values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard WMW distribution, 
 valid under the null hypothesis.
 
-\begin{figure}[h!]
+\begin{figure}[!ht]
 \centering
 \includegraphics[totalheight=8cm]{Shiftedwilcoxondistributions.png}
-\caption{$P_\lambda$ when $n=11$ and $m=13$}\label{fig:histogram}
+\caption{\(P_\lambda \) when \(n=11\) and \(m=13\)}\label{fig:histogram}
 \end{figure}
 
-This class of distributions is arbitrary, but not more that the standard assumption of independant, identically distributed errors with a $N(0,\sigma)$ distribution.
+%So,
+%\[
+%\log(K_\lambda) = -\log \left( \binom{m+n}{n} \right) + \sum_{i=1}^{n+m}\log(1-{(1-\lambda)}^i - \sum_{i=1}^{n}\log(1-{(1-\lambda)}^i - \sum_{i=1}^{m}\log(1-{(1-\lambda)}^i
+%\]
+
+This class of distributions is arbitrary, but not more that the standard assumption of independant, identically distributed errors with a \(N(0,\sigma)\) distribution.
 As long as the theory leads to meaningfull testing statistics, the distribution is only relavant when the rejection limit is set using this hypothesis. We shall discuss 
 later in Section~\ref{sect:simulations} how well it fits with standard continuous distributions.
 
-Replacing $q$ by $(1-\lambda)$ in equation~\ref{eq.generating}, and simplifying, we have 
-${(1-\lambda;1-\lambda)}_n=\prod_{i=1}^n(1-{(1-\lambda)}^i)$. So:
-\begin{equation}
-g(\lambda) = \sum_{k=0}^{mn}w_k\,{(1-\lambda)}^k = 
-\frac{1}{\binom{m+n}{n}}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^n(1-{(1-\lambda)}^i)\prod_{i=1}^m(1-{(1-\lambda)}^i)} 
-= K_\lambda
-\label{eq.fdelambda}
-\end{equation}
-Hence, the probability generating function of the distribution $P_0$, gives the value of the normaliszing constant $K_\lambda$ 
-of $P_\lambda$.
-
 We have:
 \[
-E_\lambda \left[ M \right] = \frac{1}{K_\lambda}\sum_{k=0}^{nm}k\,w_k{(1-\lambda)}^k = -\frac{(1-\lambda)}{K_\lambda} \frac{dg(\lambda)}{d\lambda}
-= -\frac{(1-\lambda)}{g(\lambda)} \frac{dg(\lambda)}{d\lambda} = -(1-\lambda)\frac{d\log(f(\lambda))}{d\lambda}
+E_\lambda \left[ M \right] = \frac{1}{K_\lambda}\sum_{k=0}^{nm}k\,w_k{(1-\lambda)}^k = -\frac{(1-\lambda)}{K_\lambda} \frac{dK_\lambda}{d\lambda}
+%= -\frac{(1-\lambda)}{g(\lambda)} \frac{dg(\lambda)}{d\lambda} 
+= -(1-\lambda)\frac{d\log(K_\lambda)}{d\lambda}
 \]
 
 Since
 \[
-\log\big( g(\lambda) \big) = -\log \left( {\binom{n+m}{n}} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
+\log\big( K_\lambda \big) = -\log \left( {\binom{n+m}{n}} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
 \sum_{i=0}^{n}\log \big(  1-{(1-\lambda)}^i \big) - \sum_{i=0}^{m}\log \big(  1-{(1-\lambda)}^i \big)
 \]
 we have
 \begin{equation}
-\frac{d \log \big( g(\lambda) \big)}{d\lambda} = -\sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right) +
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^i)} \right) + \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right)
+\frac{d \log \big( K_\lambda \big)}{d\lambda} = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right) -
+\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^i)} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{(1-{(1-\lambda)}^{i})} \right)
 \label{eq.derivlogfdelambda}
 \end{equation}
 So,
+\begin{equation}
+E_\lambda(M) = -\sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \right) +
+\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i})} \right) + \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^i}{(1-{(1-\lambda)}^i)} \right)
+\label{eq.esperanceM}
+\end{equation}
+The following approximation can be used to compute the sums in equation~\ref{eq.esperanceM}:
 \[
-E_\lambda(M) = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \right) -
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i})} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^i}{(1-{(1-\lambda)}^i)} \right)
+\begin{aligned}
+\sum_{i=0}^{n} \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \approx &\int_0^n \frac{x{(1-\lambda )}^x}{1 - {(1-\lambda )}^x} dx \\
+= & 
+\frac{\pi^{2}}{6\log^{2}(1-\lambda)} - \frac{\operatorname{Li}_{2}\left(( {(1-\lambda)}^n )\right) + n \log(1-\lambda) \ln\left(1 - {(1-\lambda)}^n \right)}{\log^{2}(1-\lambda)}
+\end{aligned}
 \]
-Also,
+Also, since 
 \[
-V_\lambda(M) = 
+{(1-\lambda)}^2 \frac{d^2 K_\lambda}{d\lambda^2} = \sum_{k=0}^{nm}k^2 w_k {(1-\lambda)}^k - \sum_{k=0}^{nm}k w_k {(1-\lambda)}^k
+= E_\lambda \left[ M^2 \right] - E_\lambda \left[ M \right]
 \]
-% Furthermore $L$ has an asymptotical normal distribution:
-% \[
-%  \lim_{m \to \infty} P\left(\sqrt{m}\frac{L-X}{\sqrt(V)} < x\right) = \Phi(x) \;\;\mbox{ when }\;\lambda = 0
-% \]
-% If $\lambda > 0$ then the distribution progressively shifts to the lower values as can be seen in Figure~\ref{fig:histogram}.
+and 
+\[
+\frac{d^2 K_\lambda}{d\lambda^2} = K_\lambda {\left[ \frac{d \log(K_\lambda)}{d\lambda} \right]}^2
++ K_\lambda \frac{d^2 \log(K_\lambda)}{d\lambda^2}
+\]
 
-We defer to Section~\ref{sect:simulations} for a validation of this model and its representativeness of real cases.
+\begin{equation}
+\begin{aligned}
+\frac{d^2 \log(K_\lambda)}{d\lambda^2} = &
+-\sum_{i=1}^{n+m} \frac{i(i-1){(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2} \\
+&
++\sum_{i=1}^{n} \frac{i(i-1)1-{(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2} \\
+&
++\sum_{i=1}^{m} \frac{i(i-1)1-{(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2}
+\end{aligned}
+\label{eq.derivsecondelogfdelambda}
+\end{equation}
+
+we get:
+\begin{equation}
+	\begin{aligned}
+		V_\lambda \left[ M \right] = & E_\lambda \left[ M^2 \right] - {\left( E_\lambda \left[ M \right] \right)}^2 \\
+		= & {(1-\lambda)}^2 \frac{d^2 K_\lambda}{d\lambda^2} +  E_\lambda \left[ M \right] - {\left( E_\lambda \left[ M \right] \right)}^2 \\
+		= & {(1-\lambda)}^2K_\lambda \left[ {\left( \frac{d \log(K_\lambda)}{d\lambda}\right)}^2 + \frac{d^2 \log(K_\lambda)}{d\lambda^2} \right]
+		+  E_\lambda \left[ M \right] - {\left( E_\lambda \left[ M \right] \right)}^2
+	\end{aligned}
+\label{eq.varianceM}
+\end{equation}
+where the members of equation~\ref{eq.varianceM} can be found in equation~\ref{eq.derivlogfdelambda},~\ref{eq.esperanceM} and~\ref{eq.derivsecondelogfdelambda}
 
 \subsection{Maximum likelihood estimator}\label{sect.maximumlikelihood}
-We now look at the estimation of $\lambda$. A common method is to find the value $\lambda$ maximizing the probability, or likelihood, 
-of the observations. So assume that the statistic $M$ has been measured and we now want to maximize $P_\lambda(M)$. 
+We now look at the estimation of \(\lambda \). A common method is to find the value \(\lambda \) maximizing the probability, or likelihood, 
+of the observations. So assume that the statistic \(M\) has been measured and we now want to maximize \(P_\lambda(M)\). 
 
-When $M=0$ the likelihood is an increasing function of $\lambda$ so the maximum is at 1. And when $M>nm/2$ 
+One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for different values of \(\lambda \)
+\begin{figure}[h!]
+\centering
+\includegraphics[totalheight=8cm]{likelihoodlambdabydistance.png}
+\caption{likelihood function for different values of \(l\)}\label{fig:likelihood}
+\end{figure}
+
+When \(M=0\) the likelihood is an increasing function of \(\lambda \) so the maximum is at 1. And when \(M>nm/2\) 
 We know that 
-$P_\lambda(M=k)$ is trickly greater than 0 for all values of $k$ in $\{0,1,\ldots,nm\}$, when $\lambda<1$. For instance, $w_0=1/B$, so
-$P_\lambda(M=0) = 1/(B\,K_\lambda) > 0$. We also have:
+\(P_\lambda(M=k)\) is trickly greater than 0 for all values of \(k\) in \( \{ 0,1,\ldots,nm\} \), when \(\lambda<1\). For instance, \(w_0=1/B\), so
+\(P_\lambda(M=0) = 1/(B\,K_\lambda) > 0\). We also have:
 \[
 \lim_{\lambda \to 1} P_\lambda(M=k) = 0
 \]
 and 
-\[
-h(\lambda) = \frac{w_k{(1-\lambda)}^{k-1}}{K_\lambda^2}\left[ \sum_{i=0}^{nm} iw_i{(1-\lambda)}^{i} -kK_\lambda \right]
-\]
-So we know that there is at least one maximum. It is easier to look for the minimum of $1/P_\lambda(M=k)$. So, we consider the derivative of 
-$h(\lambda) = 1/P_\lambda(M=k)$ ith respect to $\lambda$, we have:
- \[
- \begin{aligned}
- \frac{dh(\lambda)}{d\lambda} = & 
- \frac{t_d }{MK^2} \left[-d {(1-\lambda)}^{d-1}\sum_{i=0}^{nm} \frac{t_i}{M} {(1-\lambda)}^i + {(1-\lambda)}^d \sum_{i=0}^{nm} i t_i {(1-\lambda)}^{i-1} \right] \\
-  = &\frac{ t_d {(1-\lambda)}^{d-1}}{MK^2} \left[-d\sum_{i=0}^{nm} \frac{t_i}{M} {(1-\lambda)}^i + (1-\lambda) \sum_{i=0}^{nm} i \frac{t_i}{M} {(1-\lambda)}^{i-1} \right]\\
-  = &\frac{t_d{(1-\lambda)}^d }{MK^2} \left[ \sum_{i=0}^{nm} \frac{t_i}{M}(i -d) {(1-\lambda)}^{i} 
-   \right]
- \end{aligned}
- \]
-The parameter $\lambda$ favors ranks with lower values, we may speak of a ``shift to the lowest values''. It is unknown but may be estimated by the maximum likelihood value given an observed configuration in set $\mathcal{c}_d$. This makes
-sense if the likelihood function has such a maximum. 
-
-\begin{figure}
-\centering
-\includegraphics[totalheight=8cm]{likelihoodlambdabydistance.png}
-\caption{likelihood function for different values of $l$}\label{fig:likelihood}
-\end{figure}
-
-We have, for $d<nm/2$
 \begin{equation}
-\label{gprime}
-\begin{aligned}
-g'(0) =& \frac{t_d}{MK^2} \left[\sum_{i=0}^{nm} \frac{t_i}{M}(i-d) \right] \\
-	= & \frac{t_d}{MK^2} 
-		\left[ 
-			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d) + \sum_{i=d}^{nm-d}  \frac{t_i}{M}(i-d) + \sum_{i=nm-d+1}^{nm}\frac{t_i}{M}(i-d)
-		\right]  \\
-		 \mbox{substituting }& \mbox{$j=nm-i$ in the third sum,} \\
-       = & \frac{t_d}{MK^2} 
-       		\left[
-       			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d) + \sum_{i=d}^{nm-d}  \frac{t_i}{M}(i-d) + \sum_{j=d-1}^{0}\frac{t_{nm-j}}{M}(nm-j-d) 
-       		\right] \\
-       		 \mbox{since } & \mbox{$t_i = t_{nm-i}$ for all $i < nm/2$ we can combine the first and third sum} \\
-	= &  \frac{t_d}{MK^2}
-		\left[
-       			\sum_{i=0}^{d-1} \frac{t_i}{M}(i-d+mm-i-d) + \sum_{i=d}^{nm-d}  \frac{t_i}{M}(i-d)  
-       		\right] \\
-	= &  \frac{t_d}{MK^2}
-		\left[
-       			\sum_{i=0}^{d-1} \frac{t_i}{M}(mm-2d) + \sum_{i=d}^{nm-d}  \frac{t_i}{M}(i-d)  
-       		\right] \\
-\end{aligned}
+\frac{d\log \left( P_\lambda(M=k)\right)}{d\lambda} = \frac{-k}{1-\lambda} - \frac{d\log \left( K_\lambda\right)}{d\lambda}
+\label{eq.derivlogP}
 \end{equation}
-From the last line of equation~\ref{gprime} we see that both sums are positive. In contrast, using the same decomposition and substitution for the case
-$d> nm/2$ we can see that $g'(0)<0$ and that $g'(0)=0$ for $d=nm/2$ in the case that $nm$ is even. 
-
-So, we have:
- \begin{enumerate}
-    \item $g(\lambda) = > 0  \forall \lambda \in [0, 1]$
-    \item $g(0) = t_d/M > 0$ since $K=1$ when $\lambda=0$
-    \item $\lim_{\lambda \to 1}g(\lambda) = 0$ for $d>0$
-    \item $g'(0)  > 0$  when  $d<nm/2$
- \end{enumerate}
-We can conclude that there is at least one maximum for the function $g(\lambda)$ when  $d<nm/2$.
-
-Let $h(\lambda) = 1/g(\lambda)$. Then $h(0)= M/t_d$, has at least a minimum and increases limitless as $\lambda$ aproches 1. We shall look at the roots of $h$ instead of $g$.
-\[
-h'(\hat{\lambda}) = \frac{-1}{t_d} \sum_{i=0}^{nm} (i-d) t_i {(1-\hat{\lambda})}^{i-d-1}
-\]
-We can see that $h'(0) < 0$ and $h(\lambda)$ increases unboudedsly as $\lambda$ aproaches 1 so it must equal 0 at least once.
-Now,
-\[
-h''(\lambda) =  \frac{1}{t_d} \sum_{i=0}^{nm} (i-d)(i-d-1) t_i {(1-\hat{\lambda})}^{i-d-2}
-\]
-But the product $(i-d)(i-d-1)$ is never negative so $h''(\lambda) > 0 \forall \lambda \in [0,1]$. This mean that $h$ has only one minimum and hence that $g$ has only 
-one maximum. Let $\hat{\lambda(d)}$ be the value maximizing $g(\lambda)$ when configuration distance $d$ is observed and is inferior to $nm/2$. 
-We have therefore defined an estimator of $\lambda$, provided that $L<nm/2$. For $L>nm/2$ we will esimate $\lambda$ to be equal to 0 since 
-we are seeing a shift to higher values rather than toward the origin.
-
-\begin{equation}\label{lambdahat}
-\hat{\lambda(d)} = 
-	\begin{cases} 
-		&\mbox{value of  $\lambda$ maximising $P(L=d; \lambda)$ if $d<nm/2$ } \\
-		&\mbox{0 otherwise}
-	\end{cases}
+If we seek the root of equation~\ref{eq.derivlogP} we get \(E_\lambda[M]=k\). We do not have an explicit 
+equation for the root but numerical computer packages will find it easily. So, we define the maximum likelihood estimator of \(\lambda \) after observing \(M=k\) to be the value of 
+\(\lambda \) such that 
+\begin{equation}
+	\hat{\lambda_k} = \mbox{solution to equation } E_{\hat{\lambda}}[M]=k
+\label{eq.estimlambda}
 \end{equation}
 
-Since there is only a finite number of values for $M$, ranging from 0 to $nm$, there are only that same
-number of possible values for $\hat{\lambda(d)}$. These can be calculated once and for all for a given pair $n$ and $m$. As can be see in table XXX, 
-for some of the 144 possible values of $L$ we ha provided the maximum likelihood estimator. 
+Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
+number of possible values for \(\hat{\lambda(d)}\). These can be calculated once and for all for a given pair \(n\) and \(m\). As can be see in table XXX, 
+for some of the 144 possible values of \(L\) we have provided the maximum likelihood estimator. 
 
-For a given, but unknown, value of $\lambda$ it is therefor possible to compute the expected value  and the variance of our estimator by:
+For a given, but unknown, value of \(\lambda \) it is therefor possible to compute the expected value  and the variance of our estimator by:
 \[
-E(\hat{\lambda}) = \sum_{d=0}^{nm} \hat{\lambda(d)} \frac{t_d/M {(1-\lambda)}^d}{K}
+E(\hat{\lambda_k}) = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\lambda)}^k}{K_\lambda}
 \]
 and
 \[
-V(\hat{\lambda}) = \sum_{d=0}^{nm} {\big(\hat{\lambda(d)} - E(\hat{\lambda}) \big)}^2 \frac{t_d/M {(1-\lambda)}^d}{K}
+V(\hat{\lambda_k}) = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K_\lambda}
+\]
+But, since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, w can estimate them using the 
+estimated value: 
+\[
+\widehat{E(\hat{\lambda_k})} = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}}
+\]
+and
+\[
+\widehat{V(\hat{\lambda_k})} = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
 \]
 
 \subsection{High shifted distributions and combining} 
-The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. Instead of measuring the distance from $c_1$ we measure it from $c_{nm}$, which becomes our new origin.
-In this case the parameter $\beta$ will play de same role as $\lambda$ but in the opposit direction: $H$ is the number of
-permutation of ranks needed to go from the configuration $c_{N_0n}$ to the observed configuration. 
+The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. Instead of measuring the distance from \(c_1\) we measure it from \(c_{nm}\), which becomes our new origin.
+In this case the parameter \(\beta \) will play de same role as \(\lambda \) but in the opposit direction: \(H\) is the number of
+permutation of ranks needed to go from the configuration \(c_{N_0n}\) to the observed configuration. 
 Probabilities have the same form, except for the index:
  \begin{equation}\label{{highshiftprob}}
-P(H=h;\beta)=\frac{t_d/M {(1-\beta)}^h}{K}
+P_\lambda\big( M=k)=\frac{w_k {(1-\lambda)}^{(nm-k)}}{K_\lambda}
  \end{equation}
- The value of $K$ is exactly the same as for the low shift case given the symetry of the $t_i$s. And the resonning made above to get a maximum likelihood
+ The value of \(K\) is exactly the same as for the low shift case given the symetry of the \(t_i\). And the resonning made above to get a maximum likelihood
  estimator is identical. We therefore have define
 \begin{equation}\label{betahat}
 \hat{\beta(d)} = 
 	\begin{cases} 
-		&\mbox{value of  $\beta$ maximising $P(H=h; \beta)$ if $d>nm/2$ } \\
+		&\mbox{value of  \(\beta \) maximising \(P(H=h; \beta)\) if \(d>nm/2\) } \\
 		&\mbox{0 otherwise}
 	\end{cases}
 \end{equation}
 
 So, when comparing two populations using ranks and distance the first thing to check is whether the distance d of the observed ranks is less when 
-calculated from $c_1$ or $c_{nm}$ and pick either $\hat{\lambda(d)}$ or $\hat{\beta(d)} $ accordingly and use the appropriate probability distribution.
+calculated from \(c_1\) or \(c_{nm}\) and pick either \(\hat{\lambda(d)}\) or \(\hat{\beta(d)} \) accordingly and use the appropriate probability distribution.
 
 % Finally both estimator can be combined into by setting:
 % \[
@@ -339,45 +317,45 @@ two populations with know distributions using Monte Carlo simulation.
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
-distance. Using the estimators probosed above, we estimated the $\lambda$ parameter that would best fit the histogram. 
-A $\chi$-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
+distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
+A \(\chi \)-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
 distribution observed with the simulation.
 
 
 \subsection{Comparing the model with simulations}\label{simulations}
-Now having a method to estimate the true parameter $\lambda$ we can roughly asses if the model presented above does come close to situations when 
-populations of two different distributions are ranked. For instance, we can compare a sample from a normal distribution with $\mu=0$ and $\sigma=1$ ($N(0,1)
-$), and a population  with $\mu < 0$. 
+Now having a method to estimate the true parameter \(\lambda \) we can roughly asses if the model presented above does come close to situations when 
+populations of two different distributions are ranked. For instance, we can compare a sample from a normal distribution with \(\mu=0\) and \(\sigma=1\) 
+ \(N(0,1)\), and a population  with \(\mu < 0\). 
 
-We first generate a large number $S$ of samples of size $N1$ from the first distribution and a samples of size $N2$ from the second and ranks the observations at 
-each iteration. From each iteration $i$ in the simulation we compute $d_i$ which allows us to get $\hat{\lambda_{d_i}}$. Taking the mean of these estimates 
-$\bar{\lambda} = \sum_i \hat{\lambda_{d_i}}/S$, it ispossible to compute the distribution of $D$ using this value. The resulting distribution should not be too 
-far from the observed distribution of $d_1,\ldots,d_S$. This comparison can be done graphically be plotting the observed cumulative distribution of the $d_i$s 
-against the cumulative distribution with $\bar{\lambda}$.
+We first generate a large number \(S\) of samples of size \(N1\) from the first distribution and a samples of size \(N2\) from the second and ranks the observations at 
+each iteration. From each iteration \(i\) in the simulation we compute \(d_i\) which allows us to get \(\hat{\lambda_{d_i}}\). Taking the mean of these estimates 
+\(\bar{\lambda} = \sum_i \hat{\lambda_{d_i}}/S\), it ispossible to compute the distribution of \(D\) using this value. The resulting distribution should not be too 
+far from the observed distribution of \(d_1,\ldots,d_S\). This comparison can be done graphically be plotting the observed cumulative distribution of the \(d_i\)  
+against the cumulative distribution with \(\bar{\lambda}\).
 
-Another option to a simple graphical display is a $\chi^2$ goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
+Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
 pretend that the fit should be exact, but rather, that it should not be too far.
 
 
-\section{The case $2 \times 2$}
+\section{The case \(2 \times 2\)}
 Given the setup of the previous section, we can now address the problem of an experiment with two factors with each two possible values. In a standard ANOVA setup the following model is used:
  \[
- E(X_{ijn}) = \mu + \_mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \;\;i=1,2\mbox{ and }j=1,2
+ E(X_{ijn}) = \mu + \_mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \; \; i=1,2\mbox{ and }j=1,2
  \]
-with $mu_1 + \mu_2 = 0$, $\mu_{11}+\mu_{12}+\mu{21}+\mu{22} = 0$ and where $\epsilon{ijn}$ are independant random variables with a normal distribution of null mean 
-and constant variance $\sigma$.
+with \(mu_1 + \mu_2 = 0\), \(\mu_{11}+\mu_{12}+\mu{21}+\mu{22} = 0\) and where \(\epsilon{ijn}\) are independant random variables with a normal distribution of null mean 
+and constant variance \(\sigma \).
 
-The first step is to validate that there is no statistically significant interaction factor, that is: $\mu_{11}=\mu_{12}=\mu{21}=\mu{22} = 0$. If that is the case, then
+The first step is to validate that there is no statistically significant interaction factor, that is: \(\mu_{11}=\mu_{12}=\mu{21}=\mu{22} = 0\). If that is the case, then
 a standard Wilcoxon rank sum test would be feasible to test the effect of either factors. However, this can't be done until the interaction effect is removed. So far
 no ranks based methods has been proposed. The closest to it is the so-called ``rank transform'' which amount to replacing the observed values by their global ranks 
 and preforming an standard ANOVA analysis on the result. This approach has the advantage of being robust and leverge the intuitive wisdom of the ANOVA theory.
 
 Testing the hypothesis of no interacting effect is equivalent to say that comparing the observation with treatment combination (1,1) compared with those
-having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that $[\lambda, \beta ]$ should be the same regardless of the value of the first factor.
+having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that \([\lambda, \beta ]\) should be the same regardless of the value of the first factor.
 
-For treatment 1 of factor 1 we compute the distances $L_1$ and $H_1$ of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with $L_2$ and $H_2$. The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
+For treatment 1 of factor 1 we compute the distances \(L_1\) and \(H_1\) of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with \(L_2\) and \(H_2\). The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
 
- The maximum likelihood ratio test can be done with a common estimetion of $[\lambda, \beta ]$ regardless of the value of factor 1 versus the likelihood
+ The maximum likelihood ratio test can be done with a common estimetion of \([\lambda, \beta ]\) regardless of the value of factor 1 versus the likelihood
 when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelihoods
 
 \newpage

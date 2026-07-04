@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.8)  30 JUN 2026 20:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.8)  4 JUL 2026 13:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/mnt/D/Denys/git/ParametricRanks/docs/build/AltRanks.tex
-(/mnt/D/Denys/git/ParametricRanks/docs/build/AltRanks.tex
+**/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex
+(/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
 (/home/denys/.TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -569,55 +569,37 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 
  [1
 
-{/home/denys/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Trying to load font information for U+dutchcal on input line 105.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
-File: udutchcal.fd 2011/06/16 Fontinst v1.933 font definitions for U/dutchcal.
-)
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.95pt on input line 105.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 8.0pt on input line 105.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 6.0pt on input line 105.
- [2] [3]
-<./images/Shiftedwilcoxondistributions.png, id=30, 602.25pt x 401.5pt>
+{/home/denys/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]
+<./images/Shiftedwilcoxondistributions.png, id=23, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxondistributions.png Graphic file (type png)
 <use ./images/Shiftedwilcoxondistributions.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxondistributions.png  used on input line 193.
+Package pdftex.def Info: ./images/Shiftedwilcoxondistributions.png  used on input line 146.
 (pdftex.def)             Requested size: 341.43895pt x 227.62204pt.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 12.0pt on input line 194.
- [4 <./images/Shiftedwilcoxondistributions.png>]
-<./images/likelihoodlambdabydistance.png, id=35, 602.25pt x 401.5pt>
+ [3] [4 <./images/Shiftedwilcoxondistributions.png>]
+<./images/likelihoodlambdabydistance.png, id=32, 602.25pt x 401.5pt>
 File: ./images/likelihoodlambdabydistance.png Graphic file (type png)
 <use ./images/likelihoodlambdabydistance.png>
-Package pdftex.def Info: ./images/likelihoodlambdabydistance.png  used on input line 215.
+Package pdftex.def Info: ./images/likelihoodlambdabydistance.png  used on input line 233.
 (pdftex.def)             Requested size: 341.43895pt x 227.62204pt.
- [5 <./images/likelihoodlambdabydistance.png>] [6] [7]
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 17.28pt on input line 351.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.0pt on input line 351.
- [8] [9] (./AltRanks.bbl) [10] (./AltRanks.aux)
+ [5 <./images/likelihoodlambdabydistance.png>] [6] [7] [8] (./AltRanks.bbl) [9] (./AltRanks.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 26868 strings out of 469157
- 678292 string characters out of 5460244
- 1207390 words of memory out of 5000000
- 55418 multiletter control sequences out of 15000+600000
- 640942 words of font info for 92 fonts, out of 8000000 for 9000
+ 26850 strings out of 469157
+ 677877 string characters out of 5460244
+ 1206390 words of memory out of 5000000
+ 55405 multiletter control sequences out of 15000+600000
+ 639081 words of font info for 85 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
- 99i,9n,118p,764b,421s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</home/denys/.TinyTeX/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on AltRanks.pdf (10 pages, 285023 bytes).
+ 99i,13n,118p,762b,418s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on AltRanks.pdf (9 pages, 277710 bytes).
 PDF statistics:
- 127 PDF objects out of 1000 (max. 8388607)
- 78 compressed objects within 1 object stream
+ 124 PDF objects out of 1000 (max. 8388607)
+ 76 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  23 words of extra memory for PDF output out of 10000 (max. 10000000)
 

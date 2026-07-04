@@ -1,8 +1,8 @@
-PWD /mnt/D/Denys/git/ParametricRanks/docs/build
+PWD /mnt/D/Denys/git/ParametricRanks/docs/src
 INPUT /home/denys/.TinyTeX/texmf.cnf
 INPUT /home/denys/.TinyTeX/texmf-dist/web2c/texmf.cnf
 INPUT /home/denys/.TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /mnt/D/Denys/git/ParametricRanks/docs/build/AltRanks.tex
+INPUT /mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex
 OUTPUT AltRanks.log
 INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/base/article.cls
 INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -309,14 +309,6 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs5.tfm
 OUTPUT AltRanks.toc
 OUTPUT AltRanks.pdf
 INPUT /home/denys/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map
-INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
-INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
-INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/vf/public/dutchcal/dutchcal-r.vf
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/rdutchcalr.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT ./images/Shiftedwilcoxondistributions.png
 INPUT ./images/Shiftedwilcoxondistributions.png
@@ -327,7 +319,6 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm
 INPUT ./images/likelihoodlambdabydistance.png
 INPUT ./images/likelihoodlambdabydistance.png
@@ -340,8 +331,6 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.t
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm
 INPUT ./AltRanks.bbl
@@ -349,7 +338,6 @@ INPUT ./AltRanks.bbl
 INPUT AltRanks.bbl
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT AltRanks.aux
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb
@@ -366,3 +354,4 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
