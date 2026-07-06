@@ -180,13 +180,7 @@ end
 function approxsomme(lambda::Float64, n::Integer)::Float64
 	estim = 0.0
 	a = log(1.0-lambda)
-	# essai 1
-	#estim = 2.0*reli3(exp(n*a))-2.0*n*a*reli2(exp(n*a))
-	#estim -= n*n*a*a*log(1-exp(n*a)) - 2.0*zeta(3)
-	#estim /= a*a*a
-	#essai 2
-	estim = (reli2(exp(a*n))+a*n*log(1-exp(a*n))-reli2(exp(a))-a*log(1-exp(a)))/(a*a)
-	#essai 3
+	#estim = (reli2(exp(a*n))+a*n*log(1-exp(a*n))-reli2(exp(a))-a*log(1-exp(a)))/(a*a)
 	estim = pi*pi/(6*a*a) - (reli2(exp(a*n))+a*n*log(1.0-exp(a*n)))/(a*a)
 	return(estim)
 end
@@ -275,7 +269,11 @@ julia> latexify(latexexport, env=:tabular)
 """
 function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer)::Float64
 	lambdahat = 0.0
-	res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance), 0.0, 1.0) 
+	low = false
+	if distance < maximum(names(rel_freq)[1])
+		low = true
+	end
+	res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
 	return(res.minimizer)
 end
 
@@ -284,7 +282,7 @@ function lambdahat(rel_freq::NamedVector{Float64})::NamedVector{Float64}
 	lambdahatvect = zeros(Float64, halfsize)
 	for distance in 0:halfsize-1
 		lambdahat = 0.0
-		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance), 0.0, 1.0) 
+		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
 		lambdahatvect[distance+1] = res.minimizer
 	end
 	lambdahats = NamedArray(lambdahatvect, ( names(rel_freq)[1][1:size(lambdahatvect)[1]] ,))

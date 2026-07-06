@@ -100,8 +100,8 @@ for that finite probability distribution, but table, for different values of \(n
 will provide those. So, let
 \begin{equation}
 P_0\big( M = k) = w_k \; \; k=0,\ldots,nm
-\end{equation}\label{eq.wmw}
-We call equation~\ref{eq.wmw} the Wilcoxon-Mann-Withney (WMW) distribution.
+\end{equation}\label{eq.problowdhift}
+We call equation~\ref{eq.problowdhift} the Wilcoxon-Mann-Withney (WMW) distribution.
 The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. We will build on this probability function to model
 the behaviour of population 1 and 2 in the case when \(f\neq g\).
 We have the following property for \(P_0\):
@@ -254,6 +254,14 @@ equation for the root but numerical computer packages will find it easily. So, w
 \label{eq.estimlambda}
 \end{equation}
 
+\[
+\hat{\lambda_k} = 
+\begin{cases} 
+	1 \mbox{ if } k = 0 \\
+	\mbox{as given by equation~\ref{eq.estimlambda} if } 0<k<\frac{mn}{2} \\
+	0 \mbox{ if } k\geq \frac{mn}{2}
+\end{cases}
+\]
 Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
 number of possible values for \(\hat{\lambda(d)}\). These can be calculated once and for all for a given pair \(n\) and \(m\). As can be see in table XXX, 
 for some of the 144 possible values of \(L\) we have provided the maximum likelihood estimator. 
@@ -269,56 +277,65 @@ V(\hat{\lambda_k}) = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) 
 But, since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, w can estimate them using the 
 estimated value: 
 \[
-\widehat{E(\hat{\lambda_k})} = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}}
+\widehat{E\left[ \hat{\lambda_k} \right]} = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}}
 \]
 and
 \[
-\widehat{V(\hat{\lambda_k})} = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
+\widehat{V\left[ \hat{\lambda_k}\right] } = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
 \]
+The likelihood measured for the value of \(\hat{\lambda_k}\) is given by 
+\begin{equation}
+\mathcal{L}_{\hat{\lambda_k}} = P_{\hat{\lambda_k}} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda_k}}} 
+\label{eq.estimatedlikelihood}
+\end{equation}
+Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
 \subsection{High shifted distributions and combining} 
-The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. Instead of measuring the distance from \(c_1\) we measure it from \(c_{nm}\), which becomes our new origin.
-In this case the parameter \(\beta \) will play de same role as \(\lambda \) but in the opposit direction: \(H\) is the number of
-permutation of ranks needed to go from the configuration \(c_{N_0n}\) to the observed configuration. 
-Probabilities have the same form, except for the index:
- \begin{equation}\label{{highshiftprob}}
-P_\lambda\big( M=k)=\frac{w_k {(1-\lambda)}^{(nm-k)}}{K_\lambda}
- \end{equation}
- The value of \(K\) is exactly the same as for the low shift case given the symetry of the \(t_i\). And the resonning made above to get a maximum likelihood
- estimator is identical. We therefore have define
-\begin{equation}\label{betahat}
-\hat{\beta(d)} = 
-	\begin{cases} 
-		&\mbox{value of  \(\beta \) maximising \(P(H=h; \beta)\) if \(d>nm/2\) } \\
-		&\mbox{0 otherwise}
-	\end{cases}
+The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
+Instead of reducing the probability of high values of \(M\), the opposit will be done. The equations developped above 
+are still applicable but a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
+values, we will use \(\eta \) instead of \(\lambda \):
+\begin{equation}
+P_\eta \big( M = k \big) = frac{w_k{(1-\eta)}^{mn-k}}{K_\eta}
+\label{eq.probhighshift}
+\end{equation}
+Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(M\) are 
+favoured and we have:
+\begin{equation}
+\hat{\eta_k} = \mbox{solution to equation } E_{\hat{\eta}}[M]=k
+\label{eq.estimeta}
 \end{equation}
 
-So, when comparing two populations using ranks and distance the first thing to check is whether the distance d of the observed ranks is less when 
-calculated from \(c_1\) or \(c_{nm}\) and pick either \(\hat{\lambda(d)}\) or \(\hat{\beta(d)} \) accordingly and use the appropriate probability distribution.
+\[
+\hat{\eta_k} = 
+\begin{cases} 
+	0 \mbox{ if } k \leq \frac{mn}{2} \\
+	\mbox{as given by equation~\ref{eq.estimeta} if } \frac{mn}{2}<k<mn \\
+	1 \mbox{ if } k= \frac{mn}{2}
+\end{cases}
+\]
 
-% Finally both estimator can be combined into by setting:
-% \[
-% \begin{aligned}
-% & l = (d(c_1, c)\mbox{ and } h=d(c_{nm}, c)\\
-% & d = \max(l,h) \\
-% & \hat{\gamma} = \max (\hat{\lambda(l)}, \hat{\beta(h)}) \\
-% &\mathbf{I} = \begin{cases}  1 &\mbox{if } \hat{\lambda} > \hat{\beta} \\ 0 &\mbox{otherwise }\end{cases}
-% \end{aligned}
-% \]
-% and the probability is given by
-% \[
-% P(d) = \frac{t_i}{M} {(1-\lambda)}^{\mathbf{I}d}(1-\beta)^{(1-\mathbf{I})d}
-% \]
+We can then combine the two estimators \(\hat{\lambda_k}\) and \(\hat{\eta_k}\) in our analysis 
+of the behaviour of \(M\).
+\begin{itemize}
+	\item Use distribution~\ref{eq.problowdhift} and estimator \(\hat{\lambda_k}\) when \(M<mn/2\) 
+	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta_k}\) when \(M<mn/2\)
+	\item Assume a standard Mann-Whitney distribution with \(\hat{\lambda_k} = 0 \) and \(\hat{\eta_k}=0\) if \(M=mn/2\)
+\end{itemize}
 
-\subsection{Fitting the model with distributions simulations}\label{sect:simulations}
+We now have a model for the behaviour of the Mann-Whitney statistic \(M\)under the alternative hypothesis that the 
+two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
+with more than one factor. But bfore we proceed we will look at how the behaviour of \(M\) under different 
+cases with simulations and see how close our models fits.
+
+\section{Fitting the model with distributions simulations}\label{sect:simulations}
 The models presented above has been, so far, assumed to be representative of real situations. We now look at the distribution of ranks when comparing
 two populations with know distributions using Monte Carlo simulation. 
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
 distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
-A \(\chi \)-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
+A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
 distribution observed with the simulation.
 
 

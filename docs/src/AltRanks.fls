@@ -324,6 +324,15 @@ INPUT ./images/likelihoodlambdabydistance.png
 INPUT ./images/likelihoodlambdabydistance.png
 INPUT ./images/likelihoodlambdabydistance.png
 INPUT ./images/likelihoodlambdabydistance.png
+INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
+INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
+INPUT /home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/vf/public/dutchcal/dutchcal-r.vf
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/rdutchcalr.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
@@ -331,6 +340,9 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.t
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm
 INPUT ./AltRanks.bbl
@@ -338,6 +350,8 @@ INPUT ./AltRanks.bbl
 INPUT AltRanks.bbl
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT AltRanks.aux
+INPUT /home/denys/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk
+INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb
@@ -349,7 +363,6 @@ INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb
-INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT /home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb

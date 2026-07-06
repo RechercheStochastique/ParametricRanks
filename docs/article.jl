@@ -47,3 +47,21 @@ low = true
 lambdas, likelihoods = jointshiftedwilcoxon(freq_relW1, freq_relW2, distance1, distance2, nb_step, low)
 labelcommon = "D_1=" * string(distance1) * "," * "D_2=" * string(distance2)
 plot(lambdas, likelihoods, label=latexstring(labelcommon))
+
+Mvalues = names(freq_relW1)[1]
+for item in Mvalues
+    lambdaestim = lambdahat(freq_relW1, item)
+    println("M= ", item, "  λ= ", lambdaestim)
+end
+
+mu1 = 0.0
+sigma1 = 1.0
+mu2 = -1.5
+sigma2 = 1.0
+Taillesimul = 10000
+distribution1 = Normal(mu1,sigma1)
+distribution2 = Normal(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
