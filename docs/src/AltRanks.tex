@@ -263,8 +263,7 @@ equation for the root but numerical computer packages will find it easily. So, w
 \end{cases}
 \]
 Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
-number of possible values for \(\hat{\lambda(d)}\). These can be calculated once and for all for a given pair \(n\) and \(m\). As can be see in table XXX, 
-for some of the 144 possible values of \(L\) we have provided the maximum likelihood estimator. 
+number of possible values for \(\hat{\lambda(d)}\). These can be calculated once and for all for a given pair \(n\) and \(m\). 
 
 For a given, but unknown, value of \(\lambda \) it is therefor possible to compute the expected value  and the variance of our estimator by:
 \[
@@ -314,6 +313,8 @@ favoured and we have:
 	1 \mbox{ if } k= \frac{mn}{2}
 \end{cases}
 \]
+And, by virtue of the symetry of the Wilcoxon-Mann-Whitney distribution we have 
+\[\eta_k = \lambda_{nm-k}\]
 
 We can then combine the two estimators \(\hat{\lambda_k}\) and \(\hat{\eta_k}\) in our analysis 
 of the behaviour of \(M\).
@@ -327,6 +328,60 @@ We now have a model for the behaviour of the Mann-Whitney statistic \(M\)under t
 two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
 with more than one factor. But bfore we proceed we will look at how the behaviour of \(M\) under different 
 cases with simulations and see how close our models fits.
+
+As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
+\(\lambda\) and \(\eta\) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
+of the observation when maximized with \(\hat{\lambda}_k\) and \(\hat{\eta}\) and an the expected value and variance of these 
+estimator should the real unknown value of \(\lambda\) or \(\eta\) equal the estimated one. Several observations can 
+be made.
+\begin{enumerate}
+	\item The estimator is baised. This is not so surprizing given that \(k\) could be smaller than \(nm/2\) even if 
+	\(\lambda\) is null and no shift to lower values is more probable. Therfore, there is always a probability to get a 
+	positive value for \(\hat{\lambda}_k\). The same argument can be made for \(\eta\).
+	\item The variance of \(\hat{\lambda}_k\) is very small compared to the variance of the distribution. The variance seems 
+	\item to be decreasing as N and m become large. I need to work on the asymtotic behaviour.
+\end{enumerate}
+
+Te biais of the estimator is a minor issue as far as we are concerned because our main goal is to provide an hypothesis 
+testing methodology. As we will see in Section~\ref{sect.2x2} below the biais will impact the alternative hypothesis as 
+much as the null hypothesis.
+
+\begin{table} [ht!]
+\centering
+\begin{tabular}{lcccc}
+$k$ & $\lambda_{k} / \eta_{nm-k} $ & $\mathcal{L}$ & $\widehat{E[\hat{\lambda}_k]}$ & $\widehat{V[\hat{\lambda}_{k}]}$\\
+\toprule \\
+$0$ & $1.0$ & $1.0$ & $1.8583e-10$ & $1.8583e-10$\\
+$1$ & $0.65854$ & $0.18684$ & $0.012346$ & $0.039459$\\
+$2$ & $0.54825$ & $0.14995$ & $0.024691$ & $0.11771$\\
+$3$ & $0.4825$ & $0.10941$ & $0.037037$ & $0.22785$\\
+$4$ & $0.43584$ & $0.098799$ & $0.049383$ & $0.36699$\\
+$5$ & $0.39968$ & $0.080615$ & $0.061728$ & $0.53344$\\
+$6$ & $0.3701$ & $0.077971$ & $0.074074$ & $0.72614$\\
+$7$ & $0.345$ & $0.068337$ & $0.08642$ & $0.94436$\\
+$8$ & $0.32315$ & $0.066764$ & $0.098765$ & $1.1875$\\
+$9$ & $0.30374$ & $0.060435$ & $0.11111$ & $1.4552$\\
+$10$ & $0.28623$ & $0.058779$ & $0.12346$ & $1.7471$\\
+$11$ & $0.27024$ & $0.054099$ & $0.1358$ & $2.0629$\\
+$12$ & $0.25549$ & $0.053177$ & $0.14815$ & $2.4024$\\
+$13$ & $0.24175$ & $0.04995$ & $0.16049$ & $2.7654$\\
+$14$ & $0.22887$ & $0.048984$ & $0.17284$ & $3.1516$\\
+. &. &. &. &.\\
+. &. &. &. &.\\
+. &. &. &. &.\\
+$31$ & $0.070098$ & $0.035587$ & $0.38272$ & $13.179$\\
+$32$ & $0.062266$ & $0.035503$ & $0.39506$ & $13.968$\\
+$33$ & $0.054476$ & $0.035124$ & $0.40741$ & $14.78$\\
+$34$ & $0.046714$ & $0.035087$ & $0.41975$ & $15.613$\\
+$35$ & $0.038966$ & $0.034795$ & $0.4321$ & $16.469$\\
+$36$ & $0.03122$ & $0.034815$ & $0.44444$ & $17.346$\\
+$37$ & $0.023463$ & $0.034573$ & $0.45679$ & $18.245$\\
+$38$ & $0.015682$ & $0.03464$ & $0.46914$ & $19.166$\\
+$39$ & $0.0078658$ & $0.034461$ & $0.48148$ & $20.108$\\
+$40 \;(=nm/2)$ & $0.0$ & $0.034599$ & $0.49383$ & $21.073$\\
+\end{tabular}
+\caption{Example of parameter estimation and estimated moments, \(n=8\) and \(m=10\).  }\label{tbl.lambdahat}
+\end{table}
 
 \section{Fitting the model with distributions simulations}\label{sect:simulations}
 The models presented above has been, so far, assumed to be representative of real situations. We now look at the distribution of ranks when comparing
@@ -354,7 +409,7 @@ Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test
 pretend that the fit should be exact, but rather, that it should not be too far.
 
 
-\section{The case \(2 \times 2\)}
+\section{The case \(2 \times 2\)}\label{sect.2x2}
 Given the setup of the previous section, we can now address the problem of an experiment with two factors with each two possible values. In a standard ANOVA setup the following model is used:
  \[
  E(X_{ijn}) = \mu + \_mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \; \; i=1,2\mbox{ and }j=1,2

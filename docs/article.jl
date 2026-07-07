@@ -40,6 +40,14 @@ likelilabel = "Distance = 50"
 plot!(lambdas, likelihoods, label=likelilabel)
 savefig("docs\\src\\images\\likelihoodlambdabydistance.png")
 
+N01 = 8
+N02 = 10
+wilcox0 = wilcoxon(N01,N02)
+freq_rel0 = prop(wilcox0)
+lambdahats = lambdahat(freq_rel0)
+tableau = latexify(lambdahats, env=:table, fmt = x -> round(x, sigdigits=5))
+textarticle = display("text/latex", tableau)
+
 lambda = 0.2
 distance1 = Integer(trunc(lambda*N11*N12))-10
 distance2 = Integer(trunc(lambda*N21*N22))+30
@@ -54,14 +62,68 @@ for item in Mvalues
     println("M= ", item, "  λ= ", lambdaestim)
 end
 
+# Distribution normales
+N11 = 11
+N12 = 13
+N21 = 12
+N22 = 14
 mu1 = 0.0
 sigma1 = 1.0
 mu2 = -1.5
 sigma2 = 1.0
-Taillesimul = 10000
+Taillesimul = 100000
 distribution1 = Normal(mu1,sigma1)
 distribution2 = Normal(mu2,sigma2)
 resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Distances = names(distributionsim)[1]
 bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
+
+mu2 = -1.0
+sigma2 = 1.0
+distribution2 = Normal(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar!(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.0,1))", xlims=[0, N11*N12])
+
+mu2 = -0.5
+sigma2 = 1.0
+distribution2 = Normal(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar!(Distances, collect(distributionsim), label=L"N(0,1) vs N(-0.5,1))", xlims=[0, N11*N12])
+
+# Distribution Cauchy
+N11 = 11
+N12 = 13
+N21 = 12
+N22 = 14
+mu1 = 0.0
+sigma1 = 1.0
+mu2 = -3.5
+sigma2 = 1.0
+Taillesimul = 1000000
+distribution1 = Cauchy(mu1,sigma1)
+distribution2 = Cauchy(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar(Distances, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-3.5,1))", xlims=[0, N11*N12])
+
+mu2 = -2.0
+sigma2 = 1.0
+distribution2 = Cauchy(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar!(Distances, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-2.0,1))", xlims=[0, N11*N12])
+
+mu2 = -1.0
+sigma2 = 1.0
+distribution2 = Cauchy(mu2,sigma2)
+resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+distributionsim = prop(freqtable(resultatsim))
+Distances = names(distributionsim)[1]
+bar!(Distances, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-1.0,1))", xlims=[0, N11*N12])

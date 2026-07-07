@@ -1,6 +1,6 @@
 module AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames
 
 export wilcoxon
 """
@@ -97,6 +97,26 @@ end
 function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
 	rel_freq2 = shiftedwilcoxon(lambda, rel_freq, low)
 	return(rel_freq2[distance+1])
+end
+
+function momentsshiftedwilcoxon!(infohat::Matrix{Float64}, rel_freq::NamedVector{Float64}, low::Bool)
+	
+	for i in 1:size(infohat)[1]
+		lambda = infohat[i, 2] # ça c'est le bon lambda (on suppose)
+		shifted = shiftedwilcoxon(lambda, rel_freq, low) # donc ça c'est la bonne distribution (on suppose toujours)
+		mu = 0.0
+		sigma = 0.0
+		for k in 0:size(infohat)[1]-1 # donc on va faire la moyenne sur k
+			prob = shifted[k+1] # la probabilité de k puisqu'on connait le vrai lambda
+			lambdahat = infohat[k+1, 2] # donc on estimera lambda par lambdahat
+			mu += lambdahat*prob
+			sigma += lambdahat*lambdahat*prob 
+		end
+		sigma -= (mu*mu)
+		infohat[i, 4] = mu
+		infohat[i, 5] = sigma
+	end
+	return
 end
 
 export jointshiftedwilcoxon
@@ -277,17 +297,23 @@ function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer)::Float64
 	return(res.minimizer)
 end
 
-function lambdahat(rel_freq::NamedVector{Float64})::NamedVector{Float64}
-	halfsize = Integer(trunc((size(rel_freq)[1]/2)))
-	lambdahatvect = zeros(Float64, halfsize)
+function lambdahat(rel_freq::NamedVector{Float64})::DataFrame  # NamedVector{Float64}
+	halfsize = Integer(trunc((size(rel_freq)[1]/2))) + 1
+	infovect = zeros(Float64, halfsize, 5)
+	#likelihoodvect = zeros(Float64, halfsize)
+	low = true
 	for distance in 0:halfsize-1
+		infovect[distance+1, 1] = distance
 		lambdahat = 0.0
 		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
-		lambdahatvect[distance+1] = res.minimizer
+		infovect[distance+1, 2] = res.minimizer
+		infovect[distance+1, 3] = shiftedwilcoxon(res.minimizer, rel_freq, distance, low)
 	end
-	lambdahats = NamedArray(lambdahatvect, ( names(rel_freq)[1][1:size(lambdahatvect)[1]] ,))
-	setdimnames!(lambdahats, ["Distance"])
-	return(lambdahats)
+	momentsshiftedwilcoxon!(infovect, rel_freq, low)
+	
+	infohats = DataFrame(infovect, :auto)
+	rename!(infohats, ["k", "lambda k / eta k ", "L", "E[lambda k ]", "V[lambda k" ] )
+	return(infohats)
 end
 
 function lambdahat(N1::Integer, N2::Integer)::NamedVector{Float64}
