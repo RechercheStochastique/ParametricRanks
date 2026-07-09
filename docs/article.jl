@@ -65,19 +65,54 @@ end
 # Distribution normales
 N11 = 11
 N12 = 13
-N21 = 12
-N22 = 14
+rel_freq = prop(wilcoxon(N11,N12))
 mu1 = 0.0
 sigma1 = 1.0
-mu2 = -1.5
 sigma2 = 1.0
 Taillesimul = 100000
-distribution1 = Normal(mu1,sigma1)
-distribution2 = Normal(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
-distributionsim = prop(freqtable(resultatsim))
-Distances = names(distributionsim)[1]
-bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
+R = range(-4.0, step=0.5, stop=0.0)
+lambdas = zeros(Float64, length(R))
+mus = zeros(Float64, length(R))
+stdvarlambda = zeros(Float64, length(R))
+i = 1
+for mu2 in R
+    mus[i] = mu2
+    distribution1 = Normal(mu1,sigma1)
+    distribution2 = Normal(mu2,sigma2)
+    resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+    distributionsim = prop(freqtable(resultatsim))
+    Distances = names(distributionsim)[1]
+    #gr(fmt=:png, display_type=:none) # gr(fmt=:png, display_type=:gui)
+    graphique = bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
+    nom = "histragam M, normal " * string(mu1) * " vs normal " * string(mu2) * ".png"
+    savefig(graphique, nom) 
+# On veut estimer lambda à partir de ce résultat de similation.
+# Pour chaque élément de distributionsim on calcul lambdahat(rel_freq, distance, true)
+# et on fait la moyenne. 
+# On pourrait aussi essayer de "fitter" la distribution, mais comment?
+    lambdamoy = 0.0
+    variancelambda = 0.0
+    for i in 1:size(resultatsim)[1]
+        lambdachapeau = lambdahat(rel_freq, resultatsim[i])
+        lambdamoy += lambdachapeau
+        variancelambda += (lambdachapeau * lambdachapeau)
+    end
+    #if mu2 == -3.0
+    #    bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
+    #end
+    lambdamoy /= size(resultatsim)[1]
+    lambdas[i] = lambdamoy
+    variancelambda /= size(resultatsim)[1]
+    variancelambda -= (lambdamoy * lambdamoy)
+    stdvarlambda[i] = sqrt(variancelambda)
+    # il faut mettre mu et lambdamoy dans un stack pour faire le graphique
+    i += 1
+end
+plot(mus,lambdas, xlim=[minimum(R), maximum(R)], ylim=[0.0,1.0], label=L"\lambda")
+scatter!(mus,(lambdas .- (1.96*stdvarlambda)), xlim=[minimum(R), maximum(R)], ylim=[0.0,1.5], label=L"\lambda-3\sigma", markershape=[:hline],
+    markerstrokewidth=2)
+scatter!(mus,(lambdas .+ (1.96*stdvarlambda)), xlim=[minimum(R), maximum(R)], ylim=[0.0,1.5], label=L"\lambda+3\sigma", markershape=[:hline],
+    markerstrokewidth=2)
 
 mu2 = -1.0
 sigma2 = 1.0

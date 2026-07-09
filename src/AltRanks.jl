@@ -266,7 +266,7 @@ lambda and compute the value of the probability of '30' with this estimated para
 ```
 julia> rel_freq = prop(wilcoxon(11,13))
 julia> distance = 30	# Say, we have a distance of '30' for the observations of population 2 and we want to estimate the shift parameter lambda
-julia> lambdahat = lambdahat(rel_freq, distance, true)	# This is the maximum likelihood estimator
+julia> lambdahat = lambdahat(rel_freq, distance)	# This is the maximum likelihood estimator
 julia> likelihat = shiftedwilcoxon(lambdahat, rel_freq, distance, true) # This is the probability of the observation if lambda  equals lambdahat
 ```
 

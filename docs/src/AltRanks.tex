@@ -409,26 +409,80 @@ Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test
 pretend that the fit should be exact, but rather, that it should not be too far.
 
 
-\section{The case \(2 \times 2\)}\label{sect.2x2}
-Given the setup of the previous section, we can now address the problem of an experiment with two factors with each two possible values. In a standard ANOVA setup the following model is used:
- \[
- E(X_{ijn}) = \mu + \_mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \; \; i=1,2\mbox{ and }j=1,2
+\section{Experiment with two factors)}\label{sect.2factors}
+
+\subsection{The \(2 \times 2\) experiment}
+We first consider an experiment where 2 factors are analysed, each with only two possible values. There are four populations in this case. 
+The measurements in each population are \(X_{ijn}\) where \(i\in\{1,2\}\), \(j\in\{1,2\}\) and the range of \(n\) will depend on \(i\) and 
+\(j\) (we do not assume it is a balanced experiment). Further, we have:
+\[
+ E(X_{ijn}) = \mu + \mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \; \; i=1,2\mbox{ and }j=1,2
  \]
 with \(mu_1 + \mu_2 = 0\), \(\mu_{11}+\mu_{12}+\mu{21}+\mu{22} = 0\) and where \(\epsilon{ijn}\) are independant random variables with a normal distribution of null mean 
 and constant variance \(\sigma \).
 
-The first step is to validate that there is no statistically significant interaction factor, that is: \(\mu_{11}=\mu_{12}=\mu{21}=\mu{22} = 0\). If that is the case, then
-a standard Wilcoxon rank sum test would be feasible to test the effect of either factors. However, this can't be done until the interaction effect is removed. So far
-no ranks based methods has been proposed. The closest to it is the so-called ``rank transform'' which amount to replacing the observed values by their global ranks 
-and preforming an standard ANOVA analysis on the result. This approach has the advantage of being robust and leverge the intuitive wisdom of the ANOVA theory.
+The first step is to validate that there is no interaction factor, that is: \(\mu_{11}=\mu_{12}=\mu{21}=\mu{22} = 0\). 
+If that is the case, then a standard one-factor analysis can then be performed seperately on each factor to validate if \(\mu_{1}=\mu_{2}= 0\) 
+and/or 
 
-Testing the hypothesis of no interacting effect is equivalent to say that comparing the observation with treatment combination (1,1) compared with those
-having treament (1,2) should be the same as comparing those with treatment (2,1) with those having treatment (2,2). In our model we can express this as saying that \([\lambda, \beta ]\) should be the same regardless of the value of the first factor.
+If we want to perform a statistical analysis based on ranks, we must first generalize the Mann-Whitney test for the interaction effect.
+This is not straitforward and the proposed solution has often been to perform a ranks transform of all the observations and them resort to 
+a standard ANOVA analysis. This approach has the advantage of being robust and leverge the intuitive wisdom of the ANOVA theory.
 
-For treatment 1 of factor 1 we compute the distances \(L_1\) and \(H_1\) of population (1,2) when ranked against population (1,1) and we do the same for the case when factor 1 equals 2 with \(L_2\) and \(H_2\). The Under the null hypothesis, we would expect the distances to be very close for both cases. The joint probability of these distances is the product of the probabilities.
+The main issue with ranks in a two-factor experiment is that the distribution of the ranks under the null hypothesis of no interaction parameter 
+is not of a standard Wilcoxon-Mann-Whitney given that the first and second factor are still impacting the mean of the distribution of the 
+observations. For instance, observation \(X_{11}\) and \(X_{21}\) have a different mean even under the null hypothesis.
+Since the behaviour of the ranks when the two groups do not have the same distribution is very complex it is difficult to design a test of 
+hypothesis for the null hypothesis.
 
- The maximum likelihood ratio test can be done with a common estimetion of \([\lambda, \beta ]\) regardless of the value of factor 1 versus the likelihood
-when a seperate estimation is done for each value of factor 1. Thee combined estimation is done y maximising the product of the likelihoods
+Given the model we have presented above, we simply skip the idea of finding the distribution of the ranks with two population not having the 
+same distribution and simply assume that it is a shifted Wilcoxon (low or high). This hypothesis is arbitrary, but not so much more that 
+tann normal distributions with common variance.
+
+The null hypothesis of no interaction parameter then becomes: when ranking observations of the group \((1,1)\) versus group \((1,2)\) do 
+we have the same behaviour as when ranking observations of the group \((2,1)\) versus group \((2,2)\). That would indicate the absence of 
+an interaction factor. With our model, the null hypothesis can be summarized as asking if the \(\lambda\) or \(\eta\) parameters are the same 
+when ranking side by side the two populations having a different value for the second factor. 
+
+The maximum likelihood ratio test is a very standard way of building tests of hypothesis. ANOVA, as an example, is based on this method. 
+We propose to do the same with our statistical modeling of the ranks. Say we ranks observations of population \((1,1)\) and \((1,2)\). We have 
+\(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(M_1=k_1\). Similarly, we rank observations of the groups 
+\((2,1)\) and \((2,2)\) and get \(M_2=k_2\). The likelihood of the result \(k_1\) and \(k_2\) under the null hypothesis can be computed 
+as the product of the likelihood when maximised using a common parameter estimate. The likelihood under the alternative hypothesis 
+is given by the product of the likelihoods whaen a separate estimation is performed. The distribution of \(M_1\) and \(M_2\) are both 
+shifted Wilcoxon but the population sizes are different. So, the weight \(w_k\) are different and the range is also different (\(n_1m_1\) 
+versus \(n_1m_1\)). The weight \(w_k\) are also different. In order to limit the use of indexes and complicate formulas we will use 
+\(v_k\; k=0,\ldots\, n_1m_1\) and \(w_k\; k=0,\ldots\, n_2m_2\) to differenciate. Further, we will use \(\lambda\) and \(\gamma\) to 
+distinguish both distribution. The normalizing constants of each distribution is also different, even if the shift parameters are the same. 
+so will will write \(K_\lambda\) to indicate the normalizing constant with parameter \(\lambda\) and size \(n_1,m_1\) and 
+\(L_\gamma\) to indicate the normalizing constant with parameter \(\gamma\) and size \(n_2,m_2\). So, \(K_\lambda\) and \(L_\lambda\) are 
+not equal even if the shift parameter is the same, because the size parameters are potentially different. We will therefore use the letter 
+\(\theta\) to indicate the parameter of both distribution when assumed to be common.
+
+The null hypothesis is therefore \(H_0:\;\lambda = \gamma\ = \theta\) and the joint distribution of \(M_1\) and \(M_2\) is given by:  
+\[
+P_{\theta}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\theta)}^{k}}{K_\theta} \frac{v_l{(1-\theta)}^{l}}{L_\theta}
+\]
+with
+\[
+K_\theta = \sum_{k=0}^{n_1m_1} w_k{(1-\theta)}^k \mbox{ and } L_\theta = \sum_{l=0}^{n_2m_2} v_k{(1-\theta)}^l
+\]
+
+The joint distribution of \(M_1\) and \(M_2\) under the alternative hypothesis \(H_a\) is given by:
+\[
+P_{\lambda}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\lambda)}^{k}}{K_\lambda} \frac{v_l{(1-\gamma)}^{l}}{L_\gamma}
+\] 
+where \(K_\lambda\) is the same as under the alternative hypothesis, but 
+\[
+L_\gamma = \sum_{l=0}^{n_2m_2} v_k{(1-\gamma)}^l
+\]
+
+Under \(H_0\) we have a joint maximum likelihood estimator \(\hat{\theta}\) and under \(H_a\) we have 
+both \(\hat{\lambda}_k\) and \(\hat{\gamma}_l\). The likelihood ratio test is given by:
+\[
+\frac{\mathcal{L}_\theta}{\mathcal{L}_{\lambda\gamma}} =
+\frac{K_{\hat{\theta}}^{-1}w_k{(1-\hat{\theta})}^{k} L_{\hat{\theta}}^{-1}v_l{(1-\hat{\theta})}^{l}}{K_{\hat{\lambda}}^{-1}w_k{(1-\hat{\lambda})}^{k} L_{\hat{\gamma}}^{-1}v_l{(1-\hat{\gamma})}^{l}}
+\]
 
 \newpage
 \bibliography{ReferencesDenys}{}

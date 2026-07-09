@@ -2,7 +2,8 @@
 \contentsline {section}{\numberline {2}Comparing two populations with ranks}{2}{}%
 \contentsline {subsection}{\numberline {2.1}Low shifted WMW distributions}{3}{}%
 \contentsline {subsection}{\numberline {2.2}Maximum likelihood estimator}{5}{}%
-\contentsline {subsection}{\numberline {2.3}High shifted distributions and combining}{6}{}%
-\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{7}{}%
-\contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{8}{}%
-\contentsline {section}{\numberline {4}The case \(2 \times 2\)}{9}{}%
+\contentsline {subsection}{\numberline {2.3}High shifted distributions and combining}{7}{}%
+\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{8}{}%
+\contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{9}{}%
+\contentsline {section}{\numberline {4}Experiment with two factors)}{9}{}%
+\contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{9}{}%

@@ -1,17 +1,17 @@
 # Fdb version 4
-["bibtex AltRanks"] 1783383331.2316 "AltRanks.aux" "AltRanks.bbl" "AltRanks" 1783383333.12964 0
+["bibtex AltRanks"] 1783435105.78157 "AltRanks.aux" "AltRanks.bbl" "AltRanks" 1783438997.8982 0
   "./ReferencesDenys.bib" 1782824107 9030 80a05cf8e7bfe0b77d38b3f3efd121ef ""
-  "AltRanks.aux" 1783383332 2678 9be1a9082d28b1f2beb302960136cd19 "pdflatex"
+  "AltRanks.aux" 1783438997 2810 a06f2cfafe8778202f3bc95e24683178 "pdflatex"
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
   (generated)
   "AltRanks.bbl"
   "AltRanks.blg"
   (rewritten before read)
-["pdflatex"] 1783383331.50582 "c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex" "AltRanks.pdf" "AltRanks" 1783383333.13055 0
-  "AltRanks.aux" 1783383332 2678 9be1a9082d28b1f2beb302960136cd19 "pdflatex"
-  "AltRanks.bbl" 1783383331 261 efe56faf033dbcc68f9407d6aec118e2 "bibtex AltRanks"
-  "AltRanks.tex" 1783383328 25405 39e269deb67a57ee32db08e0e32e1968 ""
-  "AltRanks.toc" 1783383332 648 5504e4bade37d7ff3e1a3910540c4088 "pdflatex"
+["pdflatex"] 1783438996.31668 "c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex" "AltRanks.pdf" "AltRanks" 1783438997.89952 0
+  "AltRanks.aux" 1783438997 2810 a06f2cfafe8778202f3bc95e24683178 "pdflatex"
+  "AltRanks.bbl" 1783435105 261 efe56faf033dbcc68f9407d6aec118e2 "bibtex AltRanks"
+  "AltRanks.tex" 1783438995 29075 c760bb8c18141afa43cd180393dd4915 ""
+  "AltRanks.toc" 1783438997 734 61b19e7f268a19ca7e0f1280237c5346 "pdflatex"
   "C:/Users/denys/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1781520929 81015 8f522890e5525b3cb752cee1c80a3b68 ""
   "C:/Users/denys/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1095.pk" 1783339443 12668 668a8dc6600e9880d725399873210e46 ""
   "C:/Users/denys/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1754949676 688 37338d6ab346c2f1466b29e195316aa4 ""
@@ -55,6 +55,7 @@
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1247596667 35752 024fb6c41858982481f6968b5fc26508 ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1247596667 32722 d7379af29a190c3f453aba36302ff5a9 ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb" 1247596666 32362 bc3f3eec7ab7d65fe700963d4017d32c ""
+  "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1247596667 32734 69e00a6b65cedb993666e42eedb3d48f ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1247596667 32726 39f0f9e62e84beb801509898a605dbd5 ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1247596667 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1247596667 32626 5abc8bb2f28aa647d4c70f8ea38cc0d3 ""
@@ -222,7 +223,7 @@
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/denys/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex" 1783383328 25405 39e269deb67a57ee32db08e0e32e1968 ""
+  "c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex" 1783438995 29075 c760bb8c18141afa43cd180393dd4915 ""
   "images/Shiftedwilcoxondistributions.png" 1782854290 27514 f8f1fde2e2c97f3b61c1cee13118aae1 ""
   "images/likelihoodlambdabydistance.png" 1782748688 39006 9226d7cb031b3010d68c5515a57840dc ""
   (generated)
