@@ -5,5 +5,7 @@
 \contentsline {subsection}{\numberline {2.3}High shifted distributions and combining}{7}{}%
 \contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{8}{}%
 \contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{9}{}%
-\contentsline {section}{\numberline {4}Experiment with two factors)}{9}{}%
+\contentsline {section}{\numberline {4}Experiment with two factors}{9}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{9}{}%
+\contentsline {subsection}{\numberline {4.2}The \(2 \times J\) experiment}{11}{}%
+\contentsline {subsection}{\numberline {4.3}The \(I \times J\) experiment}{12}{}%

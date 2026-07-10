@@ -91,7 +91,7 @@ Instead of performing statistical analysis on the measurements, we will use the 
 \[
 M = \sum_{i=1}^m \# \{j\,:\, Y_j < X_i\}
 \]
-The Mann-Whitney statistics is equal to the Wilcoxon sum of ranks minus \(n(n+1)/2\).
+The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon~\cite{wilcoxon} sum of ranks minus \(n(n+1)/2\).
 
 There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis that the probability distributons 
  \(f\) and \(g\) are the same the distribution of the statistic \(M\) can be easily computed given that all \(B\) results have the same probability. The 
@@ -343,7 +343,7 @@ be made.
 \end{enumerate}
 
 Te biais of the estimator is a minor issue as far as we are concerned because our main goal is to provide an hypothesis 
-testing methodology. As we will see in Section~\ref{sect.2x2} below the biais will impact the alternative hypothesis as 
+testing methodology. As we will see in Section~\ref{sect.2factors} below the biais will impact the alternative hypothesis as 
 much as the null hypothesis.
 
 \begin{table} [ht!]
@@ -409,9 +409,9 @@ Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test
 pretend that the fit should be exact, but rather, that it should not be too far.
 
 
-\section{Experiment with two factors)}\label{sect.2factors}
+\section{Experiment with two factors}\label{sect.2factors}
 
-\subsection{The \(2 \times 2\) experiment}
+\subsection{The \(2 \times 2\) experiment}\label{sect.2x2}
 We first consider an experiment where 2 factors are analysed, each with only two possible values. There are four populations in this case. 
 The measurements in each population are \(X_{ijn}\) where \(i\in\{1,2\}\), \(j\in\{1,2\}\) and the range of \(n\) will depend on \(i\) and 
 \(j\) (we do not assume it is a balanced experiment). Further, we have:
@@ -484,7 +484,81 @@ both \(\hat{\lambda}_k\) and \(\hat{\gamma}_l\). The likelihood ratio test is gi
 \frac{K_{\hat{\theta}}^{-1}w_k{(1-\hat{\theta})}^{k} L_{\hat{\theta}}^{-1}v_l{(1-\hat{\theta})}^{l}}{K_{\hat{\lambda}}^{-1}w_k{(1-\hat{\lambda})}^{k} L_{\hat{\gamma}}^{-1}v_l{(1-\hat{\gamma})}^{l}}
 \]
 
-\newpage
+The maximum likelihood ratio can be computed for all \(n_1m_1 \times n_2m_2\) values that the couple of random variable 
+\(M_1\) and \(M_2\) can take. The denominator is provided by table as Table~\ref{tbl.lambdahat}. For the numerator, we 
+need a \(n_1m_1 \times n_2m_2\) table where the likelihood of the joint observation \(k,l\) using the common maximum likelihood 
+estimator of \(\lambda\).
+
+Having the result, we need a critaria to reject \(H_0\). This is usually done when the ratio is too small or, equivalently, when the 
+negative value of the logarithm of the ratio is too large. The critical value is determined such that the probability of 
+rejecting \(H_0\) when it is in fact true, is not more than \(\alpha\) (ususally 10\% or 5\%).
+
+Let 
+\begin{equation}\label{eq.G2x2}
+	\begin{aligned}
+		G(k,l) = &- \log \left(\frac{\mathcal{L}_0}{\mathcal{L}_A} \right) \\
+		=& k \left[ \log \left( 1- \hat{\lambda}(k,l) \right) - \log \left( 1- \hat{\lambda}(k) \right) \right] +
+		 l \left[ \log \left( 1- \hat{\lambda}(k,l) \right) - \log \left( 1- \hat{\lambda}(l) \right) \right] + \\
+		 & \log \left( K_{\hat{\lambda}(k)} \right) + \log \left( L_{\hat{\lambda}(l)} \right) -
+		 \log \left( K_{\hat{\lambda}(k,l)} \right) - \log \left( L_{\hat{\lambda}(k,l)} \right)
+	\end{aligned}
+\end{equation}
+
+\begin{table} [ht!]
+\centering
+\begin{tabular}{lccccc}
+$k \backslash l$ & 0 & 1 & 2 & $\cdots$ & $n_2m_2$\\
+\toprule \\
+$0$ & $G(0,0)$ & $G(0,1)$ & $G(0,2)$& $\cdots$ & $G(0, n_2m_2)$\\
+$1$ & $G(1,0)$ & $G(1,1)$ & $G(1,2)$& $\cdots$ & $G(1, n_2m_2)$\\
+$2$ & $G(2,0)$ & $G(2,1)$ & $G(2,2)$& $\cdots$ & $G(2, n_2m_2)$\\
+$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$\\
+$n_1m_1$ & $G(n_1m_1,0)$ & $G(n_1m_1,1)$ & $G(n_1m_1,2)$& $\cdots$ & $G(n_1m_1, n_2m_2)$\\
+\end{tabular}
+\caption{Table of statistic $G$ for all possible values of \(k,l\)}\label{tbl.G}
+\end{table}
+
+Under \(H_0\), the distribution of \(G\) depends on the true value of \(\lambda\), which is unknown. 
+However, we know that \(\hat{\lambda}(k,l)\) is the most favorable value, so we may use it to compute 
+\[
+P\left(G = g \right) = P_{\hat{\lambda}(k,l)}\left( M_1 = k, M_2=l \right)
+\]
+The values of \(G\) for all possible couples \(k,l\) can be computed and its associated probabilities as well. It is then 
+possible to select, all the couples \(k,l\) with the smallest so that the sum of their probabilities is less or equal to 
+\(\alpha\). This will be our rejection region.
+
+We have considered the problem of comparing the ranking of \(N_{11}\) versus \(N_{12}\) and \(N_{21}\) versus \(N_{22}\) but one might 
+ask what would have happened if, instead, we would have ranked \(N_{11}\) versus \(N_{21}\) and \(N_{12}\) versus \(N_{22}\). Would 
+the result be different? Is the likelihood ratio invariant on the factor used to compute the shift parameter?
+
+\subsection{The \(2 \times J\) experiment}\label{sect.2xJ}
+Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment. 
+There are two ways to look at the problem. The first on is rather simple. We can compute, for all \(J\) different values of 
+the second factor the Mann-Whitney statistic and perform the same trick as we did in Section~\ref{sect.2x2} and simply multiply 
+the likelihoods for each case. Under \(H_0\) we compute a global estimate of \(\lambda\), which we could write as 
+\(\hat{\lambda}(k_1,k_2,\ldots,k_J)\) and all individual estimates under \(H_A\): 
+\(\hat{\lambda}(k_1),\hat{\lambda}(k_2),\ldots,\hat{\lambda}(k_J)\)
+In this case, the statistic \(G\) would take the form:
+\begin{equation}
+	\begin{aligned}
+		G(k_1,k_2,\ldots,k_J) = &\sum_{j=1}^J k_j \left[ \log \left( 1- \hat{\lambda}(k_1,k_2,\ldots,k_J) \right) - 
+		\log \left( 1- \hat{\lambda}(k_j) \right) \right] \\
+		&+ \sum_{j=1}^J
+		\log \left( K_{\hat{\lambda}(k_j)} \right) - \log \left( K_{\hat{\lambda}(k_1,k_2,\ldots,k_J)} \right)
+	\end{aligned}
+\end{equation}\label{eq.G2xJ}
+This would, of course, need to generate the \(n_1m_1 \times n_2m_2 \times \cdot \times n_j m_j\) table 
+for all possible configurations.
+
+Unfortunately, the statistic given by equation~\ref{eq.G2xJ} is not useful to treat the \(I \times J\) experiment.
+Another way of looking at the \(2 \times J\) experiment is too look at a fixed 
+value of the first factor and consider the ranking of \(J\) populations.
+Under the null hypothesis, each population has the same distribution \(f\) so that any 
+distribution of the ranks among the populations is equaly likely. The Kruskal-Wallis 
+statistic~\cite{kruskal} was designed to take this into account.
+
+\subsection{The \(I \times J\) experiment}\label{sect.IxJ}
+
 \bibliography{ReferencesDenys}{}
 \bibliographystyle{unsrt}
 \end{document}

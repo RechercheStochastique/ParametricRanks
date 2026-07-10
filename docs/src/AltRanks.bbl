@@ -1,9 +1,25 @@
 \begin{thebibliography}{1}
 
+\bibitem{mann}
+H.B. Mann and D.R. Whitney.
+\newblock On a test of wether one of two random variables is stochastically
+  larger than the other.
+\newblock {\em Ann. Math. Statist}, 18(1):50--60, 1947.
+
+\bibitem{wilcoxon}
+F.~Wilcoxon.
+\newblock Individual comparisons by ranking methods.
+\newblock {\em Biometrics}, 1(6):80--83, 1945.
+
 \bibitem{DiBucchianico}
 A.~Di Bucchianico.
 \newblock Combinatorics, computer algebra and wilcoxon-mann-whitney test.
 \newblock {\em Journal of Statistical Planning and Inference}, 79:349--364,
   1999.
+
+\bibitem{kruskal}
+W.H. Kruskal and W.~A. Wallis.
+\newblock Uuse of ranks in one-criterion variance analysis.
+\newblock {\em JASA}, 47(260), 1952.
 
 \end{thebibliography}
