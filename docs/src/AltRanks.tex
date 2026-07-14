@@ -9,7 +9,7 @@
 \usepackage{multirow}
 \usepackage{caption}
 \usepackage{subcaption}
-%\usepackage{subfig}
+\usepackage{subfig}
 \usepackage{mathrsfs}
 %\usepackage{xfrac}
 \usepackage[toc,page]{appendix}
@@ -84,52 +84,51 @@ effect in the model. In section three we generalize this approach of \(2 \times 
 Monte Carlo simulations comparing the power of the proposed approach under different conditions.
 
 \section{Comparing two populations with ranks}
-Assume that we want to perform a statistical comparison of two populations using ranks. It is not assumed that the observations made on the first population 
-have the same distribution as those of the second population. Also, assume that we have \(n\) observations \(X_1,\ldots,X_n\) from the first group with continous 
+Assume that we want to perform a statistical comparison of two populations using ranks. 
+%It is not assumed that the observations made on the first population have the same distribution as those of the second population. 
+If we have \(n\) observations \(X_1,\ldots,X_n\) from the first group with continous 
 probability distribution \(f\) and \(m\) observations \(Y_1,\ldots,Y_m\) from the second with probability distribution \(g\). 
-Instead of performing statistical analysis on the measurements, we will use the Mann-Whitney statistic:
+Instead of performing statistical analysis on the measurements, we can use the Mann-Whitney statistic:
 \[
 M = \sum_{i=1}^m \# \{j\,:\, Y_j < X_i\}
 \]
-The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon~\cite{wilcoxon} sum of ranks minus \(n(n+1)/2\).
+The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon rank sum~\cite{wilcoxon} minus \(n(n+1)/2\).
 
-There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis that the probability distributons 
- \(f\) and \(g\) are the same the distribution of the statistic \(M\) can be easily computed given that all \(B\) results have the same probability. The 
+There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis \(H_0\) that the probability distributons 
+ \(f\) and \(g\) are the same, then the distribution of the statistic \(M\) can be easily computed given that all \(B\) results have the same probability. The 
 probability than \(M\) has a given value \(k\) is therefore equal to the number of orderings giving a value \(k\) for \(M\). There is no closed-form expression 
 for that finite probability distribution, but table, for different values of \(n\) and \(m\), are availables and most statistical packages
 will provide those. So, let
 \begin{equation}
-P_0\big( M = k) = w_k \; \; k=0,\ldots,nm
+P_0\left( M = k \right) = P_0\big(k) = w_k \; \; k=0,\ldots,nm
 \end{equation}\label{eq.problowdhift}
-We call equation~\ref{eq.problowdhift} the Wilcoxon-Mann-Withney (WMW) distribution.
-The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. We will build on this probability function to model
-the behaviour of population 1 and 2 in the case when \(f\neq g\).
+We call equation~\ref{eq.problowdhift} the Wilcoxon distribution.
+The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. 
 We have the following property for \(P_0\):
 \[
-E_0\left[ M \right] = \sum_{k=0}^{nm} k\,w_k = \frac{nm}{2}
-\]
-\[
-V_0 \left[ M \right] = \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,w_k = \frac{nm(n+m+1)}{12}
+\begin{aligned}
+	w_0 =& w_{nm} = {\binom{n+m}{n}}^{-1} \\
+	E_0\left[ M \right] =& \sum_{k=0}^{nm} k\,w_k = \frac{nm}{2} \\
+	V_0 \left[ M \right] =& \sum_{k=0}^{nm} {\left(k- \frac{nm}{2}\right)}^2 \,w_k = \frac{nm(n+m+1)}{12}
+\end{aligned}
 \]
 And the probability generating function of the distribution \(P_0\) is given by~\cite{DiBucchianico}:
 \begin{equation}
 \sum_{k=0}^{mn}P_0\big(M=k\big)q^k = \sum_{k=0}^{mn}w_k\, q^k = 
 {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-q^i)}{\prod_{i=1}^{n}(1-q^i)\prod_{i=1}^{m}(1-q^i)}
-%\frac{1}{\binom{m+n}{n}}\frac{{(q;q)}_{n+m}}{{(q;q)}_n{(q;q)}_m}
 \end{equation}\label{eq.generating}
 
-\subsection{Low shifted WMW distributions}\label{sect.lowshift}
-Having introduced the Mann-Whitney statistic and its characteristics under the null hypothesis, we now proceed by assuming that the this
-distribution of \(M\) under the alternate hypothesis is given by: 
+\subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
+We now assume that the distribution of \(M\), under the alternate hypothesis \(H_A\) that \(f\neq g\), is given by:
  \begin{equation}\label{eq.lowshiftprob}
- P_\lambda \left( M=k \right)=\frac{w_k {(1-\lambda)}^k}{K_\lambda} = \frac{P_0(M=k){(1-\lambda)}^k}{K_\lambda} \; \; \lambda \in[0,1]
+ P_\lambda \left( M=k \right) = P_\lambda \left(k \right) = \frac{w_k {(1-\lambda)}^k}{K_\lambda} = \frac{P_0(M=k){(1-\lambda)}^k}{K_\lambda} \; \; \lambda \in[0,1]
 \end{equation}
 where
  \[
  K_\lambda = \sum_{k=0}^{nm} w_k {(1-\lambda)}^k
  \]
 is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution \(P_\lambda \) 
-the low-shifted WMW distribution with parameter \(\lambda \). 
+the low-shifted Wilcoxon distribution with parameter \(\lambda \). Note that \(K_0 = 1\) and \(K_1 = 1/w_0\)
 
 From equation~\ref{eq.generating}, we have:
 \[
@@ -138,7 +137,7 @@ K_\lambda = {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\pr
 
 Graphs of this distribution
 for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
-values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard WMW distribution, 
+values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Wilcoxon distribution, 
 valid under the null hypothesis.
 
 \begin{figure}[!ht]
@@ -147,19 +146,14 @@ valid under the null hypothesis.
 \caption{\(P_\lambda \) when \(n=11\) and \(m=13\)}\label{fig:histogram}
 \end{figure}
 
-%So,
-%\[
-%\log(K_\lambda) = -\log \left( \binom{m+n}{n} \right) + \sum_{i=1}^{n+m}\log(1-{(1-\lambda)}^i - \sum_{i=1}^{n}\log(1-{(1-\lambda)}^i - \sum_{i=1}^{m}\log(1-{(1-\lambda)}^i
-%\]
-
-This class of distributions is arbitrary, but not more that the standard assumption of independant, identically distributed errors with a \(N(0,\sigma)\) distribution.
-As long as the theory leads to meaningfull testing statistics, the distribution is only relavant when the rejection limit is set using this hypothesis. We shall discuss 
-later in Section~\ref{sect:simulations} how well it fits with standard continuous distributions.
+Assuming that \(M\) has a low-shifted Wilcoxon distributions under \(H_A\) is of course arbitrary. But, not more that the standard assumption of independant, 
+identically distributed errors with a \(N(0,\sigma)\) distribution.
+As long as the theory leads to meaningfull testing statistics, the true, but unknown, distribution of \(M\) is only relavant when the rejection 
+region for \(H_0\) is set. We shall discuss later in Section~\ref{sect:simulations} how well it fits with standard continuous distributions.
 
 We have:
 \[
 E_\lambda \left[ M \right] = \frac{1}{K_\lambda}\sum_{k=0}^{nm}k\,w_k{(1-\lambda)}^k = -\frac{(1-\lambda)}{K_\lambda} \frac{dK_\lambda}{d\lambda}
-%= -\frac{(1-\lambda)}{g(\lambda)} \frac{dg(\lambda)}{d\lambda} 
 = -(1-\lambda)\frac{d\log(K_\lambda)}{d\lambda}
 \]
 
@@ -224,8 +218,7 @@ we get:
 where the members of equation~\ref{eq.varianceM} can be found in equation~\ref{eq.derivlogfdelambda},~\ref{eq.esperanceM} and~\ref{eq.derivsecondelogfdelambda}
 
 \subsection{Maximum likelihood estimator}\label{sect.maximumlikelihood}
-We now look at the estimation of \(\lambda \). A common method is to find the value \(\lambda \) maximizing the probability, or likelihood, 
-of the observations. So assume that the statistic \(M\) has been measured and we now want to maximize \(P_\lambda(M)\). 
+We now look at the estimation of \(\lambda \). We shall use the maximum likelihood approach. So assume that the statistic \(M\) has been measured and we now want to maximize \(P_\lambda(M)\). 
 
 One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for different values of \(\lambda \)
 \begin{figure}[h!]
@@ -234,54 +227,102 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for dif
 \caption{likelihood function for different values of \(l\)}\label{fig:likelihood}
 \end{figure}
 
-When \(M=0\) the likelihood is an increasing function of \(\lambda \) so the maximum is at 1. And when \(M>nm/2\) 
-We know that 
-\(P_\lambda(M=k)\) is trickly greater than 0 for all values of \(k\) in \( \{ 0,1,\ldots,nm\} \), when \(\lambda<1\). For instance, \(w_0=1/B\), so
-\(P_\lambda(M=0) = 1/(B\,K_\lambda) > 0\). We also have:
-\[
-\lim_{\lambda \to 1} P_\lambda(M=k) = 0
-\]
-and 
-\begin{equation}
-\frac{d\log \left( P_\lambda(M=k)\right)}{d\lambda} = \frac{-k}{1-\lambda} - \frac{d\log \left( K_\lambda\right)}{d\lambda}
-\label{eq.derivlogP}
-\end{equation}
-If we seek the root of equation~\ref{eq.derivlogP} we get \(E_\lambda[M]=k\). We do not have an explicit 
-equation for the root but numerical computer packages will find it easily. So, we define the maximum likelihood estimator of \(\lambda \) after observing \(M=k\) to be the value of 
-\(\lambda \) such that 
-\begin{equation}
-	\hat{\lambda_k} = \mbox{solution to equation } E_{\hat{\lambda}}[M]=k
-\label{eq.estimlambda}
-\end{equation}
+There are three diffrent cases for the maximum of the likelihood of the event \(\{M=k\}\).
 
+Firstly, if \(k=0\), then the function \(P_\lambda(k)\) is an increasing function of \(\lambda\) and the 
+maximum likelihood estimator of \(\lambda\) equals 1. This corresponds to the maximum shift of 
+the Wilcoxon distribution and it is degenerated to the value 0 with probability 1.
+
+Secondly, if \(0<k<nm/2\), \(P_\lambda (k)\) has one and only one maximum. To see this, first note that
+\(P_0(k) = w_0 > 0\) and that \(\lim_{\lambda \to 1}P_\lambda(k)\) because
 \[
+\lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0
+\]
+Also,
+\[
+\frac{dP_\lambda (k)}{d\lambda} = \frac{-kw_k{(1-\lambda)}^{k-1}\sum_{i=0}^{nm}w_i{(1-\lambda)}^i
++w_k{(1-\lambda)}^{k}\sum_{i=0}^{nm}w_i{(1-\lambda)}^{i-1}}{{\left[ \sum_{i=0}^{nm}w_i{(1-\lambda)}^i \right]}^2}
+\]
+So that \(dP_0 (k)/d\lambda = w_k(nm-k/2) > 0\) since \(k<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
+at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda\) reaches 0. 
+We can conclude that there is at least one maximum for the function. To show uniqueness we will investigate the second 
+derivative. But, to simplify formulas, we shall work on the derivatives of \(1/P_\lambda(k)\) instead of \(P_\lambda(k)\) and 
+seek a unique minimum instead of a unique maximum. Let
+\[
+S(\lambda)= \frac{1}{P_\lambda(k)} = \frac{\sum_{i=0}^{nm}w_i{(1-\lambda)}^i}{w_k{(1-\lambda)}^k}
+\]
+Then,
+\[
+\begin{aligned}
+\frac{dS(\lambda)}{d\lambda}= &\frac{-w_k{(1-\lambda)}^k\sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i-1} +
+kw_k{(1-\lambda)}^{k-1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i}{{[w_k{(1-\lambda)}^k]}^2} \\
+=& \frac{w_k{(1-\lambda)}^{k-1}}{{[w_k{(1-\lambda)}^k]}^2} \left[ k\sum_{i=0}^{nm}w_i{(1-\lambda)}^i - 
+(1-\lambda)\sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i-1} \right] \\
+=& \frac{1}{w_k{(1-\lambda)}^{k+1}} \left[ k\sum_{i=0}^{nm}w_i{(1-\lambda)}^{i} - \sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i} \right] \\
+=& \frac{1}{w_k{(1-\lambda)}^{k+1}} \sum_{i=0}^{nm}(k-i)w_i{(1-\lambda)}^{i}
+\end{aligned}
+\]
+So,
+\[
+\frac{dS(0)}{d\lambda} =  \frac{1}{w_k} \sum_{i=0}^{nm}(k-i)w_i = \frac{1}{w_k} [k - nm/2] < 0
+\]
+since \(k<nm/2\). And 
+\[
+\lim_{\lambda \to 1}\frac{dS(\lambda)}{d\lambda} =  +\infty
+\]
+because the numerator tends to \(kw_0>0\) as \(\lambda \to 1\) and the denominator goes to 0.
+
+The second derivative of \(S(\lambda)\) is equal to:
+\[
+\begin{aligned}
+\frac{d^2S(\lambda)}{d\lambda^2}= & \frac{-w_k{(1-\lambda)}^{k+1}\sum_{i=0}^{nm}i(k-i)w_i{(1-\lambda)}^{i-1} +
+(k+1)w_k{(1-\lambda)}^{k} \sum_{i=0}^{nm}(k-i)w_i{(1-\lambda)}^{i} }{{\left[w_k{(1-\lambda)}^{k+1}\right]}^2} \\
+=& \frac{w_k{(1-\lambda)}^{k}}{{\left[w_k{(1-\lambda)}^{k+1}\right]}^2} \left[ (k+1) \sum_{i=0}^{nm}(k-i)w_i{(1-\lambda)}^{i} 
+- \sum_{i=0}^{nm}i(k-i)w_i {(1-\lambda)}^{i} \right] \\
+=& \frac{1}{{w_k{(1-\lambda)}^{k}}}\left[  \sum_{i=0}^{nm}(k+1)(k-i)w_i{(1-\lambda)}^{i} 
+- \sum_{i=0}^{nm}i(k-i)w_i {(1-\lambda)}^{i} \right] \\
+=& \frac{1}{{w_k{(1-\lambda)}^{k}}} \sum_{i=0}^{nm} (k+1-i)(k-i) w_i{(1-\lambda)}^{i} > 0
+\end{aligned}
+\]
+because \((k+1-i)(k-i) >0\) if \(i \neq k\) and equals 0 otherwise.
+
+The second derivative of \(S(\lambda)\) is therefore always positive. So the derivative has only one root. Hence,
+\(S(\lambda)\) has only one minimum and therefore \(P_\lambda(k)\) has only one maximum. 
+
+If \(k>nm/2\) then \(dS(\lambda)/d\lambda\) is always positive so the minimum of \(S\) is at 
+\(\lambda=0\). The maximum likelyhood estimator is then always equal to 0. This corresponds 
+to a standard (not shifted) Wilcoxon distribution.
+
+The maximum likelihood estimator of \(\lambda\) is therefore well defined, even though we do not have an explicit 
+closed-form formula for it. 
+\begin{equation}
 \hat{\lambda_k} = 
 \begin{cases} 
 	1 \mbox{ if } k = 0 \\
-	\mbox{as given by equation~\ref{eq.estimlambda} if } 0<k<\frac{mn}{2} \\
+	\mbox{value maximizing} P_\lambda(k) \mbox{ if } 0<k<\frac{mn}{2} \\
 	0 \mbox{ if } k\geq \frac{mn}{2}
-\end{cases}
-\]
-Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
-number of possible values for \(\hat{\lambda(d)}\). These can be calculated once and for all for a given pair \(n\) and \(m\). 
+\end{cases}\label{eq.estimlambda}
+\end{equation}
 
-For a given, but unknown, value of \(\lambda \) it is therefor possible to compute the expected value  and the variance of our estimator by:
+Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
+number of possible values for \(\hat{\lambda_k}\). These can be calculated for any given pair \(n\), \(m\) and \(k\). 
+
+Given the true, but unknown, value of \(\lambda\) it is therefor possible to compute the expected value and the variance of our estimator by:
 \[
-E(\hat{\lambda_k}) = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\lambda)}^k}{K_\lambda}
+\begin{aligned}
+	E(\hat{\lambda_k}) =& \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\lambda)}^k}{K_\lambda} \\
+	V(\hat{\lambda_k}) =& \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K_\lambda}
+\end{aligned}
 \]
-and
+
+Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
 \[
-V(\hat{\lambda_k}) = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K_\lambda}
+\begin{aligned}
+	\widehat{E\left[ \hat{\lambda_k} \right]} =& \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}} \\
+	\widehat{V\left[ \hat{\lambda_k}\right] } =& \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
+\end{aligned}
 \]
-But, since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, w can estimate them using the 
-estimated value: 
-\[
-\widehat{E\left[ \hat{\lambda_k} \right]} = \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}}
-\]
-and
-\[
-\widehat{V\left[ \hat{\lambda_k}\right] } = \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
-\]
+
 The likelihood measured for the value of \(\hat{\lambda_k}\) is given by 
 \begin{equation}
 \mathcal{L}_{\hat{\lambda_k}} = P_{\hat{\lambda_k}} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda_k}}} 
@@ -292,41 +333,40 @@ Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum li
 \subsection{High shifted distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
 Instead of reducing the probability of high values of \(M\), the opposit will be done. The equations developped above 
-are still applicable but a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
+are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
 values, we will use \(\eta \) instead of \(\lambda \):
 \begin{equation}
-P_\eta \big( M = k \big) = frac{w_k{(1-\eta)}^{mn-k}}{K_\eta}
+P_\eta \big( M = k \big) = P_\eta \left( k \right) = frac{w_k{(1-\eta)}^{mn-k}}{K_\eta}
 \label{eq.probhighshift}
 \end{equation}
 Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(M\) are 
 favoured and we have:
 \begin{equation}
-\hat{\eta_k} = \mbox{solution to equation } E_{\hat{\eta}}[M]=k
-\label{eq.estimeta}
-\end{equation}
-
-\[
 \hat{\eta_k} = 
 \begin{cases} 
 	0 \mbox{ if } k \leq \frac{mn}{2} \\
-	\mbox{as given by equation~\ref{eq.estimeta} if } \frac{mn}{2}<k<mn \\
-	1 \mbox{ if } k= \frac{mn}{2}
+	\mbox{value maximizing } P_\eta \left( k \right) \mbox{ if } \frac{mn}{2}<k<mn \\
+	1 \mbox{ if } k= mn
 \end{cases}
+\label{eq.estimeta}
+\end{equation}
+
+And, by virtue of the symetry of the Wilcoxon distribution we have 
+\[
+\hat{\eta_k} = \hat{\lambda_{nm-k}}
 \]
-And, by virtue of the symetry of the Wilcoxon-Mann-Whitney distribution we have 
-\[\eta_k = \lambda_{nm-k}\]
 
 We can then combine the two estimators \(\hat{\lambda_k}\) and \(\hat{\eta_k}\) in our analysis 
 of the behaviour of \(M\).
 \begin{itemize}
 	\item Use distribution~\ref{eq.problowdhift} and estimator \(\hat{\lambda_k}\) when \(M<mn/2\) 
-	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta_k}\) when \(M<mn/2\)
-	\item Assume a standard Mann-Whitney distribution with \(\hat{\lambda_k} = 0 \) and \(\hat{\eta_k}=0\) if \(M=mn/2\)
+	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta_k}\) when \(M>mn/2\)
+	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda_k} = 0 \) and \(\hat{\eta_k}=0\) if \(M=mn/2\)
 \end{itemize}
 
-We now have a model for the behaviour of the Mann-Whitney statistic \(M\)under the alternative hypothesis that the 
+We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
 two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
-with more than one factor. But bfore we proceed we will look at how the behaviour of \(M\) under different 
+with more than one factor. But before we proceed we will look at how the behaviour of \(M\) under different 
 cases with simulations and see how close our models fits.
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
@@ -558,6 +598,8 @@ distribution of the ranks among the populations is equaly likely. The Kruskal-Wa
 statistic~\cite{kruskal} was designed to take this into account.
 
 \subsection{The \(I \times J\) experiment}\label{sect.IxJ}
+
+
 
 \bibliography{ReferencesDenys}{}
 \bibliographystyle{unsrt}

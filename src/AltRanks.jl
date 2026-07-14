@@ -327,6 +327,15 @@ function lambdahat(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float
 	return(res.minimizer)
 end
 
+export approxlambdahat
+function approxlambdahat(N1::Integer, N2::Integer, distance::Integer)
+	l0 = log(N1+N2)
+	l1 = log(N1)
+	l2 = log(N2)
+	logbinomial = ((N1+N2)*l0)-(N1*l1)-(N2*l2) - 0.5*(l0-l1-l2-log(2*pi))
+	return(1-(distance/logbinomial) , 1.0-2.0*distance/(N1*N2))
+end
+
 export simulranks
 """
 	function simulranks(distribution1::UnivariateDistribution, distribution2::UnivariateDistribution, N1::Integer, N2::Integer, Taillesimul::Integer)

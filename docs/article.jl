@@ -84,7 +84,7 @@ for mu2 in R
     Distances = names(distributionsim)[1]
     #gr(fmt=:png, display_type=:none) # gr(fmt=:png, display_type=:gui)
     graphique = bar(Distances, collect(distributionsim), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
-    nom = "histragam M, normal " * string(mu1) * " vs normal " * string(mu2) * ".png"
+    nom = "histogram M, normal " * string(mu1) * " vs normal " * string(mu2) * ".png"
     savefig(graphique, nom) 
 # On veut estimer lambda à partir de ce résultat de similation.
 # Pour chaque élément de distributionsim on calcul lambdahat(rel_freq, distance, true)
