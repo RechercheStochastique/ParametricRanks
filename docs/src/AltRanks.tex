@@ -228,10 +228,10 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for dif
 \caption{ \(P_\lambda (k)\) as a function of \(\lambda, n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
-There are three diffrent cases for the maximum of the likelihood of the event \(\{M=k\}\).
+There are three diffrent cases for the maximum of the likelihood of the event \( \{ M=k \} \).
 
-Firstly, if \(k=0\), then the function \(P_\lambda(k)\) is an increasing function of \(\lambda\) and the 
-maximum likelihood estimator of \(\lambda\) equals 1. This corresponds to the maximum shift of 
+Firstly, if \(k=0\), then the function \(P_\lambda(k)\) is an increasing function of \(\lambda \) and the 
+maximum likelihood estimator of \(\lambda \) equals 1. This corresponds to the maximum shift of 
 the Wilcoxon distribution and it is degenerated to the value 0 with probability 1.
 
 Secondly, if \(0<k<nm/2\), \(P_\lambda (k)\) has one and only one maximum. To see this, first note that
@@ -246,7 +246,7 @@ Also,
 \label{eq.derivativeP}
 \end{equation}
 So that \(dP_0 (k)/d\lambda = w_k(nm-k/2) > 0\) since \(k<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
-at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda\) reaches 0. 
+at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda \) reaches 0. 
 We can conclude that there is at least one maximum for the function. To show uniqueness we will investigate the second 
 derivative. But, to simplify formulas, we shall work on the derivatives of \(1/P_\lambda(k)\) instead of \(P_\lambda(k)\) and 
 seek a unique minimum instead of a unique maximum. Let
@@ -291,7 +291,7 @@ because \((k+1-i)(k-i) >0\) if \(i \neq k\) and equals 0 otherwise.
 The second derivative of \(S(\lambda)\) is therefore always positive. So the derivative has only one root. Hence,
 \(S(\lambda)\) has only one minimum and therefore \(P_\lambda(k)\) has only one maximum. 
 
-If \(k>nm/2\) then \(dS(\lambda)/d\lambda\) is always positive so the minimum of \(S\) is at 
+If \(k>nm/2\) then \(dS(\lambda)/d\lambda \) is always positive so the minimum of \(S\) is at 
 \(\lambda=0\). The maximum likelyhood estimator is then always equal to 0. This corresponds 
 to a standard (not shifted) Wilcoxon distribution.
 
@@ -300,10 +300,10 @@ denominator, rearranging and simplifying terms leads to:
 \begin{equation}
 	E_{\hat{\lambda}}\left[ M \right] = k
 \end{equation}
-in other works, \(\hat{\lambda}\) is the value of \(\lambda\) tha make the expected value of \(M\) 
+in other works, \(\hat{\lambda}\) is the value of \(\lambda \) tha make the expected value of \(M\) 
 equal to the observed value \(k\).
 
-The maximum likelihood estimator of \(\lambda\) is therefore well defined, even though we do not have an explicit 
+The maximum likelihood estimator of \(\lambda \) is therefore well defined, even though we do not have an explicit 
 closed-form formula for it. 
 \begin{equation}
 \hat{\lambda_k} = 
@@ -317,7 +317,7 @@ closed-form formula for it.
 Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
 number of possible values for \(\hat{\lambda_k}\). These can be calculated for any given pair \(n\), \(m\) and \(k\). 
 
-Given the true, but unknown, value of \(\lambda\) it is therefor possible to compute the expected value and the variance of our estimator by:
+Given the true, but unknown, value of \(\lambda \) it is therefor possible to compute the expected value and the variance of our estimator by:
 \[
 \begin{aligned}
 	E(\hat{\lambda_k}) =& \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\lambda)}^k}{K_\lambda} \\
@@ -380,14 +380,14 @@ with more than one factor. But before we proceed we will look at how the behavio
 cases with simulations and see how close our models fits.
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
-\(\lambda\) and \(\eta\) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
+\(\lambda \) and \(\eta \) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
 of the observation when maximized with \(\hat{\lambda}_k\) and \(\hat{\eta}\) and an the expected value and variance of these 
-estimator should the real unknown value of \(\lambda\) or \(\eta\) equal the estimated one. Several observations can 
+estimator should the real unknown value of \(\lambda \) or \(\eta \) equal the estimated one. Several observations can 
 be made.
 \begin{enumerate}
 	\item The estimator is baised. This is not so surprizing given that \(k\) could be smaller than \(nm/2\) even if 
-	\(\lambda\) is null and no shift to lower values is more probable. Therfore, there is always a probability to get a 
-	positive value for \(\hat{\lambda}_k\). The same argument can be made for \(\eta\).
+	\(\lambda \) is null and no shift to lower values is more probable. Therfore, there is always a probability to get a 
+	positive value for \(\hat{\lambda}_k\). The same argument can be made for \(\eta \).
 	\item The variance of \(\hat{\lambda}_k\) is very small compared to the variance of the distribution. The variance seems 
 	to be decreasing as N and m become large. I need to work on the asymtotic behaviour.
 \end{enumerate}
@@ -399,38 +399,38 @@ much as the null hypothesis.
 \begin{table}[ht!]
 \centering
 \begin{tabular}{ccccc}
-$k$ & $\lambda_{k}$ & $\eta_{k} $ & $\mathcal{L}(k)$ \\
+\(k\) & \(\lambda_{k}\) & \(\eta_{k} \) & \(\mathcal{L}(k)\) \\
 \toprule
-$0$ & $1$ & $0$ & $1$\\
-$1$ & $0.65735$ & $0$ & $0.18703$\\
-$2$ & $0.54256$ & $0$ & $0.15128$\\
-$3$ & $0.47082$ & $0$ & $0.11233$\\
-$4$ & $0.41767$ & $0$ & $0.10421$\\
-$5$ & $0.37482$ & $0$ & $0.088163$\\
-$6$ & $0.33846$ & $0$ & $0.089181$\\
-$7$ & $0.30654$ & $0$ & $0.076926$\\
-$8$ & $0.27779$ & $0$ & $0.073917$\\
-$9$ & $0.25141$ & $0$ & $0.068676$\\
-$10$ & $0.22682$ & $0$ & $0.067504$\\
-$11$ & $0.20362$ & $0$ & $0.063235$\\
-$12$ & $0.18148$ & $0$ & $0.063483$\\
-$13$ & $0.16017$ & $0$ & $0.059507$\\
-$14$ & $0.13949$ & $0$ & $0.059349$\\
-$15$ & $0.11926$ & $0$ & $0.057601$\\
-$16$ & $0.099334$ & $0$ & $0.057341$\\
-$17$ & $0.079589$ & $0$ & $0.055646$\\
-$18$ & $0.059899$ & $0$ & $0.056237$\\
-$19$ & $0.040148$ & $0$ & $0.054637$\\
-$20$ & $0.020221$ & $0$ & $0.055341$\\
-$21$ & $0$ & $0$ & $0.054779$\\
-$22$ & $0$ & $0.020221$ & $0.055341$\\
-$23$ & $0$ & $0.040148$ & $0.054637$\\
-\(\vdots\) &\(\vdots\) &\(\vdots\) &\(\vdots\) \\
-$40$ & $0$ & $0.54256$ & $0.15128$\\
-$41$ & $0$ & $0.65735$ & $0.18703$\\
-$42$ & $0$ & $1$ & $1$\\
+\(0\) & \(1\) & \(0\) & \(1\) \\
+\(1\) & \(0.65735\) & \(0\) & \(0.18703\) \\
+\(2\) & \(0.54256\) & \(0\) & \(0.15128\) \\
+\(3\) & \(0.47082\) & \(0\) & \(0.11233\) \\
+\(4\) & \(0.41767\) & \(0\) & \(0.10421\) \\
+\(5\) & \(0.37482\) & \(0\) & \(0.088163\) \\
+\(6\) & \(0.33846\) & \(0\) & \(0.089181\) \\
+\(7\) & \(0.30654\) & \(0\) & \(0.076926\) \\
+\(8\) & \(0.27779\) & \(0\) & \(0.073917\) \\
+\(9\) & \(0.25141\) & \(0\) & \(0.068676\) \\
+\(10\) & \(0.22682\) & \(0\) & \(0.067504\) \\
+\(11\) & \(0.20362\) & \(0\) & \(0.063235\) \\
+\(12\) & \(0.18148\) & \(0\) & \(0.063483\) \\
+\(13\) & \(0.16017\) & \(0\) & \(0.059507\) \\
+\(14\) & \(0.13949\) & \(0\) & \(0.059349\) \\
+\(15\) & \(0.11926\) & \(0\) & \(0.057601\) \\
+\(16\) & \(0.099334\) & \(0\) & \(0.057341\) \\
+\(17\) & \(0.079589\) & \(0\) & \(0.055646\) \\
+\(18\) & \(0.059899\) & \(0\) & \(0.056237\) \\
+\(19\) & \(0.040148\) & \(0\) & \(0.054637\) \\
+\(20\) & \(0.020221\) & \(0\) & \(0.055341\) \\
+\(21\) & \(0\) & \(0\) & \(0.054779\) \\
+\(22\) & \(0\) & \(0.020221\) & \(0.055341\) \\
+\(23\) & \(0\) & \(0.040148\) & \(0.054637\) \\
+\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) \\
+\(40\) & \(0\) & \(0.54256\) & \(0.15128\) \\
+\(41\) & \(0\) & \(0.65735\) & \(0.18703\) \\
+\(42\) & \(0\) & \(1\) & \(1\) \\
 \end{tabular}
-\caption{Example of estimated \(\lambda\) and \(\eta\), \(n=6, m=7\)}\label{tbl.lambdahat}
+\caption{Example of estimated \(\lambda \) and \(\eta \), \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
 
 \section{Fitting the model with distributions simulations}\label{sect:simulations}
@@ -543,7 +543,7 @@ the mean difference is felt more slowly.
 
 \subsection{The \(2 \times 2\) experiment}\label{sect.2x2}
 We first consider an experiment where 2 factors are analysed, each with only two possible values. There are four populations in this case. 
-The measurements in each population are \(X_{ijn}\) where \(i\in\{1,2\}\), \(j\in\{1,2\}\) and the range of \(n\) will depend on \(i\) and 
+The measurements in each population are \(X_{ijn}\) where \(i\in \{ 1,2 \} \), \(j\in \{ 1,2 \} \) and the range of \(n\) will depend on \(i\) and 
 \(j\) (we do not assume it is a balanced experiment). Further, we have:
 \[
  E(X_{ijn}) = \mu + \mu_i + \mu_j + \mu_{ij} + \epsilon_{ijn} \; \; i=1,2\mbox{ and }j=1,2
@@ -571,7 +571,7 @@ tann normal distributions with common variance.
 
 The null hypothesis of no interaction parameter then becomes: when ranking observations of the group \((1,1)\) versus group \((1,2)\) do 
 we have the same behaviour as when ranking observations of the group \((2,1)\) versus group \((2,2)\). That would indicate the absence of 
-an interaction factor. With our model, the null hypothesis can be summarized as asking if the \(\lambda\) or \(\eta\) parameters are the same 
+an interaction factor. With our model, the null hypothesis can be summarized as asking if the \(\lambda \) or \(\eta \) parameters are the same 
 when ranking side by side the two populations having a different value for the second factor. 
 
 The maximum likelihood ratio test is a very standard way of building tests of hypothesis. ANOVA, as an example, is based on this method. 
@@ -582,14 +582,14 @@ as the product of the likelihood when maximised using a common parameter estimat
 is given by the product of the likelihoods whaen a separate estimation is performed. The distribution of \(M_1\) and \(M_2\) are both 
 shifted Wilcoxon but the population sizes are different. So, the weight \(w_k\) are different and the range is also different (\(n_1m_1\) 
 versus \(n_1m_1\)). The weight \(w_k\) are also different. In order to limit the use of indexes and complicate formulas we will use 
-\(v_k\; k=0,\ldots\, n_1m_1\) and \(w_k\; k=0,\ldots\, n_2m_2\) to differenciate. Further, we will use \(\lambda\) and \(\gamma\) to 
+\(v_k\; k=0,\ldots \, n_1m_1\) and \(w_k\; k=0,\ldots \, n_2m_2\) to differenciate. Further, we will use \(\lambda \) and \(\gamma \) to 
 distinguish both distribution. The normalizing constants of each distribution is also different, even if the shift parameters are the same. 
-so will will write \(K_\lambda\) to indicate the normalizing constant with parameter \(\lambda\) and size \(n_1,m_1\) and 
-\(L_\gamma\) to indicate the normalizing constant with parameter \(\gamma\) and size \(n_2,m_2\). So, \(K_\lambda\) and \(L_\lambda\) are 
+so will will write \(K_\lambda \) to indicate the normalizing constant with parameter \(\lambda \) and size \(n_1,m_1\) and 
+\(L_\gamma \) to indicate the normalizing constant with parameter \(\gamma \) and size \(n_2,m_2\). So, \(K_\lambda \) and \(L_\lambda \) are 
 not equal even if the shift parameter is the same, because the size parameters are potentially different. We will therefore use the letter 
-\(\theta\) to indicate the parameter of both distribution when assumed to be common.
+\(\theta \) to indicate the parameter of both distribution when assumed to be common.
 
-The null hypothesis is therefore \(H_0:\;\lambda = \gamma\ = \theta\) and the joint distribution of \(M_1\) and \(M_2\) is given by:  
+The null hypothesis is therefore \(H_0:\;\lambda = \gamma\ = \theta \) and the joint distribution of \(M_1\) and \(M_2\) is given by:  
 \[
 P_{\theta}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\theta)}^{k}}{K_\theta} \frac{v_l{(1-\theta)}^{l}}{L_\theta}
 \]
@@ -602,7 +602,7 @@ The joint distribution of \(M_1\) and \(M_2\) under the alternative hypothesis \
 \[
 P_{\lambda}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\lambda)}^{k}}{K_\lambda} \frac{v_l{(1-\gamma)}^{l}}{L_\gamma}
 \] 
-where \(K_\lambda\) is the same as under the alternative hypothesis, but 
+where \(K_\lambda \) is the same as under the alternative hypothesis, but 
 \[
 L_\gamma = \sum_{l=0}^{n_2m_2} v_k{(1-\gamma)}^l
 \]
@@ -617,11 +617,11 @@ both \(\hat{\lambda}_k\) and \(\hat{\gamma}_l\). The likelihood ratio test is gi
 The maximum likelihood ratio can be computed for all \(n_1m_1 \times n_2m_2\) values that the couple of random variable 
 \(M_1\) and \(M_2\) can take. The denominator is provided by table as Table~\ref{tbl.lambdahat}. For the numerator, we 
 need a \(n_1m_1 \times n_2m_2\) table where the likelihood of the joint observation \(k,l\) using the common maximum likelihood 
-estimator of \(\lambda\).
+estimator of \(\lambda \).
 
 Having the result, we need a critaria to reject \(H_0\). This is usually done when the ratio is too small or, equivalently, when the 
 negative value of the logarithm of the ratio is too large. The critical value is determined such that the probability of 
-rejecting \(H_0\) when it is in fact true, is not more than \(\alpha\) (ususally 10\% or 5\%).
+rejecting \(H_0\) when it is in fact true, is not more than \(\alpha \) (ususally 10\% or 5\%).
 
 Let 
 \begin{equation}\label{eq.G2x2}
@@ -637,25 +637,25 @@ Let
 \begin{table} [ht!]
 \centering
 \begin{tabular}{lccccc}
-$k \backslash l$ & 0 & 1 & 2 & $\cdots$ & $n_2m_2$\\
+\(k \backslash l\) & 0 & 1 & 2 & \(\cdots \) & \(n_2m_2\) \\
 \toprule \\
-$0$ & $G(0,0)$ & $G(0,1)$ & $G(0,2)$& $\cdots$ & $G(0, n_2m_2)$\\
-$1$ & $G(1,0)$ & $G(1,1)$ & $G(1,2)$& $\cdots$ & $G(1, n_2m_2)$\\
-$2$ & $G(2,0)$ & $G(2,1)$ & $G(2,2)$& $\cdots$ & $G(2, n_2m_2)$\\
-$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$ &$\hdots$\\
-$n_1m_1$ & $G(n_1m_1,0)$ & $G(n_1m_1,1)$ & $G(n_1m_1,2)$& $\cdots$ & $G(n_1m_1, n_2m_2)$\\
+\(0\) & \(G(0,0)\) & \(G(0,1)\) & \(G(0,2)\)& \(\cdots \) & \(G(0, n_2m_2)\) \\
+\(1\) & \(G(1,0)\) & \(G(1,1)\) & \(G(1,2)\)& \(\cdots \) & \(G(1, n_2m_2)\) \\
+\(2\) & \(G(2,0)\) & \(G(2,1)\) & \(G(2,2)\)& \(\cdots \) & \(G(2, n_2m_2)\) \\
+\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) &  &\(\vdots \) \\
+\(n_1m_1 \) & \(G(n_1m_1,0) \) & \(G(n_1m_1,1) \) & \(G(n_1m_1,2)\) & \(\cdots \) & \(G(n_1m_1, n_2m_2)\) \\
 \end{tabular}
-\caption{Table of statistic $G$ for all possible values of \(k,l\)}\label{tbl.G}
+\caption{Table of statistic \(G\)for all possible values of \(k,l\)}\label{tbl.G}
 \end{table}
 
-Under \(H_0\), the distribution of \(G\) depends on the true value of \(\lambda\), which is unknown. 
+Under \(H_0\), the distribution of \(G\) depends on the true value of \(\lambda \), which is unknown. 
 However, we know that \(\hat{\lambda}(k,l)\) is the most favorable value, so we may use it to compute 
 \[
 P\left(G = g \right) = P_{\hat{\lambda}(k,l)}\left( M_1 = k, M_2=l \right)
 \]
 The values of \(G\) for all possible couples \(k,l\) can be computed and its associated probabilities as well. It is then 
 possible to select, all the couples \(k,l\) with the smallest so that the sum of their probabilities is less or equal to 
-\(\alpha\). This will be our rejection region.
+\(\alpha \). This will be our rejection region.
 
 We have considered the problem of comparing the ranking of \(N_{11}\) versus \(N_{12}\) and \(N_{21}\) versus \(N_{22}\) but one might 
 ask what would have happened if, instead, we would have ranked \(N_{11}\) versus \(N_{21}\) and \(N_{12}\) versus \(N_{22}\). Would 
@@ -665,7 +665,7 @@ the result be different? Is the likelihood ratio invariant on the factor used to
 Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment. 
 There are two ways to look at the problem. The first on is rather simple. We can compute, for all \(J\) different values of 
 the second factor the Mann-Whitney statistic and perform the same trick as we did in Section~\ref{sect.2x2} and simply multiply 
-the likelihoods for each case. Under \(H_0\) we compute a global estimate of \(\lambda\), which we could write as 
+the likelihoods for each case. Under \(H_0\) we compute a global estimate of \(\lambda \), which we could write as 
 \(\hat{\lambda}(k_1,k_2,\ldots,k_J)\) and all individual estimates under \(H_A\): 
 \(\hat{\lambda}(k_1),\hat{\lambda}(k_2),\ldots,\hat{\lambda}(k_J)\)
 In this case, the statistic \(G\) would take the form:
