@@ -38,7 +38,7 @@
 \hyphenation{diffe-rent}
 \begin{document}
 
-\title{Pseudo nonparametric test of hypothesis using ranks}
+\title{Parametric test of hypothesis for two factors experiments using ranks}
 
 \author{Denys Gagnon}
 
@@ -143,7 +143,7 @@ valid under the null hypothesis.
 \begin{figure}[!ht]
 \centering
 \includegraphics[totalheight=8cm]{Shiftedwilcoxondistributions.png}
-\caption{\(P_\lambda \) when \(n=11\) and \(m=13\)}\label{fig:histogram}
+\caption{\(P_\lambda(k) \) when \(n=6\) and \(m=17\)}\label{fig:histogram}
 \end{figure}
 
 Assuming that \(M\) has a low-shifted Wilcoxon distributions under \(H_A\) is of course arbitrary. But, not more that the standard assumption of independant, 
@@ -221,10 +221,11 @@ where the members of equation~\ref{eq.varianceM} can be found in equation~\ref{e
 We now look at the estimation of \(\lambda \). We shall use the maximum likelihood approach. So assume that the statistic \(M\) has been measured and we now want to maximize \(P_\lambda(M)\). 
 
 One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for different values of \(\lambda \)
+
 \begin{figure}[h!]
 \centering
-\includegraphics[totalheight=8cm]{likelihoodlambdabydistance.png}
-\caption{likelihood function for different values of \(l\)}\label{fig:likelihood}
+\includegraphics[totalheight=8cm]{likelihoodlambdabyM.png}
+\caption{ \(P_\lambda (k)\) as a function of \(\lambda, n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
 There are three diffrent cases for the maximum of the likelihood of the event \(\{M=k\}\).
@@ -239,10 +240,11 @@ Secondly, if \(0<k<nm/2\), \(P_\lambda (k)\) has one and only one maximum. To se
 \lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0
 \]
 Also,
-\[
+\begin{equation}
 \frac{dP_\lambda (k)}{d\lambda} = \frac{-kw_k{(1-\lambda)}^{k-1}\sum_{i=0}^{nm}w_i{(1-\lambda)}^i
-+w_k{(1-\lambda)}^{k}\sum_{i=0}^{nm}w_i{(1-\lambda)}^{i-1}}{{\left[ \sum_{i=0}^{nm}w_i{(1-\lambda)}^i \right]}^2}
-\]
++w_k{(1-\lambda)}^{k}\sum_{i=0}^{nm}i w_i{(1-\lambda)}^{i-1}}{{\left[ \sum_{i=0}^{nm}w_i{(1-\lambda)}^i \right]}^2}
+\label{eq.derivativeP}
+\end{equation}
 So that \(dP_0 (k)/d\lambda = w_k(nm-k/2) > 0\) since \(k<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
 at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda\) reaches 0. 
 We can conclude that there is at least one maximum for the function. To show uniqueness we will investigate the second 
@@ -293,13 +295,21 @@ If \(k>nm/2\) then \(dS(\lambda)/d\lambda\) is always positive so the minimum of
 \(\lambda=0\). The maximum likelyhood estimator is then always equal to 0. This corresponds 
 to a standard (not shifted) Wilcoxon distribution.
 
+We can also use equation~\ref{eq.derivativeP} and set it equal to 0 for \(\hat{\lambda}\). Neglecting the
+denominator, rearranging and simplifying terms leads to:
+\begin{equation}
+	E_{\hat{\lambda}}\left[ M \right] = k
+\end{equation}
+in other works, \(\hat{\lambda}\) is the value of \(\lambda\) tha make the expected value of \(M\) 
+equal to the observed value \(k\).
+
 The maximum likelihood estimator of \(\lambda\) is therefore well defined, even though we do not have an explicit 
 closed-form formula for it. 
 \begin{equation}
 \hat{\lambda_k} = 
 \begin{cases} 
 	1 \mbox{ if } k = 0 \\
-	\mbox{value maximizing} P_\lambda(k) \mbox{ if } 0<k<\frac{mn}{2} \\
+	\mbox{value of }\lambda \mbox{ maximizing } P_\lambda(k) \mbox{ if } 0<k<\frac{mn}{2} \\
 	0 \mbox{ if } k\geq \frac{mn}{2}
 \end{cases}\label{eq.estimlambda}
 \end{equation}
@@ -336,7 +346,7 @@ Instead of reducing the probability of high values of \(M\), the opposit will be
 are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
 values, we will use \(\eta \) instead of \(\lambda \):
 \begin{equation}
-P_\eta \big( M = k \big) = P_\eta \left( k \right) = frac{w_k{(1-\eta)}^{mn-k}}{K_\eta}
+P_\eta \big( M = k \big) = P_\eta \left( k \right) = \frac{w_k{(1-\eta)}^{mn-k}}{K_\eta}
 \label{eq.probhighshift}
 \end{equation}
 Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(M\) are 
@@ -345,7 +355,7 @@ favoured and we have:
 \hat{\eta_k} = 
 \begin{cases} 
 	0 \mbox{ if } k \leq \frac{mn}{2} \\
-	\mbox{value maximizing } P_\eta \left( k \right) \mbox{ if } \frac{mn}{2}<k<mn \\
+	\mbox{value of }\eta \mbox{ maximizing } P_\eta \left( k \right) \mbox{ if } \frac{mn}{2}<k<mn \\
 	1 \mbox{ if } k= mn
 \end{cases}
 \label{eq.estimeta}
@@ -353,15 +363,15 @@ favoured and we have:
 
 And, by virtue of the symetry of the Wilcoxon distribution we have 
 \[
-\hat{\eta_k} = \hat{\lambda_{nm-k}}
+\hat{\eta}_k = \hat{\lambda}_{nm-k}
 \]
 
-We can then combine the two estimators \(\hat{\lambda_k}\) and \(\hat{\eta_k}\) in our analysis 
+We can then combine the two estimators \(\hat{\lambda}_k\) and \(\hat{\eta}_k\) in our analysis 
 of the behaviour of \(M\).
 \begin{itemize}
-	\item Use distribution~\ref{eq.problowdhift} and estimator \(\hat{\lambda_k}\) when \(M<mn/2\) 
-	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta_k}\) when \(M>mn/2\)
-	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda_k} = 0 \) and \(\hat{\eta_k}=0\) if \(M=mn/2\)
+	\item Use distribution~\ref{eq.problowdhift} and estimator \(\hat{\lambda}_k\) when \(M<mn/2\) 
+	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta}_k\) when \(M>mn/2\)
+	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda}_k = 0 \) and \(\hat{\eta}_k=0\) if \(M=mn/2\)
 \end{itemize}
 
 We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
@@ -379,48 +389,48 @@ be made.
 	\(\lambda\) is null and no shift to lower values is more probable. Therfore, there is always a probability to get a 
 	positive value for \(\hat{\lambda}_k\). The same argument can be made for \(\eta\).
 	\item The variance of \(\hat{\lambda}_k\) is very small compared to the variance of the distribution. The variance seems 
-	\item to be decreasing as N and m become large. I need to work on the asymtotic behaviour.
+	to be decreasing as N and m become large. I need to work on the asymtotic behaviour.
 \end{enumerate}
 
 Te biais of the estimator is a minor issue as far as we are concerned because our main goal is to provide an hypothesis 
 testing methodology. As we will see in Section~\ref{sect.2factors} below the biais will impact the alternative hypothesis as 
 much as the null hypothesis.
 
-\begin{table} [ht!]
+\begin{table}[ht!]
 \centering
-\begin{tabular}{lcccc}
-$k$ & $\lambda_{k} / \eta_{nm-k} $ & $\mathcal{L}$ & $\widehat{E[\hat{\lambda}_k]}$ & $\widehat{V[\hat{\lambda}_{k}]}$\\
-\toprule \\
-$0$ & $1.0$ & $1.0$ & $1.8583e-10$ & $1.8583e-10$\\
-$1$ & $0.65854$ & $0.18684$ & $0.012346$ & $0.039459$\\
-$2$ & $0.54825$ & $0.14995$ & $0.024691$ & $0.11771$\\
-$3$ & $0.4825$ & $0.10941$ & $0.037037$ & $0.22785$\\
-$4$ & $0.43584$ & $0.098799$ & $0.049383$ & $0.36699$\\
-$5$ & $0.39968$ & $0.080615$ & $0.061728$ & $0.53344$\\
-$6$ & $0.3701$ & $0.077971$ & $0.074074$ & $0.72614$\\
-$7$ & $0.345$ & $0.068337$ & $0.08642$ & $0.94436$\\
-$8$ & $0.32315$ & $0.066764$ & $0.098765$ & $1.1875$\\
-$9$ & $0.30374$ & $0.060435$ & $0.11111$ & $1.4552$\\
-$10$ & $0.28623$ & $0.058779$ & $0.12346$ & $1.7471$\\
-$11$ & $0.27024$ & $0.054099$ & $0.1358$ & $2.0629$\\
-$12$ & $0.25549$ & $0.053177$ & $0.14815$ & $2.4024$\\
-$13$ & $0.24175$ & $0.04995$ & $0.16049$ & $2.7654$\\
-$14$ & $0.22887$ & $0.048984$ & $0.17284$ & $3.1516$\\
-. &. &. &. &.\\
-. &. &. &. &.\\
-. &. &. &. &.\\
-$31$ & $0.070098$ & $0.035587$ & $0.38272$ & $13.179$\\
-$32$ & $0.062266$ & $0.035503$ & $0.39506$ & $13.968$\\
-$33$ & $0.054476$ & $0.035124$ & $0.40741$ & $14.78$\\
-$34$ & $0.046714$ & $0.035087$ & $0.41975$ & $15.613$\\
-$35$ & $0.038966$ & $0.034795$ & $0.4321$ & $16.469$\\
-$36$ & $0.03122$ & $0.034815$ & $0.44444$ & $17.346$\\
-$37$ & $0.023463$ & $0.034573$ & $0.45679$ & $18.245$\\
-$38$ & $0.015682$ & $0.03464$ & $0.46914$ & $19.166$\\
-$39$ & $0.0078658$ & $0.034461$ & $0.48148$ & $20.108$\\
-$40 \;(=nm/2)$ & $0.0$ & $0.034599$ & $0.49383$ & $21.073$\\
+\begin{tabular}{ccccc}
+$k$ & $\lambda_{k}$ & $\eta_{k} $ & $\mathcal{L}(k)$ \\
+\toprule
+$0$ & $1$ & $0$ & $1$\\
+$1$ & $0.65735$ & $0$ & $0.18703$\\
+$2$ & $0.54256$ & $0$ & $0.15128$\\
+$3$ & $0.47082$ & $0$ & $0.11233$\\
+$4$ & $0.41767$ & $0$ & $0.10421$\\
+$5$ & $0.37482$ & $0$ & $0.088163$\\
+$6$ & $0.33846$ & $0$ & $0.089181$\\
+$7$ & $0.30654$ & $0$ & $0.076926$\\
+$8$ & $0.27779$ & $0$ & $0.073917$\\
+$9$ & $0.25141$ & $0$ & $0.068676$\\
+$10$ & $0.22682$ & $0$ & $0.067504$\\
+$11$ & $0.20362$ & $0$ & $0.063235$\\
+$12$ & $0.18148$ & $0$ & $0.063483$\\
+$13$ & $0.16017$ & $0$ & $0.059507$\\
+$14$ & $0.13949$ & $0$ & $0.059349$\\
+$15$ & $0.11926$ & $0$ & $0.057601$\\
+$16$ & $0.099334$ & $0$ & $0.057341$\\
+$17$ & $0.079589$ & $0$ & $0.055646$\\
+$18$ & $0.059899$ & $0$ & $0.056237$\\
+$19$ & $0.040148$ & $0$ & $0.054637$\\
+$20$ & $0.020221$ & $0$ & $0.055341$\\
+$21$ & $0$ & $0$ & $0.054779$\\
+$22$ & $0$ & $0.020221$ & $0.055341$\\
+$23$ & $0$ & $0.040148$ & $0.054637$\\
+\(\vdots\) &\(\vdots\) &\(\vdots\) &\(\vdots\) \\
+$40$ & $0$ & $0.54256$ & $0.15128$\\
+$41$ & $0$ & $0.65735$ & $0.18703$\\
+$42$ & $0$ & $1$ & $1$\\
 \end{tabular}
-\caption{Example of parameter estimation and estimated moments, \(n=8\) and \(m=10\).  }\label{tbl.lambdahat}
+\caption{Example of estimated \(\lambda\) and \(\eta\), \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
 
 \section{Fitting the model with distributions simulations}\label{sect:simulations}
@@ -432,7 +442,6 @@ values were then ranked and the distribution of the distance from the origin use
 distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
 A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
 distribution observed with the simulation.
-
 
 \subsection{Comparing the model with simulations}\label{simulations}
 Now having a method to estimate the true parameter \(\lambda \) we can roughly asses if the model presented above does come close to situations when 
@@ -448,6 +457,87 @@ against the cumulative distribution with \(\bar{\lambda}\).
 Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
 pretend that the fit should be exact, but rather, that it should not be too far.
 
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-0.5.png}
+        \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-1.0.png}
+        \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-1.5.png}
+        \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(M\) for two normale distributions with different mean}
+\end{figure}
+
+The same simulations were also run for two logistic distributions. As one can see, the impact of 
+the mean difference is felt more slowly.
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-0.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-1.0.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-1.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(M\) for two logistic distributions with different mean}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png}
+        \caption{\(DE(0.0,1)\) vs \(DE(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png}
+        \caption{\(DE(0.0,1)\) vs \(DE(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png}
+        \caption{\(DE(0.0,1)\) vs \(DE(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(M\) for two double-exponential distributions with different mean}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(M\) for two Cauchy distributions with different mean}
+\end{figure}
 
 \section{Experiment with two factors}\label{sect.2factors}
 

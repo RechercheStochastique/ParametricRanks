@@ -77,7 +77,7 @@ function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, low::B
 			K += rel_freq2[i]
 		end
 	else
-		for i in 1:size(distances_vect)[1]
+		for i in 1:size(rel_freq2)[1]
 			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances[i])
 			K += rel_freq2[i]
 		end
@@ -99,22 +99,23 @@ function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distan
 	return(rel_freq2[distance+1])
 end
 
-function momentsshiftedwilcoxon!(infohat::Matrix{Float64}, rel_freq::NamedVector{Float64}, low::Bool)
-	
+function momentsshiftedwilcoxon!(infohat::Matrix{Float64}, rel_freq::NamedVector{Float64})
 	for i in 1:size(infohat)[1]
 		lambda = infohat[i, 2] # ça c'est le bon lambda (on suppose)
-		shifted = shiftedwilcoxon(lambda, rel_freq, low) # donc ça c'est la bonne distribution (on suppose toujours)
+		#eta = infohat[i, 3]
+		shiftedlow = shiftedwilcoxon(lambda, rel_freq, true) # donc ça c'est la bonne distribution (on suppose toujours)
 		mu = 0.0
 		sigma = 0.0
 		for k in 0:size(infohat)[1]-1 # donc on va faire la moyenne sur k
-			prob = shifted[k+1] # la probabilité de k puisqu'on connait le vrai lambda
+			prob = shiftedlow[k+1] # la probabilité de k puisqu'on connait le vrai lambda
 			lambdahat = infohat[k+1, 2] # donc on estimera lambda par lambdahat
 			mu += lambdahat*prob
 			sigma += lambdahat*lambdahat*prob 
 		end
 		sigma -= (mu*mu)
-		infohat[i, 4] = mu
-		infohat[i, 5] = sigma
+		infohat[i, 5] = mu
+		infohat[i, 6] = sigma
+		#shiftedhigh = shiftedwilcoxon(eta, rel_freq, false) # donc ça c'est la bonne distribution (on suppose toujours)
 	end
 	return
 end
@@ -228,24 +229,24 @@ using directly the Wilcoxon distribution. It should be avoided if it needs to be
 In this case the Wilcoxon distribution should be generated using the function twodistribution and fed into the
 first version of the likelihood function.
 """
-function likelihood(rel_freq::NamedVector{Float64}, distance::Integer, nb_step::Integer)
+function likelihood(rel_freq::NamedVector{Float64}, M::Integer, nb_step::Integer)
 	increment = 10.0/Float64(nb_step-1)
 	likelihoods = zeros(Float64, nb_step)
-	lambda = zeros(Float64, nb_step)
+	lambdas = zeros(Float64, nb_step)
 	max = maximum(names(rel_freq)[1])
-	if distance < Integer(trunc(max/2))
+	if M < Integer(trunc(max/2))
 		low = true
 	else
 		low = false
 	end
 	i = 1
 	for step in -10:increment:0
-		lambda[i] = exp(step)
-		rel_freq2 = shiftedwilcoxon(lambda[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
-		likelihoods[i] = rel_freq2[distance+1]
+		lambdas[i] = exp(step)
+		rel_freq2 = shiftedwilcoxon(lambdas[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
+		likelihoods[i] = rel_freq2[M+1]
 		i += 1
 	end
-	return(lambda, likelihoods)
+	return(lambdas, likelihoods)
 end
 
 function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Integer)
@@ -287,32 +288,67 @@ julia> latexexport = [names(lambdahatlist)[1] collect(lambdahatlist)]
 julia> latexify(latexexport, env=:tabular)
 ```
 """
-function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer)::Float64
-	lambdahat = 0.0
-	low = false
-	if distance < maximum(names(rel_freq)[1])
+function lambdahat(rel_freq::NamedVector{Float64}, M::Integer)
+	estimate = 0.0
+	lambda = 0.0
+	eta = 0.0
+	if M < Integer(trunc(size(rel_freq)[1]/2.0)) 
 		low = true
+	else
+		low = false
 	end
-	res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
-	return(res.minimizer)
+	estimate = 0.0
+	res = optimize(estimate -> -shiftedwilcoxon(estimate, rel_freq, M, low), 0.0, 1.0) 
+	if res.minimizer < 0.00000001
+		estimate = 0.0
+	else
+		estimate = res.minimizer
+	end
+	if res.minimizer > 0.99999999
+		estimate = 1.0
+	else
+		estimate = res.minimizer
+	end
+	lambda = 0.0
+	eta = 0.0
+	if M < Integer(trunc(size(rel_freq)[1]/2.0)) 
+		lambda = estimate
+	else
+		eta = estimate
+	end
+	return(; lambda, eta)
 end
 
-function lambdahat(rel_freq::NamedVector{Float64})::DataFrame  # NamedVector{Float64}
+function lambdahat(rel_freq::NamedVector{Float64})::DataFrame
 	halfsize = Integer(trunc((size(rel_freq)[1]/2))) + 1
-	infovect = zeros(Float64, halfsize, 5)
-	#likelihoodvect = zeros(Float64, halfsize)
-	low = true
-	for distance in 0:halfsize-1
-		infovect[distance+1, 1] = distance
+	infovect = zeros(Float64, size(rel_freq)[1], 4)
+	for M in 0:(size(rel_freq)[1])-1
+		if M < halfsize
+			low = true
+		else
+			low = false
+		end
+		infovect[M+1, 1] = M
+#=
 		lambdahat = 0.0
 		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
-		infovect[distance+1, 2] = res.minimizer
-		infovect[distance+1, 3] = shiftedwilcoxon(res.minimizer, rel_freq, distance, low)
+=#
+		lambda, eta = lambdahat(rel_freq, M)
+		infovect[M+1, 2] = lambda
+		infovect[M+1, 3] = eta
+		if M < halfsize
+			low = true
+			estim = lambda
+		else
+			low = false
+			estim = eta
+		end
+		infovect[M+1, 4] = shiftedwilcoxon(estim, rel_freq, M, low)
 	end
-	momentsshiftedwilcoxon!(infovect, rel_freq, low)
+	#momentsshiftedwilcoxon!(infovect, rel_freq)
 	
 	infohats = DataFrame(infovect, :auto)
-	rename!(infohats, ["k", "lambda k / eta k ", "L", "E[lambda k ]", "V[lambda k" ] )
+	rename!(infohats, ["k", "lambda k", "eta k ", "L"] )
 	return(infohats)
 end
 
