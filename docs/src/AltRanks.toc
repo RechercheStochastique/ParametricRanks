@@ -8,4 +8,4 @@
 \contentsline {section}{\numberline {4}Experiment with two factors}{10}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{10}{}%
 \contentsline {subsection}{\numberline {4.2}The \(2 \times J\) experiment}{13}{}%
-\contentsline {subsection}{\numberline {4.3}The \(I \times J\) experiment}{14}{}%
+\contentsline {subsection}{\numberline {4.3}The \(I \times J\) experiment}{13}{}%

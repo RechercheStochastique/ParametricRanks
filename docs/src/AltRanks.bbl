@@ -1,5 +1,20 @@
 \begin{thebibliography}{1}
 
+\bibitem{hampel}
+E.M. Rousseeuw~P.J. Hampel, F.R.~Ronchetti and W.A. Stahel.
+\newblock {\em Robust Statistics, the Approach Based on Influence Functions}.
+\newblock John Wiley and sons, 1986.
+
+\bibitem{montgomery}
+D.C. Montgomery.
+\newblock {\em Design and Analysis of Experients}.
+\newblock John Wiley and sons, 1976.
+
+\bibitem{lehmannranks}
+E.~L. Lehmann.
+\newblock {\em Nonparametrics, Statistical Methods Based on Ranks}.
+\newblock Holden-Day, 1975.
+
 \bibitem{mann}
 H.B. Mann and D.R. Whitney.
 \newblock On a test of wether one of two random variables is stochastically larger than the other.

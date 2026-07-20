@@ -391,6 +391,26 @@ function simulranks(distribution1::UnivariateDistribution, distribution2::Univar
 	return(FreqD)
 end
 
+function simulranks(distribution11::UnivariateDistribution, distribution12::UnivariateDistribution, 
+	distribution21::UnivariateDistribution, distribution22::UnivariateDistribution, N1::Integer, p1::Float64, N2::Integer, p2::Float64, Taillesimul::Integer)::Vector{Integer}
+	FreqD = Vector{Integer}(undef, Taillesimul)
+	N11 = trunc(round(N1*p1))
+	N12 = N1-N11
+	N21 = trunc(round(N2*p2))
+	N22 = N2 - N21
+	for i in 1:Taillesimul
+		sample11 = rand(distribution11, N11)
+		sample12 = rand(distribution12, N12)
+		sample21 = rand(distribution21,N21)
+		sample22 = rand(distribution22,N22)
+
+		ranks = ordinalrank([sample11; sample12; sample21; sample22])
+		ranks2 = ranks[N1+1: N1+N2]
+		FreqD[i] = Integer(sum(ranks2)-(N2*(N2+1)/2))
+	end
+	return(FreqD)
+end
+
 #=
 #############################################################################################
 # Exemple d'utilisation

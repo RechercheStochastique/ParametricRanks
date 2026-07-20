@@ -67,9 +67,9 @@ for item in Mvalues
     println("M= ", item, "  λ= ", lambdaestim)
 end
 
-# Distribution normales
-N11 = 6
-N12 = 7
+# Differents Distribution pour regarder le comportement des rangs.
+N1 = 6
+N1 = 7
 rel_freq = prop(wilcoxon(N11,N12))
 mu1 = 0.0
 sigma1 = 1.0
@@ -89,17 +89,22 @@ for mu2 in R
     #distribution2 = Logistic(mu2,sigma2)
     #distribution1 = DoubleExponential(mu1,sigma1)
     #distribution2 = DoubleExponential(mu2,sigma2)
-    distribution1 = Cauchy(mu1,sigma1)
-    distribution2 = Cauchy(mu2,sigma2)
-    resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+    #distribution1 = Cauchy(mu1,sigma1)
+    #distribution2 = Cauchy(mu2,sigma2)
+    distribution11 = Normal(mu1,sigma1)
+    distribution12 = Normal(mu2,sigma2)
+    distribution21 = Normal(mu1,3*sigma1)
+    distribution22 = Normal(mu2,3*sigma2)
+    #resultatsim = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
+    resultatsim = simulranks(distribution11, distribution12, distribution21, distribution22, N1, 0.05, N2, 0.05, Taillesimul)
     distributionsim = prop(freqtable(resultatsim))
     #Ms = names(distributionsim)[1]
     #gr(fmt=:png, display_type=:none) # gr(fmt=:png, display_type=:gui)
     #graphique = bar!(Ms, collect(distributionsim), label=etiquette, xlims=[0, N11*N12])
-    #graphique = bar(Ms, collect(distributionsim), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", xlims=[0, N11*N12], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"L(%$mu1,1.0) - L(%$mu2,1.0)", xlims=[0, N11*N12], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"C(%$mu1,1.0) - C(%$mu2,1.0)", xlims=[0, N11*N12], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"D-E(%$mu1,1.0) - D-E(%$mu2,1.0)", xlims=[0, N11*N12], color = :black)
+    #graphique = bar(Ms, collect(distributionsim), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
+    #graphique = bar(Ms, collect(distributionsim), label=L"L(%$mu1,1.0) - L(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
+    #graphique = bar(Ms, collect(distributionsim), label=L"C(%$mu1,1.0) - C(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
+    #graphique = bar(Ms, collect(distributionsim), label=L"D-E(%$mu1,1.0) - D-E(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
     #nom = "docs\\src\\images\\histogram_M_normal_" * string(mu1) * "_vs_normal_" * string(mu2) * ".png"
     #nom = "docs\\src\\images\\histogram_M_logistic_" * string(mu1) * "_vs_logistic_" * string(mu2) * ".png"
     #nom = "docs\\src\\images\\histogram_M_Cauchy_" * string(mu1) * "_vs_Cauchy_" * string(mu2) * ".png"
