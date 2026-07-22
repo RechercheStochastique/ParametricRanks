@@ -1,49 +1,48 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: AltRanks.aux
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: unsrt.bst
 Database file #1: ReferencesDenys.bib
-Too many commas in name 1 of "Hampel, F.R. Ronchetti, E.M. Rousseeuw, P.J. and Stahel, W.A." for entry hampel
-while executing---line 944 of file unsrt.bst
-You've used 7 entries,
+You've used 10 entries,
             1791 wiz_defined-function locations,
-            488 strings with 4322 characters,
-and the built_in function-call counts, 1245 in all, are:
-= -- 107
-> -- 40
+            507 strings with 4830 characters,
+and the built_in function-call counts, 1856 in all, are:
+= -- 160
+> -- 62
 < -- 0
-+ -- 17
-- -- 10
-* -- 65
-:= -- 207
-add.period$ -- 21
-call.type$ -- 7
-change.case$ -- 4
++ -- 26
+- -- 16
+* -- 104
+:= -- 307
+add.period$ -- 30
+call.type$ -- 10
+change.case$ -- 6
 chr.to.int$ -- 0
-cite$ -- 7
-duplicate$ -- 65
-empty$ -- 140
-format.name$ -- 10
-if$ -- 283
+cite$ -- 10
+duplicate$ -- 93
+empty$ -- 206
+format.name$ -- 16
+if$ -- 421
 int.to.chr$ -- 0
-int.to.str$ -- 7
-missing$ -- 10
-newline$ -- 38
-num.names$ -- 7
-pop$ -- 25
+int.to.str$ -- 10
+missing$ -- 14
+newline$ -- 53
+num.names$ -- 10
+pop$ -- 34
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 22
+skip$ -- 29
 stack$ -- 0
-substring$ -- 51
-swap$ -- 7
+substring$ -- 93
+swap$ -- 10
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 10
-width$ -- 8
-write$ -- 76
-(There was 1 error message)
+while$ -- 15
+width$ -- 12
+write$ -- 108

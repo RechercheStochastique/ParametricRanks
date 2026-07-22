@@ -50,38 +50,55 @@
 We propose a method, based on ranks to perform hypothesis testing of factorial models with more than one factor.
 \end{abstract}
 
-\keywords{Factorial model, ANOVA, ranks, nonparametric, parameter estimation, hypothesis testing.}
+\keywords{Factorial model, ANOVA, ranks, nonparametric, parameter estimation, hypothesis testing, maximum likelihood ratio test.}
 
 \tableofcontents
 
 \pagenumbering{arabic}
 
 \section{Introduction}
-ANOVA is arguably one of the greatest ahivement in the theory of statistics. One of the main reason for this success is the natural way that variance is
+Analysis Of VAriance (ANOVA) is arguably one of the greatest ahivement in the theory of statistics. Experiments with one or more factors are common practices in applied sciences. If 
+someone want to verify if these factors have a significative effect on the observations, ANOVA provides a simple and elegant way to do so. 
+The theory is well developed and the method is widely used in practice. The model underlying the theory is linear and a statistical test of hypothesis is done on the 
+so-called ``null hypothesis'', noted \(\mathcal{H_0}\) that some parameters of the model have a null value. This is done against the ``alternate hypothesis'' 
+\(\mathcal{H_A}\) that the investigated parameters are not null and therefore have a significative effect on the observations. 
+
+One of the main reason for the success of ANOVA is the natural way that variance is
 decomposed into the effect of the factors and the remaining variance left once the impact of model is removed. The formula make sense event before 
 probabilities are considered. As a matter of fact, one could argue that the ANOVA table can be explained and justified almost entirely without considering 
-probabilities. These are only needed at the end to compute the p-value, providing a maximum value over which there is a agreement that the null
-hypothesis should be rejected. The assumption of a normally distributed independant random noise with constant variance is only needed then to 
-provide a limit that makes sense.
+probabilities. These are only needed at the end to compute the p-value, providing a maximum value over which there is an agreement that the null
+hypothesis of not significant parameters,should be rejected. The assumption of a normally distributed independant random noise with constant 
+variance is only needed then to provide a limit that makes sense.
 
-Issues with ANOVA are well known since it has been studied extensively in the past to validate, or not, its power. One of the main weakness is itslack of 
+Issues with ANOVA are well known since it has been studied extensively in the past to validate, or not, its power. One of the main weakness is its lack of 
 robustness raising concerns about the p-value for small samples or with random errors having distribution very dissimilar to the Gauss-Laplace equation.
 The introduction of rank based tests of hypothesis was mainly drived by the need to find an alternative not suffering the same shortcommings. 
 Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruscal-Wallis statistics
-has remained the limits so far given that the behaviour of the ranks when comparing two or more groups not having the exact same distribution is 
-complex and very dependant of these distributions. A good discussion on the need for robust statistical techniques can be found in~\cite{hampel}
+has remained the limits so far given that the behaviour of the ranks when comparing populations influenced by two or more 
+factors does not have a simple distribution even under the null hypothesis. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
+will discuss the correlation Spearman coefficient, Kendall's \(\tau\) or regression analysis. However, the full potential of ANOVA to treat 
+experiments with an arbitrary number of factors has not been matched by a similar rank based methodology. Alternative approaches have been proposed, 
+such as the rank transform method~\cite{conover} or the aligned rank transform method~\cite{mansouri}.
 
-In this paper we propose a partial solution to this limitation. The approach we take is to assume a certain form for the distribution of the ranks 
+An alternative to rank based statistics is to use robust statistics. The idea is to use a statistic which is not sensitive to outliers or to 
+the distribution of the random noise. A good discussion on the need for robust statistical techniques can be found in~\cite{hampel}. 
+
+In this paper we propose a solution to the two-factor analysis with ranks. The approach we take is to assume a certain form for the distribution of the ranks 
 when the populations being compared are not the same. This will allow us to design a testing methodology which, we hope, will make as much sense to 
 the potential users as the ANOVA does. The assumption on the ranks distribution will be used to compute reasonnable limit of hypothesis
 rejection (p-value). We argue that the p-value obtained by our method are no more arbitrary than for ANOVA and provide a reasonnable robust alternative 
-to the stadnard Fisher distribution.
+to the stadnard Fisher distribution. One way to look at this is to consider ANOVA as a pre-ranking model and the rank transform as a post-ranking model where little 
+assumption is made on the statistical distribution of the ranks and ANOVA techniques are expected to behave sutable well enough to be of practical use. Our approach 
+is a post-ranking model but we do assume a specific distribution on ranks and design a test of hypothesis that matches this assumption and provide exact rejection regions 
+and p-values.
 
-In section 1 we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
-an estimation of the unique parameter characterizing this distribution. In section two we then use this model to provide the estimation of the joint 
-distribution of four populations of a \(2 \times 2\) factorial model with an example. We determine the rejection region of the null hypothesis of now interaction 
-effect in the model. In section three we generalize this approach of \(2 \times J\) and an \(I \times J\) experiments with examples. Section four present some 
-Monte Carlo simulations comparing the power of the proposed approach under different conditions.
+In Section~\ref{sect.twopopulations} we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
+an estimation of the unique parameter characterizing this distribution. In Section~\ref{sect.simulations} we look, via Monte-Carlo simulations, at 
+how well ourm model fits the result of ranking two populations with probability distribution functions differing by a shif in mean.
+In Section~\ref{sect.2x2} we then use this model to provide the estimation of the joint 
+distribution of four populations of a \(I \times J\) factorial model. Starting with the simpler \(2 \times 2\) case we generalize it to an arbitrary
+number of cases for each treatment. Some examples of use are provided with the equivalent ANOVA analysis and rank transform method in 
+Section~\ref{sect.examples}. The power of each approach is compared. Conclusions are drawn in Section~\ref{sect.conclusion}.
 
 In a standard two-factor experiment, randoms variables are measured, each being submitted to different values for two factors~\cite{montgomery}. The 
 observations are therefore indexed with two values of the factors and a sequential number for all observations having the same combination of 
@@ -100,7 +117,7 @@ and \(\epsilon_{ijk}\) are independant, identically distributed white noise with
 Tis approach has led t othe powerfull theory of Analysis of Variance, also known for short as ``ANOVA''. A vast body of knowledge is available 
 on this matter and it is still widly used in experimental sciences.
 
-\section{Comparing two populations with ranks}
+\section{Comparing two populations with ranks}\label{sect.twopopulations}
 Assume that we want to perform a statistical comparison of two populations using ranks~\cite{lehmannranks}. 
 If we have \(n\) observations \(X_1,\ldots,X_n\) from the first group with continous 
 probability distribution \(f\) and \(m\) observations \(Y_1,\ldots,Y_m\) from the second with probability distribution \(g\). 
@@ -112,14 +129,14 @@ The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon rank sum~\cite{
 
 There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis \(\mathcal{H_0}\) that the probability distributons 
  \(f\) and \(g\) are the same, then the distribution of the statistic \(M\) can be easily computed given that all \(B\) results have the same probability. The 
-probability than \(M\) has a given value \(k\) is therefore equal to the number of orderings giving a value \(k\) for \(M\). There is no closed-form expression 
-for that finite probability distribution, but table, for different values of \(n\) and \(m\), are availables and most statistical packages
-will provide those. So, let
+probability than \(M\) has a given value \(k\) is therefore equal to the number of rank configurations such that \(M = k\). There is no closed-form expression 
+for that finite probability distribution, but tables, for different values of \(n\) and \(m\), are availables and most statistical packages
+will also provide them. So, let
 \begin{equation}
 P_0\left( M = k \right) = P_0\big(k) = w_k \; \; k=0,\ldots,nm
 \end{equation}\label{eq.problowdhift}
 We call equation~\ref{eq.problowdhift} the Wilcoxon distribution.
-The index 0 for the probability symbol will become useful in Section~\ref{sect.lowshift} below. 
+The index 0 for the probability symbol will become clear in Section~\ref{sect.lowshift} below. 
 We have the following property for \(P_0\):
 \[
 \begin{aligned}
@@ -144,9 +161,9 @@ where
  K_\lambda = \sum_{k=0}^{nm} w_k {(1-\lambda)}^k
  \]
 is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution \(P_\lambda \) 
-the low-shifted Wilcoxon distribution with parameter \(\lambda \). Note that \(K_0 = 1\) and \(K_1 = 1/w_0\)
+the low-shifted Wilcoxon distribution with parameter \(\lambda \) bacause it favour lower ranks for the \(n\) observations frompopulation 1. 
 
-From equation~\ref{eq.generating}, we have:
+Note that \(K_0 = 1\) and \(K_1 = 1/w_0\) and, from equation~\ref{eq.generating}, we have:
 \[
 K_\lambda = {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^{n}(1-{(1-\lambda)}^i)\prod_{i=1}^{m}(1-{(1-\lambda)}^i)}
 \]
@@ -154,18 +171,18 @@ K_\lambda = {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\pr
 Graphs of this distribution
 for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
 values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Wilcoxon distribution, 
-valid under the null hypothesis.
+valid under the null hypothesis of no difference between the probability distributions of the two populations.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[totalheight=8cm]{Shiftedwilcoxondistributions.png}
+\includegraphics[width=0.8\textwidth]{Shiftedwilcoxondistributions.png} % [totalheight=8cm]
 \caption{\(P_\lambda(k) \) when \(n=6\) and \(m=17\)}\label{fig:histogram}
 \end{figure}
 
 Assuming that \(M\) has a low-shifted Wilcoxon distributions under \(\mathcal{H_A}\) is of course arbitrary. But, not more that the standard assumption of independant, 
 identically distributed errors with a \(N(0,\sigma)\) distribution.
-As long as the theory leads to meaningfull testing statistics, the true, but unknown, distribution of \(M\) is only relavant when the rejection 
-region for \(\mathcal{H_0}\) is set. We shall discuss later in Section~\ref{sect:simulations} how well it fits with standard continuous distributions.
+As long as the theory leads to meaningfull testing statistics, the true, but unknown, distribution of \(M\) is only relevant when the rejection 
+region for \(\mathcal{H_0}\) is set. We shall discuss later in Section~\ref{sect.simulations} how well it fits with standard continuous distributions.
 
 We have:
 \[
@@ -240,7 +257,7 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for dif
 
 \begin{figure}[h!]
 \centering
-\includegraphics[totalheight=8cm]{likelihoodlambdabyM.png}
+\includegraphics[width=0.8\textwidth]{likelihoodlambdabyM.png}
 \caption{ \(P_\lambda (k)\) as a function of \(\lambda, n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
@@ -316,7 +333,7 @@ denominator, rearranging and simplifying terms leads to:
 \begin{equation}
 	E_{\hat{\lambda}}\left[ M \right] = k
 \end{equation}
-in other works, \(\hat{\lambda}\) is the value of \(\lambda \) tha make the expected value of \(M\) 
+in other words, \(\hat{\lambda}\) is the value of \(\lambda \) that make the expected value of \(M\) 
 equal to the observed value \(k\).
 
 The maximum likelihood estimator of \(\lambda \) is therefore well defined, even though we do not have an explicit 
@@ -333,19 +350,20 @@ closed-form formula for it.
 Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
 number of possible values for \(\hat{\lambda_k}\). These can be calculated for any given pair \(n\), \(m\) and \(k\). 
 
-Given the true, but unknown, value of \(\lambda \) it is therefor possible to compute the expected value and the variance of our estimator by:
+Given the true, but unknown, value of \(\lambda \) it is therefore possible to compute the expected value and the variance of our estimator by:
 \[
 \begin{aligned}
-	E(\hat{\lambda_k}) =& \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\lambda)}^k}{K_\lambda} \\
-	V(\hat{\lambda_k}) =& \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K_\lambda}
+	E(\hat{\lambda}_k) =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\lambda)}^k}{K_\lambda} \\
+	V(\hat{\lambda}_k) =& \sum_{d=0}^{nm} {\big(\hat{\lambda}_k - E(\hat{\lambda}_k) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K_\lambda}
 \end{aligned}
 \]
 
 Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
 \[
 \begin{aligned}
-	\widehat{E\left[ \hat{\lambda_k} \right]} =& \sum_{k=0}^{nm} \hat{\lambda_k} \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda}}} \\
-	\widehat{V\left[ \hat{\lambda_k}\right] } =& \sum_{d=0}^{nm} {\big(\hat{\lambda_k} - E(\hat{\lambda_k}) \big)}^2 \frac{w_k {(1-\hat{\lambda})}^k}{K_{\hat{\lambda}}}
+	\widehat{E\left[ \hat{\lambda}_k \right]} =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\hat{\lambda}_k)}^k}{K_{\hat{\lambda}}} \\
+	\widehat{V\left[ \hat{\lambda}_k\right] } =& \sum_{d=0}^{nm} {\big(\hat{\lambda}_k - 
+        \widehat{E(\hat{\lambda}_k)} \big)}^2 \frac{w_k {(1-\hat{\lambda}_k)}^k}{K_{\hat{\lambda}_k}}
 \end{aligned}
 \]
 
@@ -356,7 +374,7 @@ The likelihood measured for the value of \(\hat{\lambda_k}\) is given by
 \end{equation}
 Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
-\subsection{High shifted distributions and combining} 
+\subsection{High shifted Wilcoxon distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
 Instead of reducing the probability of high values of \(M\), the opposit will be done. The equations developped above 
 are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
@@ -389,11 +407,6 @@ of the behaviour of \(M\).
 	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta}_k\) when \(M>mn/2\)
 	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda}_k = 0 \) and \(\hat{\eta}_k=0\) if \(M=mn/2\)
 \end{itemize}
-
-We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
-two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
-with more than one factor. But before we proceed we will look at how the behaviour of \(M\) under different 
-cases with simulations and see how close our models fits.
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
 \(\lambda \) and \(\eta \) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
@@ -449,9 +462,17 @@ much as the null hypothesis.
 \caption{Example of estimated \(\lambda \) and \(\eta \), \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
 
-\section{Fitting the model with distributions simulations}\label{sect:simulations}
-The models presented above has been, so far, assumed to be representative of real situations. We now look at the distribution of ranks when comparing
-two populations with know distributions using Monte Carlo simulation. 
+We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
+two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
+with two factors. But before we proceed we will look at how the behaviour of \(M\) under different 
+cases with simulations and see how close our models fits.
+
+\section{Fitting the model with distributions simulations}\label{sect.simulations}
+The models presented above has been, so far, assumed to be representative of real situations. If we take a ``pre ranking'' approach, we may ask ourselves what 
+are the distribution functions that would lead to a distribution of ranks that is well approximated by the shifted Wilcoxon distributions.
+
+In order to do so, we will use Monte Carlo simulations. Generating random samples from two populations with different distributions, we will rank the observations 
+and compute the Mann-Whitney statistic \(M\). To simplify matters, we shal only consider pairs of distributions differing by a shift parameter.
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
@@ -477,17 +498,17 @@ pretend that the fit should be exact, but rather, that it should not be too far.
     \centering
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-0.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-0.5.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-1.0.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-1.0.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_normal_0.0_vs_normal_-1.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-1.5.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two normale distributions with different mean}
@@ -499,17 +520,17 @@ the mean difference is felt more slowly.
     \centering
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-0.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-0.5.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-1.0.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.0.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_logistic_0.0_vs_logistic_-1.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.5.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two logistic distributions with different mean}
@@ -519,17 +540,17 @@ the mean difference is felt more slowly.
     \centering
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-0.5,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-1.0,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two double-exponential distributions with different mean}
@@ -539,17 +560,17 @@ the mean difference is felt more slowly.
     \centering
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
     \end{subfigure}
     \begin{subfigure}[t]{0.3\textwidth}
         \centering
-		\includegraphics[totalheight=3.3cm]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png}
+		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two Cauchy distributions with different mean}
@@ -689,7 +710,9 @@ statistic~\cite{kruskal} was designed to take this into account.
 
 \subsection{The \(I \times J\) experiment}\label{sect.IxJ}
 
+\section{Examples of use and comparison with other methods}\label{sect.examples}
 
+\section{Conclusions}\label{sect.conclusion}
 
 \bibliography{ReferencesDenys}{}
 \bibliographystyle{unsrt}

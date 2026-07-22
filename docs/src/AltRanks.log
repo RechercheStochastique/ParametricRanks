@@ -1,41 +1,41 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.16)  18 JUL 2026 12:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  21 JUL 2026 17:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex
-(/mnt/D/Denys/git/ParametricRanks/docs/src/AltRanks.tex
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-06-18>
-(/home/denys/.TinyTeX/texmf-dist/tex/latex/base/article.cls
+**c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex
+(c:/Users/denys/Documents/Git/ParametricRanks/docs/src/AltRanks.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-03-20>
+(C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
 Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(/home/denys/.TinyTeX/texmf-dist/tex/latex/base/size12.clo
+(C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
 File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count276
-\c@section=\count277
-\c@subsection=\count278
-\c@subsubsection=\count279
-\c@paragraph=\count280
-\c@subparagraph=\count281
-\c@figure=\count282
-\c@table=\count283
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen150
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
-Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/home/denys/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (/home/denys/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count284
-\Gm@cntv=\count285
-\c@Gm@tempcnt=\count286
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
 \Gm@bindingoffset=\dimen151
 \Gm@wd@mp=\dimen152
 \Gm@odd@mp=\dimen153
@@ -45,31 +45,31 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layouthoffset=\dimen157
 \Gm@layoutvoffset=\dimen158
 \Gm@dimlist=\toks18
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
-Package: amsmath 2026/05/19 v2.18d AMS math features
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
-(/home/denys/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+(C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen159
-)) (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+)) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen160
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count287
+\inf@bad=\count286
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count288
-\leftroot@=\count289
+\uproot@=\count287
+\leftroot@=\count288
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count290
-\DOTSCASE@=\count291
+\classnum@=\count289
+\DOTSCASE@=\count290
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -82,20 +82,20 @@ LaTeX Info: Redefining \Bigg on input line 724.
 \big@size=\dimen161
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count292
+\macc@depth=\count291
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count293
+\c@MaxMatrixCols=\count292
 \dotsspace@=\muskip17
-\c@parentequation=\count294
-\dspbrk@lvl=\count295
+\c@parentequation=\count293
+\dspbrk@lvl=\count294
 \tag@help=\toks20
-\row@=\count296
-\column@=\count297
-\maxfields@=\count298
+\row@=\count295
+\column@=\count296
+\maxfields@=\count297
 \andhelp@=\toks21
 \eqnshift@=\dimen162
 \alignsep@=\dimen163
@@ -107,64 +107,63 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \multlinegap=\skip52
 \multlinetaggap=\skip53
 \mathdisplay@stack=\toks23
-LaTeX Info: Redefining \[ on input line 2965.
-LaTeX Info: Redefining \] on input line 2966.
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/dutchcal.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/dutchcal\dutchcal.sty
 Package: dutchcal 2011/06/16 v1 U/dutchcal
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/xkeyval/xkeyval.sty
-Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
- (/home/denys/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/home/denys/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
 \XKV@toks=\toks24
 \XKV@tempa@toks=\toks25
-\XKV@tempb@toks=\toks26
 )
-\XKV@depth=\count299
+\XKV@depth=\count298
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
 LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 8.
 LaTeX Font Info:    Overwriting math alphabet `\mathcal' in version `bold'
 (Font)                  U/dutchcal/m/n --> U/dutchcal/b/n on input line 9.
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen168
 \Gin@req@width=\dimen169
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/tools/hhline.sty
-Package: hhline 2026/05/02 v2.05 Table rule package (DPC)
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/enumitem/enumitem.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/tools\hhline.sty
+Package: hhline 2020/01/04 v2.04 Table rule package (DPC)
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip54
 \enit@outerparindent=\dimen170
-\enit@toks=\toks27
+\enit@toks=\toks26
 \enit@inbox=\box55
-\enit@count@id=\count300
-\enitdp@description=\count301
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
+\enit@count@id=\count299
+\enitdp@description=\count300
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip55
-\multirow@cntb=\count302
+\multirow@cntb=\count301
 \multirow@dima=\skip56
 \bigstrutjot=\dimen171
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen172
 \captionmargin=\dimen173
@@ -176,32 +175,32 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen179
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count303
-\c@continuedfloat=\count304
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/caption/subcaption.sty
+\c@caption@flags=\count302
+\c@continuedfloat=\count303
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count305
+\c@subfigure=\count304
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count306
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/subfig/subfig.sty
+\c@subtable=\count305
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/subfig\subfig.sty
 Package: subfig 2005/06/28 ver: 1.3 subfig package
-\c@KVtest=\count307
+\c@KVtest=\count306
 \sf@farskip=\skip57
 \sf@captopadj=\dimen180
 \sf@capskip=\skip58
 \sf@nearskip=\skip59
 \sf@top=\skip60
 \sf@bottom=\skip61
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/jknapltx/mathrsfs.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\mathrsfs.sty
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 \symrsfs=\mathgroup6
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/appendix/appendix.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/appendix\appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
-\c@@pps=\count308
-\c@@ppsavesec=\count309
-\c@@ppsaveapp=\count310
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+\c@@pps=\count307
+\c@@ppsavesec=\count308
+\c@@ppsaveapp=\count309
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen181
 \lightrulewidth=\dimen182
@@ -213,46 +212,45 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen188
 \cmidrulekern=\dimen189
 \defaultaddspace=\dimen190
-\@cmidla=\count311
-\@cmidlb=\count312
+\@cmidla=\count310
+\@cmidlb=\count311
 \@aboverulesep=\dimen191
 \@belowrulesep=\dimen192
-\@thisruleclass=\count313
-\@lastruleclass=\count314
+\@thisruleclass=\count312
+\@lastruleclass=\count313
 \@thisrulewidth=\dimen193
 )
-\c@thm=\count315
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/url/url.sty
+\c@thm=\count314
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-) (/home/denys/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
 Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count316
+\etb@tempcnta=\count315
 )
-\csq@reset=\count317
-\csq@gtype=\count318
-\csq@glevel=\count319
-\csq@qlevel=\count320
-\csq@maxlvl=\count321
-\csq@tshold=\count322
-\csq@ltx@everypar=\toks28
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def
+\csq@reset=\count316
+\csq@gtype=\count317
+\csq@glevel=\count318
+\csq@qlevel=\count319
+\csq@maxlvl=\count320
+\csq@tshold=\count321
+\csq@ltx@everypar=\toks27
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def
 File: csquotes.def 2026-05-19 v5.2p csquotes generic definitions (JAW)
 )
 Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
 Package csquotes Info: ... configuration file loaded successfully.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.cfg
 File: csquotes.cfg 
 ))
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... none found.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count323
-)
-No file AltRanks.aux.
+\l__color_backend_stack_int=\count322
+) (AltRanks.aux)
 \openout1 = `AltRanks.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
@@ -269,6 +267,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
 LaTeX Font Info:    ... okay on input line 39.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
 LaTeX Font Info:    ... okay on input line 39.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -303,252 +302,156 @@ LaTeX Font Info:    ... okay on input line 39.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(/home/denys/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count323
+\scratchdimen=\dimen194
+\scratchbox=\box56
+\nofMPsegments=\count324
+\nofMParguments=\count325
+\everyMPshowfont=\toks28
+\MPscratchCnt=\count326
+\MPscratchDim=\dimen195
+\MPnumerator=\count327
+\makeMPintoPDFobject=\count328
+\everyMPtoPDFconversion=\toks29
+) (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: subfig package v1.3 is loaded.
 Package caption Info: End \AtBeginDocument code.
-
-No file AltRanks.toc.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 47.
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\ursfs.fd
+File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
+) (AltRanks.toc)
 \tf@toc=\write3
 \openout3 = `AltRanks.toc'.
 
-
-LaTeX Warning: Citation `hampel' on page 1 undefined on input line 72.
-
-[1
-
-{/home/denys/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 82.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 82.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-LaTeX Font Info:    Trying to load font information for U+rsfs on input line 82.
- (/home/denys/.TinyTeX/texmf-dist/tex/latex/jknapltx/ursfs.fd
-File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
-)
-
-LaTeX Warning: Citation `montgomery' on page 2 undefined on input line 86.
-
-
-LaTeX Warning: Citation `lehmannranks' on page 2 undefined on input line 104.
-
-
-LaTeX Warning: Citation `mann' on page 2 undefined on input line 111.
-
-
-LaTeX Warning: Citation `wilcoxon' on page 2 undefined on input line 111.
-
-LaTeX Font Info:    Trying to load font information for U+dutchcal on input line 113.
-(/home/denys/.TinyTeX/texmf-dist/tex/latex/dutchcal/udutchcal.fd
+LaTeX Font Info:    Trying to load font information for U+dutchcal on input line 63.
+ (C:\Users\denys\AppData\Local\Programs\MiKTeX\tex/latex/dutchcal\udutchcal.fd
 File: udutchcal.fd 2011/06/16 Fontinst v1.933 font definitions for U/dutchcal.
 )
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.95pt on input line 113.
+(Font)              scaled to size 10.95pt on input line 63.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 8.0pt on input line 113.
+(Font)              scaled to size 8.0pt on input line 63.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 6.0pt on input line 113.
+(Font)              scaled to size 6.0pt on input line 63.
+ [1
 
-
-LaTeX Warning: Reference `eq.problowdhift' on page 2 undefined on input line 121.
-
-
-LaTeX Warning: Reference `sect.lowshift' on page 2 undefined on input line 122.
-
-[2]
-
-LaTeX Warning: Citation `DiBucchianico' on page 3 undefined on input line 131.
-
-
-LaTeX Warning: Reference `eq.lowshiftprob' on page 3 undefined on input line 146.
-
-
-LaTeX Warning: Reference `eq.generating' on page 3 undefined on input line 149.
-
-
-LaTeX Warning: Reference `fig:histogram' on page 3 undefined on input line 155.
-
-<./images/Shiftedwilcoxondistributions.png, id=21, 602.25pt x 401.5pt>
+{C:/Users/denys/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3]
+<./images/Shiftedwilcoxondistributions.png, id=24, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxondistributions.png Graphic file (type png)
 <use ./images/Shiftedwilcoxondistributions.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxondistributions.png  used on input line 161.
-(pdftex.def)             Requested size: 341.43895pt x 227.62204pt.
+Package pdftex.def Info: ./images/Shiftedwilcoxondistributions.png  used on input line 178.
+(pdftex.def)             Requested size: 375.80544pt x 250.54478pt.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 12.0pt on input line 162.
-
-LaTeX Warning: Reference `sect:simulations' on page 3 undefined on input line 168.
-
-[3]
-
-LaTeX Warning: Reference `eq.esperanceM' on page 4 undefined on input line 193.
-
-[4 <./images/Shiftedwilcoxondistributions.png>]
-
-LaTeX Warning: Reference `eq.varianceM' on page 5 undefined on input line 234.
-
-
-LaTeX Warning: Reference `eq.derivlogfdelambda' on page 5 undefined on input line 234.
-
-
-LaTeX Warning: Reference `eq.esperanceM' on page 5 undefined on input line 234.
-
-
-LaTeX Warning: Reference `eq.derivsecondelogfdelambda' on page 5 undefined on input line 234.
-
-
-LaTeX Warning: Reference `fig:likelihood' on page 5 undefined on input line 239.
-
-<./images/likelihoodlambdabyM.png, id=30, 602.25pt x 401.5pt>
+(Font)              scaled to size 12.0pt on input line 179.
+ [4] [5 <./images/Shiftedwilcoxondistributions.png>]
+<./images/likelihoodlambdabyM.png, id=32, 602.25pt x 401.5pt>
 File: ./images/likelihoodlambdabyM.png Graphic file (type png)
 <use ./images/likelihoodlambdabyM.png>
-Package pdftex.def Info: ./images/likelihoodlambdabyM.png  used on input line 243.
-(pdftex.def)             Requested size: 341.43895pt x 227.62204pt.
-[5 <./images/likelihoodlambdabyM.png>] [6]
-
-LaTeX Warning: Reference `eq.derivativeP' on page 7 undefined on input line 314.
-
-[7]
-
-LaTeX Warning: Reference `eq.estimatedlikelihood' on page 8 undefined on input line 357.
-
-
-LaTeX Warning: Reference `eq.problowdhift' on page 8 undefined on input line 388.
-
-
-LaTeX Warning: Reference `eq.probhighshift' on page 8 undefined on input line 389.
-
-
-LaTeX Warning: Reference `tbl.lambdahat' on page 8 undefined on input line 398.
-
-
-LaTeX Warning: Reference `sect.2factors' on page 8 undefined on input line 412.
-
-[8]
-
-LaTeX Warning: Reference `eq.lowshiftprob' on page 9 undefined on input line 459.
-
-[9]
-<./images/histogram_M_normal_0.0_vs_normal_-0.5.png, id=50, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/likelihoodlambdabyM.png  used on input line 260.
+(pdftex.def)             Requested size: 375.80544pt x 250.54478pt.
+ [6 <./images/likelihoodlambdabyM.png>] [7] [8] [9] [10]
+<./images/histogram_M_normal_0.0_vs_normal_-0.5.png, id=52, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png  used on input line 480.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png  used on input line 501.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.0pt on input line 481.
+(Font)              scaled to size 10.0pt on input line 502.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 7.0pt on input line 481.
+(Font)              scaled to size 7.0pt on input line 502.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 5.0pt on input line 481.
-<./images/histogram_M_normal_0.0_vs_normal_-1.0.png, id=51, 602.25pt x 401.5pt>
+(Font)              scaled to size 5.0pt on input line 502.
+<./images/histogram_M_normal_0.0_vs_normal_-1.0.png, id=53, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png  used on input line 485.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_normal_0.0_vs_normal_-1.5.png, id=52, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png  used on input line 506.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_normal_0.0_vs_normal_-1.5.png, id=54, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png  used on input line 490.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png, id=53, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png  used on input line 511.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png, id=55, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png  used on input line 502.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png, id=54, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png  used on input line 523.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png, id=56, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png  used on input line 507.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png, id=55, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png  used on input line 528.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png, id=57, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png  used on input line 512.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png, id=56, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png  used on input line 533.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png, id=58, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png  used on input line 522.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png, id=57, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png  used on input line 543.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png, id=59, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png  used on input line 527.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png, id=58, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png  used on input line 548.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png, id=60, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png  used on input line 532.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png, id=59, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png  used on input line 553.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png, id=61, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png  used on input line 542.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png, id=60, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png  used on input line 563.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png, id=62, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png  used on input line 547.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
-<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png, id=61, 602.25pt x 401.5pt>
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png  used on input line 568.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
+<./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png, id=63, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png  used on input line 552.
-(pdftex.def)             Requested size: 140.83954pt x 93.89418pt.
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png  used on input line 573.
+(pdftex.def)             Requested size: 40.86815pt x 27.24405pt.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 14.4pt on input line 560.
-
-
-LaTeX Warning: Reference `eq.ANOVAIxJ' on page 10 undefined on input line 562.
-
-[10 <./images/histogram_M_normal_0.0_vs_normal_-0.5.png> <./images/histogram_M_normal_0.0_vs_normal_-1.0.png> <./images/histogram_M_normal_0.0_vs_normal_-1.5.png> <./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png>] [11 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png>]
-
-LaTeX Warning: Reference `tbl.lambdahat' on page 12 undefined on input line 618.
-
-[12]
-
-LaTeX Warning: Reference `sect.2x2' on page 13 undefined on input line 667.
-
-
-LaTeX Warning: Reference `eq.G2xJ' on page 13 undefined on input line 683.
-
-
-LaTeX Warning: Citation `kruskal' on page 13 undefined on input line 688.
-
-(./AltRanks.bbl) [13] (./AltRanks.aux)
+(Font)              scaled to size 14.4pt on input line 581.
+ [11 <./images/histogram_M_normal_0.0_vs_normal_-0.5.png> <./images/histogram_M_normal_0.0_vs_normal_-1.0.png> <./images/histogram_M_normal_0.0_vs_normal_-1.5.png> <./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png>] [12] [13] (AltRanks.bbl [14]) [15] (AltRanks.aux)
  ***********
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-06-18>
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-03-20>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 6142 strings out of 469158
- 107139 string characters out of 5460351
- 540620 words of memory out of 5000000
- 35059 multiletter control sequences out of 15000+600000
- 644070 words of font info for 106 fonts, out of 8000000 for 9000
- 16 hyphenation exceptions out of 8191
- 69i,13n,117p,415b,656s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/denys/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/denys/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on AltRanks.pdf (13 pages, 421424 bytes).
+ 6464 strings out of 467691
+ 113314 string characters out of 5414987
+ 546430 words of memory out of 5000000
+ 35421 multiletter control sequences out of 15000+600000
+ 644416 words of font info for 107 fonts, out of 8000000 for 9000
+ 1143 hyphenation exceptions out of 8191
+ 69i,13n,117p,427b,651s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\denys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/dutchcal/DutchCalReg.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on AltRanks.pdf (15 pages, 469296 bytes).
 PDF statistics:
- 151 PDF objects out of 1000 (max. 8388607)
- 86 compressed objects within 1 object stream
+ 160 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  71 words of extra memory for PDF output out of 10000 (max. 10000000)
 

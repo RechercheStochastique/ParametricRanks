@@ -1,23 +1,43 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{lehmannranks}
+Erich~Leo Lehmann.
+\newblock {\em Nonparametrics, Statistical Methods Based on Ranks}.
+\newblock Holden-Day, 1975.
+
+\bibitem{kolassa}
+J.~E. Kolassa.
+\newblock {\em An Introduction to Nonparametric Statistics}.
+\newblock Chapman and Hall/CRC, 2021.
+
+\bibitem{conover}
+W.~J. Conover.
+\newblock The rank transformation—an easy and intuitive way to connect many
+  nonparametric methods to their parametric counterparts for seamless teaching
+  introductory statistics courses.
+\newblock {\em WIREs comput Stat}, 4:432--438, 2012.
+
+\bibitem{mansouri}
+H.~Mansouri and F.~Zhang.
+\newblock Simultaneous aligned rank transform tests in analysis of covariance
+  based on pairwise ranking.
+\newblock {\em Communications in Statistics - Theory and Methods},
+  55(2):372--395, 2026.
 
 \bibitem{hampel}
-E.M. Rousseeuw~P.J. Hampel, F.R.~Ronchetti and W.A. Stahel.
+F.~R. Hampel, E.~M. Ronchetti, P.~J. Rousseeuw, and W.~A. Stahel.
 \newblock {\em Robust Statistics, the Approach Based on Influence Functions}.
 \newblock John Wiley and sons, 1986.
 
 \bibitem{montgomery}
-D.C. Montgomery.
+D.~C. Montgomery.
 \newblock {\em Design and Analysis of Experients}.
 \newblock John Wiley and sons, 1976.
 
-\bibitem{lehmannranks}
-E.~L. Lehmann.
-\newblock {\em Nonparametrics, Statistical Methods Based on Ranks}.
-\newblock Holden-Day, 1975.
-
 \bibitem{mann}
-H.B. Mann and D.R. Whitney.
-\newblock On a test of wether one of two random variables is stochastically larger than the other.
+H.~B. Mann and D.~R. Whitney.
+\newblock On a test of wether one of two random variables is stochastically
+  larger than the other.
 \newblock {\em Ann. Math. Statist}, 18(1):50--60, 1947.
 
 \bibitem{wilcoxon}
@@ -28,10 +48,11 @@ F.~Wilcoxon.
 \bibitem{DiBucchianico}
 A.~Di Bucchianico.
 \newblock Combinatorics, computer algebra and wilcoxon-mann-whitney test.
-\newblock {\em Journal of Statistical Planning and Inference}, 79:349--364, 1999.
+\newblock {\em Journal of Statistical Planning and Inference}, 79:349--364,
+  1999.
 
 \bibitem{kruskal}
-W.H. Kruskal and W.~A. Wallis.
+W.~H. Kruskal and W.~A. Wallis.
 \newblock Use of ranks in one-criterion variance analysis.
 \newblock {\em JASA}, 47(260), 1952.
 

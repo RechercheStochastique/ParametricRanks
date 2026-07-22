@@ -69,8 +69,8 @@ end
 
 # Differents Distribution pour regarder le comportement des rangs.
 N1 = 6
-N1 = 7
-rel_freq = prop(wilcoxon(N11,N12))
+N2 = 7
+rel_freq = prop(wilcoxon(N1,N2))
 mu1 = 0.0
 sigma1 = 1.0
 sigma2 = 1.0
@@ -79,28 +79,27 @@ R = range(-1.5, step=0.5, stop=0.0)
 lambdas = zeros(Float64, length(R))
 mus = zeros(Float64, length(R))
 stdvarlambda = zeros(Float64, length(R))
-i = 1
-#bar()
+mu_i = 1
+bar()
 for mu2 in R
-    mus[i] = mu2
-    #distribution1 = Normal(mu1,sigma1)
-    #distribution2 = Normal(mu2,sigma2)
+    mus[mu_i] = mu2
+    distribution1 = Normal(mu1,sigma1)
+    distribution2 = Normal(mu2,sigma2)
     #distribution1 = Logistic(mu1,sigma1)
     #distribution2 = Logistic(mu2,sigma2)
     #distribution1 = DoubleExponential(mu1,sigma1)
     #distribution2 = DoubleExponential(mu2,sigma2)
     #distribution1 = Cauchy(mu1,sigma1)
     #distribution2 = Cauchy(mu2,sigma2)
-    distribution11 = Normal(mu1,sigma1)
-    distribution12 = Normal(mu2,sigma2)
-    distribution21 = Normal(mu1,3*sigma1)
-    distribution22 = Normal(mu2,3*sigma2)
-    #resultatsim = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
-    resultatsim = simulranks(distribution11, distribution12, distribution21, distribution22, N1, 0.05, N2, 0.05, Taillesimul)
+    #distribution11 = Normal(mu1,sigma1)
+    #distribution12 = Normal(mu2,sigma2)
+    #distribution21 = Normal(mu1,3*sigma1)
+    #distribution22 = Normal(mu2,3*sigma2)
+    resultatsim = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
+    #resultatsim = simulranks(distribution11, distribution12, distribution21, distribution22, N1, 0.05, N2, 0.05, Taillesimul)
     distributionsim = prop(freqtable(resultatsim))
-    #Ms = names(distributionsim)[1]
+    Ms = names(distributionsim)[1]
     #gr(fmt=:png, display_type=:none) # gr(fmt=:png, display_type=:gui)
-    #graphique = bar!(Ms, collect(distributionsim), label=etiquette, xlims=[0, N11*N12])
     #graphique = bar(Ms, collect(distributionsim), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
     #graphique = bar(Ms, collect(distributionsim), label=L"L(%$mu1,1.0) - L(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
     #graphique = bar(Ms, collect(distributionsim), label=L"C(%$mu1,1.0) - C(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
@@ -118,27 +117,29 @@ for mu2 in R
     lambdachapeau = zeros(Float64, size(resultatsim)[1])
     lambdamoy = 0.0
     variancelambda = 0.0
-    for i in 1:size(resultatsim)[1]
-        lambdachapeau[i], eta = lambdahat(rel_freq, resultatsim[i])
-        lambdamoy += lambdachapeau[i]
-        variancelambda += (lambdachapeau[i] * lambdachapeau[i])
+    for sim in 1:size(resultatsim)[1]
+        lambdachapeau[sim], eta = lambdahat(rel_freq, resultatsim[sim])
+        lambdamoy += lambdachapeau[sim]
+        variancelambda += (lambdachapeau[sim] * lambdachapeau[sim])
     end
     distrlambdachapeau = prop(freqtable(lambdachapeau))
     Ms = names(distrlambdachapeau)[1]
-    #graphique = bar(Ms, collect(distrlambdachapeau), label=L"N(0,1) vs N(-1.5,1))", xlims=[0, N11*N12])
+    println(distrlambdachapeau)
+    graphique = bar!(Ms, collect(distrlambdachapeau), label=L"N(0,1) vs N(-1.5,1))", xlims=[0.0, 1.0])
     #nom = "histogram lambda, normal " * string(mu1) * " vs normal " * string(mu2) * ".png"
     #savefig(graphique, nom) 
 
     lambdamoy /= size(resultatsim)[1]
-    lambdas[i] = lambdamoy
+    lambdas[mu_i] = lambdamoy
     variancelambda /= size(resultatsim)[1]
     variancelambda -= (lambdamoy * lambdamoy)
     stdvarlambda = sqrt(variancelambda)
     println(distribution1, " vs ", distribution2)
     println("Lambda estimé: ", lambdamoy, "  écart-type de l'estimation: ", stdvarlambda)
     # il faut mettre mu et lambdamoy dans un stack pour faire le graphique
-    i += 1
+    mu_i += 1
 end
+
 scatter(mus,lambdas, xlim=[minimum(R), maximum(R)], ylim=[0.0,1.0], label=L"\lambda")
 scatter!(mus,(lambdas .- (1.96*stdvarlambda)), xlim=[minimum(R), maximum(R)], ylim=[0.0,1.5], label=L"\lambda-3\sigma", markershape=[:hline],
     markerstrokewidth=2)
