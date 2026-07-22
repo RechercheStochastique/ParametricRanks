@@ -158,9 +158,6 @@ OUTPUT AltRanks.pdf
 INPUT C:\Users\denys\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\vf\public\dutchcal\dutchcal-r.vf
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\rdutchcalr.tfm
-INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\vf\public\dutchcal\dutchcal-r.vf
-INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
-INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\rdutchcalr.tfm
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 INPUT .\images\Shiftedwilcoxondistributions.png
 INPUT .\images\Shiftedwilcoxondistributions.png
@@ -175,6 +172,9 @@ INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\sym
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\dutchcal-r.tfm
 INPUT C:\Users\denys\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\vf\public\dutchcal\dutchcal-r.vf
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\rdutchcalr.tfm
 INPUT .\images\likelihoodlambdabyM.png
 INPUT .\images\likelihoodlambdabyM.png
 INPUT .\images\likelihoodlambdabyM.png
@@ -264,6 +264,24 @@ INPUT .\images\histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png
 INPUT .\images\histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png
 INPUT .\images\histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png
 INPUT .\images\histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-1.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_-0.5.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
+INPUT .\images\histogram lambda_normal_0.0_normal_0.0.png
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\dutchcal-r.tfm
 INPUT .\AltRanks.bbl
 INPUT .\AltRanks.bbl

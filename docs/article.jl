@@ -125,9 +125,10 @@ for mu2 in R
     distrlambdachapeau = prop(freqtable(lambdachapeau))
     Ms = names(distrlambdachapeau)[1]
     println(distrlambdachapeau)
-    graphique = bar!(Ms, collect(distrlambdachapeau), label=L"N(0,1) vs N(-1.5,1))", xlims=[0.0, 1.0])
-    #nom = "histogram lambda, normal " * string(mu1) * " vs normal " * string(mu2) * ".png"
-    #savefig(graphique, nom) 
+    graphique = bar(Ms, collect(distrlambdachapeau), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", 
+        xlims=[0.0, 1.0], show=true, color = :black)
+    nom = "docs\\src\\images\\histogram lambda_normal_" * string(mu1) * "_normal_" * string(mu2)* ".png"
+    savefig(graphique, nom) 
 
     lambdamoy /= size(resultatsim)[1]
     lambdas[mu_i] = lambdamoy
