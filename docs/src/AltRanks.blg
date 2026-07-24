@@ -2,47 +2,52 @@ This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: AltRanks.aux
 Reallocating 'name_of_file' (item size: 1) to 16 items.
-Reallocating 'name_of_file' (item size: 1) to 6 items.
-The style file: unsrt.bst
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainurl.bst
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: ReferencesDenys.bib
-You've used 10 entries,
-            1791 wiz_defined-function locations,
-            507 strings with 4830 characters,
-and the built_in function-call counts, 1856 in all, are:
-= -- 160
-> -- 62
+You've used 11 entries,
+            2943 wiz_defined-function locations,
+            699 strings with 6483 characters,
+and the built_in function-call counts, 4129 in all, are:
+= -- 409
+> -- 128
 < -- 0
-+ -- 26
-- -- 16
-* -- 104
-:= -- 307
-add.period$ -- 30
-call.type$ -- 10
-change.case$ -- 6
++ -- 47
+- -- 34
+* -- 175
+:= -- 616
+add.period$ -- 33
+call.type$ -- 11
+change.case$ -- 46
 chr.to.int$ -- 0
-cite$ -- 10
-duplicate$ -- 93
-empty$ -- 206
-format.name$ -- 16
-if$ -- 421
+cite$ -- 11
+duplicate$ -- 122
+empty$ -- 433
+format.name$ -- 34
+if$ -- 1105
 int.to.chr$ -- 0
-int.to.str$ -- 10
+int.to.str$ -- 11
 missing$ -- 14
-newline$ -- 53
-num.names$ -- 10
-pop$ -- 34
+newline$ -- 58
+num.names$ -- 22
+pop$ -- 114
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 39
 quote$ -- 0
-skip$ -- 29
+skip$ -- 311
 stack$ -- 0
-substring$ -- 93
-swap$ -- 10
+substring$ -- 150
+swap$ -- 11
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 0
+type$ -- 36
 warning$ -- 0
-while$ -- 15
-width$ -- 12
-write$ -- 108
+while$ -- 27
+width$ -- 13
+write$ -- 118

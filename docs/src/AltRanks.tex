@@ -134,8 +134,8 @@ for that finite probability distribution, but tables, for different values of \(
 will also provide them. So, let
 \begin{equation}
 P_0\left( M = k \right) = P_0\big(k) = w_k \; \; k=0,\ldots,nm
-\end{equation}\label{eq.problowdhift}
-We call equation~\ref{eq.problowdhift} the Wilcoxon distribution.
+\end{equation}\label{eq.prowilcoxon}
+We call equation~\ref{eq.prowilcoxon} the Wilcoxon distribution.
 The index 0 for the probability symbol will become clear in Section~\ref{sect.lowshift} below. 
 We have the following property for \(P_0\):
 \[
@@ -153,14 +153,14 @@ And the probability generating function of the distribution \(P_0\) is given by~
 
 \subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
 We now assume that the distribution of \(M\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
- \begin{equation}\label{eq.lowshiftprob}
+ \begin{equation}
  P_\lambda \left( M=k \right) = P_\lambda \left(k \right) = \frac{w_k {(1-\lambda)}^k}{K(\lambda)} = \frac{P_0(M=k){(1-\lambda)}^k}{K(\lambda)} \; \; \lambda \in[0,1]
-\end{equation}
+\end{equation}\label{eq.problowdhift}
 where
  \[
  K(\lambda) = \sum_{k=0}^{nm} w_k {(1-\lambda)}^k
  \]
-is the normalizing constant for equation~\ref{eq.lowshiftprob}. We call distribution \(P_\lambda \) 
+is the normalizing constant for equation~\ref{eq.problowdhift}. We call distribution \(P_\lambda \) 
 the low-shifted Wilcoxon distribution with parameter \(\lambda \) bacause it favour lower ranks for the \(n\) observations frompopulation 1. 
 
 Note that \(K(0) = 1\) and \(K(1) = 1/w_0\) and, from equation~\ref{eq.generating}, we have:
@@ -280,11 +280,10 @@ Also,
 \end{equation}
 So that \(dP_0 (k)/d\lambda = w_k(nm-k/2) > 0\) since \(k<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
 at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda \) reaches 0. 
-We can conclude that there is at least one maximum for the function. To show uniqueness 
-we simply have to look at equation~\ref{eq.derivlogfdelambda} and~\ref{eq.derivsecondelogfdelambda}
+We can conclude that there is at least one maximum for the function. 
 
-we will investigate the second 
-derivative. But, to simplify formulas, we shall work on the derivatives of \(1/P_\lambda(k)\) instead of \(P_\lambda(k)\) and 
+To show uniqueness we will now investigate the second derivative. 
+But, to simplify formulas, we shall work on the derivatives of \(1/P_\lambda(k)\) instead of \(P_\lambda(k)\) and 
 seek a unique minimum instead of a unique maximum. Let
 \[
 S(\lambda)= \frac{1}{P_\lambda(k)} = \frac{\sum_{i=0}^{nm}w_i{(1-\lambda)}^i}{w_k{(1-\lambda)}^k}
@@ -364,15 +363,15 @@ Given the true, but unknown, value of \(\lambda \) it is therefore possible to c
 Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
 \[
 \begin{aligned}
-	\widehat{E\left[ \hat{\lambda}_k \right]} =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\hat{\lambda}_k)}^k}{K_{\hat{\lambda}}} \\
+	\widehat{E\left[ \hat{\lambda}_k \right]} =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)} \\
 	\widehat{V\left[ \hat{\lambda}_k\right] } =& \sum_{d=0}^{nm} {\big(\hat{\lambda}_k - 
-        \widehat{E(\hat{\lambda}_k)} \big)}^2 \frac{w_k {(1-\hat{\lambda}_k)}^k}{K_{\hat{\lambda}_k}}
+        \widehat{E(\hat{\lambda}_k)} \big)}^2 \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)}
 \end{aligned}
 \]
 
-The likelihood measured for the value of \(\hat{\lambda_k}\) is given by 
+The likelihood measured for the value of \(\hat{\lambda}_k\) is given by 
 \begin{equation}
-\mathcal{L}_{\hat{\lambda_k}} = P_{\hat{\lambda_k}} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda_k})}^k}{K_{\hat{\lambda_k}}} 
+P_{\hat{\lambda}_k} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)} 
 \label{eq.estimatedlikelihood}
 \end{equation}
 Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
@@ -406,7 +405,7 @@ And, by virtue of the symetry of the Wilcoxon distribution we have
 We can then combine the two estimators \(\hat{\lambda}_k\) and \(\hat{\eta}_k\) in our analysis 
 of the behaviour of \(M\).
 \begin{itemize}
-	\item Use distribution~\ref{eq.problowdhift} and estimator \(\hat{\lambda}_k\) when \(M<mn/2\) 
+	\item Use distribution~\ref{eq.prowilcoxon} and estimator \(\hat{\lambda}_k\) when \(M<mn/2\) 
 	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta}_k\) when \(M>mn/2\)
 	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda}_k = 0 \) and \(\hat{\eta}_k=0\) if \(M=mn/2\)
 \end{itemize}
@@ -480,7 +479,7 @@ and compute the Mann-Whitney statistic \(M\). To simplify matters, we shal only 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
 distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
-A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.lowshiftprob} would math the observed 
+A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.problowdhift} would math the observed 
 distribution observed with the simulation.
 
 \subsection{Comparing the model with simulations}\label{simulations}
@@ -499,19 +498,24 @@ pretend that the fit should be exact, but rather, that it should not be too far.
 
 \begin{figure}[!ht]
     \centering
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-0.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_0.0.png}
+        \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-0.5.png} 
         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-1.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.0.png} 
         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_normal_0.0_vs_normal_-1.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.5.png}
         \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two normal distributions with different mean}\label{fig.simulationsNormal}
@@ -521,19 +525,24 @@ The same simulations were also run for two logistic distributions. As one can se
 the mean difference is felt more slowly.
 \begin{figure}[!ht]
     \centering
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-0.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_0.0.png} % [totalheight=3.3cm]
+        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-0.5.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.0.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.5.png} % [totalheight=3.3cm]
         \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two logistic distributions with different mean}\label{fig.simulationsLogistic}
@@ -541,19 +550,24 @@ the mean difference is felt more slowly.
 
 \begin{figure}[!ht]
     \centering
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png} % [totalheight=3.3cm]
+        \caption{\(DE(0.0,1)\) vs \(DE(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png} % [totalheight=3.3cm]
         \caption{\(DE(0.0,1)\) vs \(DE(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two double-exponential distributions with different mean}\label{fig.simulationsDE}
@@ -561,19 +575,19 @@ the mean difference is felt more slowly.
 
 \begin{figure}[!ht]
     \centering
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png} % [totalheight=3.3cm]
         \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
     \end{subfigure}
     \caption{Simulation of \(M\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchy}
@@ -583,19 +597,19 @@ Another way of looking at the simulations is to plot the distribution of \(\hat{
 In Figure~\ref{fig.lambdahat}, we have plotted the distribution of \(\hat{\lambda}_k\) for the same simulations as above.
 \begin{figure}[!ht]
     \centering
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram lambda_normal_0.0_normal_-1.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-1.0.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram lambda_normal_0.0_normal_-0.5.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-0.5.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.3\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
-		\includegraphics[width=0.29\textwidth]{histogram lambda_normal_0.0_normal_0.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_0.0.png} % [totalheight=3.3cm]
         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
     \end{subfigure}
     \caption{Distribution of \(\hat{\lambda}_k\) for two normal distributions}\label{fig.lambdahat}
@@ -644,59 +658,87 @@ But, this hypothesis is similat as saying that \((1,1)\) differs to group \((1,2
 the same. If we compare group \((2,1)\) differs to group \((2,2)\) it is the same situation. Therefore 
 ranking observations of the group \((1,1)\) versus group \((1,2)\) and ranking observations of the group \((2,1)\) versus group \((2,2)\) should 
 yield the same distribution of ranks. This opens the door for a maximum likelihood ratio test of hypothesis with 
-\(\mathcal{H}_0\) being that the \(\lambda\) parameter is the case in both cases. And 
-the alternative hypothesis \(\mathcal{H}_A\) being that the \(\lambda\) parameter is different in both cases. 
+\(\mathcal{H}_0\) being that the \(\lambda\) (or \(\eta\)) parameter is the same in both cases. And 
+the alternative hypothesis \(\mathcal{H}_A\) being that the \(\lambda\) (or \(\eta\)) parameter is different in both cases. 
 The maximum likelihood ratio test is a very standard way of building tests of hypothesis.  
-We propose to do the same with our statistical modeling of the ranks. 
+We will do the same with our statistical modeling of the ranks. 
 
 Say we ranks observations of population \((1,1)\) and \((1,2)\). We have 
-\(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(M_1=k_1\). Similarly, we rank observations of the groups 
-\((2,1)\) and \((2,2)\) and get \(M_2=k_2\). The likelihood of the result \(k_1\) and \(k_2\) under \(\mathcal{H}_0\) can be computed 
+\(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(M_1=k\). Similarly, we rank observations of the groups 
+\((2,1)\) and \((2,2)\) and get \(M_2=l\). The likelihood of the result \(k\) and \(l\) under \(\mathcal{H}_0\) can be computed 
 as the product of the likelihood when maximised using a common parameter estimate. The likelihood under \(\mathcal{H}_A\) 
 is given by the product of the likelihoods when a separate estimation is performed. The distribution of \(M_1\) and \(M_2\) are both 
 shifted Wilcoxon but the population sizes are different. So, the weight \(w_k\) are different and the range is also different (\(n_1m_1\) 
 versus \(n_1m_1\)). The weight \(w_k\) are also different. In order to limit the use of indexes and complicate formulas we will use 
-\(v_k\; k=0,\ldots \, n_1m_1\) and \(w_k\; k=0,\ldots \, n_2m_2\) to differenciate. Further, we will use \(\lambda_1 \) and \(\lambda_2 \) for 
-the distributions under \(\mathcal{H}_A\) and \(lambda_{.}\) to refer to the common \(\lambda\) parameter under \(\mathcal{H}_0\).
+\(v_k\; k=0,\ldots \, n_1m_1\) and \(w_k\; k=0,\ldots \, n_2m_2\) to differenciate. 
 
-The normalizing constants of each distribution is also different, even if the shift parameters are the same because to the sample size differences. 
-We shall use \({K(\lambda)}_1 \) and \({K(\lambda)}_. \) to indicate the normalizing constants for the first groups with size \(n_1,m_1\).
-For the second groups of size \(n_2,m_2\), we shal use \({L(\lambda)}_2 \) and \({L(\lambda)}_. \). 
-So, \(K(\lambda) \) and \(L(\lambda) \) are not equal even if the shift parameter is the same, unless the experiment is balanced. 
 
-The null hypothesis is therefore \(\mathcal{H}_0:\;\lambda_1 = \lambda_2 = \lambda_. \) and the joint distribution of \(M_1\) and \(M_2\) is given by:  
-\[
-P_{\lambda_.}\left( M_1=k_1, M_2=k_2 \right) = \frac{w_k{(1-\lambda.)}^{k}}{{K(\lambda)}_.} \frac{v_l{(1-\lambda_.)}^{l}}{{L(\lambda)}_.}
-\]
+In the discussion below, to simplify notation, we will only mention parameter \(\lambda\). But it has to be understood that if we are maximizing 
+the likelihood of \(M_1\) or \(M_2\), we mean that we will use \(\hat{\eta}\) instead of \(\hat{\lambda}\) when the Mann-Whitney statistic is 
+larger that the mean value \(n_1m_1/2\) or \(n_2m_2/2\). The likelihood of the observation will also change from equation~\ref{eq.problowdhift} 
+to~\ref{eq.probhighshift} to correspond to a shift to higher ranks. This simplification is implicit for the remaining of this paper.
+
+We will use \(\lambda_{c}\) to refer to the ``common'' \(\lambda\) parameter under \(\mathcal{H}_0\) and \(\lambda_1 \) and \(\lambda_2 \) for 
+the disctict distributions under \(\mathcal{H}_A\).
+
+The normalizing constants of each distribution of \(M_1\) and \(M_2\) are also different, even if the shift parameters are the same because to the sample size differences. 
+We shall use \({K_1(\lambda_1)} \) to indicate the normalizing constants for the first groups with size \(n_1,m_1\) 
+when the parameter is estimated seperately (\(\mathcal{H}_A\)) and \({K_1(\lambda_{c})} \) when the combined parameter is used (\(\mathcal{H}_0\)).
+Similarly, for the second group of size \(n_2,m_2\), we shal use \({K_2(\lambda_2)} \) and \({K_2(\lambda_{c})} \). 
+So, \(K_1(\lambda) \) and \(K_2(\lambda) \) are not equal even if the shift parameter is the same, unless \(n_1= n_2\) and \(m_1= m_2\). 
+
+The null hypothesis is therefore \(\mathcal{H}_0:\;\lambda_1 = \lambda_2 = \lambda_{c} \) and the joint distribution of \(M_1\) and \(M_2\) is given by:  
+\begin{equation}
+P_{\lambda_{c}}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\lambda_{c})}^{k}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}
+\end{equation}\label{eq.probH0}
 with
 \[
-{K(\lambda)}_. = \sum_{k=0}^{n_1m_1} w_k{(1-\lambda_.)}^k \mbox{ and } {L(\lambda)}_. = \sum_{l=0}^{n_2m_2} v_k{(1-\lambda_.)}^l
+{K_1(\lambda_{c})} = \sum_{k=0}^{n_1m_1} w_k{(1-\lambda_{c})}^k \mbox{ and } {K_2(\lambda_{c})} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_{c})}^l
 \]
 
 The joint distribution of \(M_1\) and \(M_2\) under \(\mathcal{H}_A\) is given by:
 \[
-P_{\lambda_1\, \lambda_2}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\lambda_1)}^{k}}{{K(\lambda)}_1} \frac{v_l{(1-\lambda_2)}^{l}}{{L(\lambda)}_2}
+P_{\lambda_1\, \lambda_2}\left( M_1=k, M_2=l \right) = \frac{w_k{(1-\lambda_1)}^{k}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}
 \] 
 where  
 \[
-{K(\lambda)}_1 = \sum_{k=0}^{n_1m_1} w_k{(1-\lambda_1)}^k \mbox{ and } {L(\lambda)}_2 = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_2)}^l
+{K_1(\lambda_1)} = \sum_{k=0}^{n_1m_1} w_k{(1-\lambda_1)}^k \mbox{ and } {K_2(\lambda_2)} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_2)}^l
 \]
 
-Under \(\mathcal{H}_0\) we have a joint maximum likelihood estimator \(\hat{\theta}\) and under \(\mathcal{H}_A\) we have 
-both \(\hat{\lambda}_k\) and \(\hat{\gamma}_l\). The likelihood ratio test is given by:
-\[
-\frac{\mathcal{L}_\theta}{\mathcal{L}_{\lambda\gamma}} =
-\frac{K_{\hat{\theta}}^{-1}w_k{(1-\hat{\theta})}^{k} L_{\hat{\theta}}^{-1}v_l{(1-\hat{\theta})}^{l}}{K_{\hat{\lambda}}^{-1}w_k{(1-\hat{\lambda})}^{k} L_{\hat{\gamma}}^{-1}v_l{(1-\hat{\gamma})}^{l}}
-\]
+The likelihood ratio test is then given by:
+\begin{equation}
+%\frac{\mathcal{L}_\theta}{\mathcal{L}_{\lambda\gamma}} =
+\mathcal{L}(k,l) = \frac{P_{\lambda_{c}}\left( M_1=k, M_2=l \right)}{P_{\lambda_1\, \lambda_2}\left( M_1=k, M_2=l \right)} = 
+%\frac{ \frac{w_k{(1-\lambda_{c})}^{k}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}  }{ \frac{w_k{(1-\lambda_1)}^{k}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}  } =
+\frac{w_k{(1-\lambda_{c})}^{k}v_l{(1-\lambda_{c})}^{l}}{{K_1(\lambda_{c})} {K_2(\lambda_{c})}}
+\frac{{K_1(\lambda_1)}{K_2(\lambda_2)}}{w_k{(1-\lambda_1)}^{k}v_l{(1-\lambda_2)}^{l}}
+\end{equation}\label{eq.likelihoodratio}
 
-The maximum likelihood ratio can be computed for all \(n_1m_1 \times n_2m_2\) values that the couple of random variable 
-\(M_1\) and \(M_2\) can take. The denominator is provided by table as Table~\ref{tbl.lambdahat}. For the numerator, we 
-need a \(n_1m_1 \times n_2m_2\) table where the likelihood of the joint observation \(k,l\) using the common maximum likelihood 
-estimator of \(\lambda \).
+In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(k,l\) that the couple of 
+random variable \(M_1\) and \(M_2\) can take. We also need to compute the probability of the couple \(k,l\) under the null hypothesis: \(\lambda_{c}\). 
+Then we pick all couples \(k,l\) with the smallest likelihood ratio so that the sum of their probabilities is less or equal 
+to \(\alpha \) (ususally 10\% or 5\%). This will be our rejection region.
 
-Having the result, we need a critaria to reject \(\mathcal{H}_0\). This is usually done when the ratio is too small or, equivalently, when the 
-negative value of the logarithm of the ratio is too large. The critical value is determined such that the probability of 
-rejecting \(\mathcal{H}_0\) when it is in fact true, is not more than \(\alpha \) (ususally 10\% or 5\%).
+In detail the steps are as follow:
+\begin{enumerate}
+    \item From \(n_1,m_1, n_2,m_2\) build a \(n_1m_1 \times n_2m_2\) tables for each possible values of \(k\) and \(l\). Each entry in the table is computed using equation~\ref{eq.likelihoodratio}. 
+        The combined parameter estimate \(\hat{\lambda}_{c}\) and the individual estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
+        computed for each table element.
+    \item Build a second table of the same size as the previous one and compute the probability of the couple \(k,l\) using equation~\ref{eq.probH0}
+    \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha\) pick
+        another entry in the first table with the second lowest value and add its corresponding probability to the first selected entry. Proceed like
+        that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha\). These entries correspond
+        to the couples \(k,l\) that are ine the rejection region.
+    \item Perform the experiment and compute \(M_1\) and \( M_2\) after ranking along one of the factor. See if is falls in the rejection region. If so 
+        the null hypothesis must be rejected and an interaction factor is significant in your experiment.
+    \item If the null hypothesis is not rejected, then one may proceed with a standard Mann-Whitey test on each factor to see if any has a significant impact.
+\end{enumerate}
+
+The proposed procedure may seem a bit complex since it involve three function maximisation for each \(n_1m_1n_2m_2\) entries, plus the computation of the Wilcoxon 
+distribution prior to these. But nowadays, a simple personnal computer can easily achieve this tacks. A Julia package has been produced for that~(\cite{altranks}).
+
+The main difference in our approach to the rank transform is that we perform the ranking seperately for the two possible values of one factor. The values 
+of the Mann-Whitney statistic are then compared to see if they differ significantly.
 
 Let 
 \begin{equation}\label{eq.G2x2}
@@ -769,5 +811,5 @@ statistic~\cite{kruskal} was designed to take this into account.
 \section{Conclusions}\label{sect.conclusion}
 
 \bibliography{ReferencesDenys}{}
-\bibliographystyle{unsrt}
+\bibliographystyle{plainurl}
 \end{document}

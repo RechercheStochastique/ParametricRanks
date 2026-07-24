@@ -6,8 +6,8 @@
 \contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{9}{}%
 \contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{11}{}%
 \contentsline {section}{\numberline {4}Experiment with two factors}{12}{}%
-\contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{12}{}%
-\contentsline {subsection}{\numberline {4.2}The \(2 \times J\) experiment}{14}{}%
-\contentsline {subsection}{\numberline {4.3}The \(I \times J\) experiment}{15}{}%
-\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{15}{}%
-\contentsline {section}{\numberline {6}Conclusions}{15}{}%
+\contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{13}{}%
+\contentsline {subsection}{\numberline {4.2}The \(2 \times J\) experiment}{17}{}%
+\contentsline {subsection}{\numberline {4.3}The \(I \times J\) experiment}{18}{}%
+\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{18}{}%
+\contentsline {section}{\numberline {6}Conclusions}{18}{}%
