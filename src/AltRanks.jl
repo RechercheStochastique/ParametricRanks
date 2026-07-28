@@ -1,25 +1,11 @@
 module AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics
 
-export wilcoxon
-"""
-	function wilcoxon(N1::Integer, N2::Integer)
-
-Will generate the frequency distribution of a standard Wilcoxon distribution with sample sizes N1 and N2.
-
-Usage:
-```
-julia> freqW = wilcoxon(N1,N2) # to get the absolute frequencies of the distances
-julia> rel_freqW = prop(freqW) # to get the distribution (summing to 1)
-```
-
-Returns the result in a NamedTable
-"""
-function wilcoxon(N1::Integer, N2::Integer)::NamedVector
+function fwilcoxon(N1::Int, N2::Int)
 	iter_combi = CoolLexCombinations(N1+N2,N2)
-	vect_combi = collect(iter_combi);
-	vect_distance = zeros(Integer, size(vect_combi));
+	vect_combi = collect(iter_combi)
+	vect_distance = zeros(Integer, size(vect_combi)[1])
 	min = Integer(N2*(N2+1)/2)
 	i = 1
 	for item in vect_combi
@@ -27,349 +13,510 @@ function wilcoxon(N1::Integer, N2::Integer)::NamedVector
 		i = i+1
 	end
 	
-	freq_distance = freqtable(vect_distance)
-	return(freq_distance)
-end
-
-function shiftcoeff(a::Float64, n::Integer)
-	coef = 1.0 - a
-	c = a
-	for i in 2:n
-		coef *=  (1 - c)
-		c *= a
+	freq_distance = prop(freqtable(vect_distance))
+	w = collect(freq_distance)
+	cw = zeros(Float64, size(w)[1])
+	cw[1] = w[1]
+	for i in 2:size(w)[1]
+		cw[i] = cw[i-1] + w[i]
 	end
-	return(coef)
+	return(w, cw)
 end
 
-function normalizingconst(lambda::Float64, N1::Integer, N2::Integer)::Float64
-	a = 1 - lambda
-	K = shiftcoeff(a, N1+N2)/(shiftcoeff(a, N1)*shiftcoeff(a, N2))
-	K /= binomial(N1+N2, N2)
-	return(K)
+export wilcoxon
+"""
+	struct wilcoxon(N1::Integer, N2::Integer)
+
+Structure inheriting from distributions.DiscreteUnivariateDistribution
+"""
+struct wilcoxon <: DiscreteUnivariateDistribution
+    n1::Int
+    n2::Int
+    w::Vector{Float64}
+	cw::Vector{Float64}
+	function wilcoxon(n1::Int, n2::Int)
+		 if (n1 < 1 || n2 < 1)
+			return nothing
+		 end
+		 w, cw = fwilcoxon(n1, n2)
+		 new(n1, n2, w, cw)
+	end
+end
+
+function prtwilcoxon(io::IO, wil::wilcoxon)
+	print(io, "Wilcoxon(", wil.n1, ", ", wil.n2, ")")
+end
+
+Base.show(io::IO, wil::wilcoxon) = prtwilcoxon(io, wil)
+
+#export pdf
+function Distributions.pdf(wil::wilcoxon, k::Int)
+	return wil.w[k+1]
+end
+
+function Base.getindex(wil::wilcoxon, k::Int)
+	if insupport(wil, k)
+		return wil.w[k+1]
+	else
+		return 0.0
+	end
+end
+
+#export rand
+#function rand(rng::AbstractRNG, wil::wilcoxon)
+function Base.rand(rng::AbstractRNG, wil::wilcoxon)
+	x = rand(rng, 1)
+	i = 0
+	while x > wil.cw[i]
+		i += 1
+	end
+	return i-1
+end
+#=
+function rand(wil::wilcoxon, t::Int)::Vector{Int}
+	sample = zeros(Int, t)
+	while t > 0
+		x = rand(rng, 1)
+		i = 0
+		while x > wil.cw[i]
+			i += 1
+		end
+		sample[t] = i-1
+	end
+	return sample
+end
+=#
+#function sampler(wil::wilcoxon) = wil
+#
+#end
+
+#export logpdf
+#function logpdf(wil::wilcoxon, x::Real)
+function Distributions.logpdf(wil::wilcoxon, x::Real)
+	if insupport(wil, x) == false 
+		return -Inf
+	end
+	if x != trunc(x)
+		return -Inf
+	end
+	i = Int(trunc(x))
+	return log(wil.w[i+1])
+end
+
+#export cdf
+#function cdf(wil::wilcoxon, x::Real)
+function Distributions.cdf(wil::wilcoxon, x::Real)
+	i = Int(round(x))
+	return wil.cw[i+1]
+end
+
+#export quantile
+#function quantile(wil::wilcoxon, q::Real)
+function Distributions.quantile(wil::wilcoxon, q::Real)
+	return cdf(wil, q)
+end
+
+#export minimum
+#function minimum(wil::wilcoxon)
+function Base.minimum(wil::wilcoxon)
+	return(0)
+end
+
+#export maximum
+#function maximum(wil::wilcoxon)
+function Base.maximum(wil::wilcoxon)
+	return(wil.n1*wil.n2)
+end
+
+#export insupport
+#function insupport(wil::wilcoxon, x::Real)
+function Distributions.insupport(wil::wilcoxon, x::Real)
+	if x != trunc(x) 
+		return false
+	end
+	if x < 0.0 || x > maximum(wil) 
+		return false
+	end
+	return true
+end
+
+#export mean
+#function mean(wil::wilcoxon)
+function Statistics.mean(wil::wilcoxon)
+	return(Float64(wil.n1)*Float64(wil.n2)/2.0)
+end
+
+#export var
+#function var(wil::wilcoxon)
+function Distributions.var(wil::wilcoxon)
+	x1 = Float64(wil.n1)
+	x2 = Float64(wil.n2)
+	return x1*x2*(x1 + x2)/12.0
+end
+
+#export modes
+#function modes(wil::wilcoxon)
+function Distributions.modes(wil::wilcoxon)
+	m = zeros(Float64, 1)
+	m[1] = mode(wil)
+	return [m]
+end
+
+#export mode
+#function mode(wil::wilcoxon)
+function Distributions.mode(wil::wilcoxon)
+	return Statistics.mean(wil)
+end
+
+#export skewness
+#function skewness(wil::wilcoxon)
+function Distributions.skewness(wil::wilcoxon)
+	return (0.0)
+end
+
+#export kurtosis
+#function kurtosis(wil::wilcoxon, excess::Bool)
+function Distributions.kurtosis(wil::wilcoxon, excess::Bool)
+	quad = 0.0
+	moy = Statistics.mean(wil)
+	for i in 1:size(wil.w)[1]
+		quad += (i-1-moy)*(i-1-moy)*(i-1-moy)*(i-1-moy)*wil.w[i]
+	end
+	vari = var(wil)
+	quad = quad/(vari*vari)
+	if excess == true
+		quad -= 3.0
+	end
+	return quad
+end
+
+#export entropy
+#function entropy(wil::wilcoxon, b::Real)
+function Distributions.entropy(wil::wilcoxon, b::Real)
+	entrop = 0.0
+	for i in 1:size(wil.w)[1]
+		entrop += swil.w[i]*log(swil.w[i], b)
+	end
+	return entrop
+end
+#mgf(d::UnivariateDistribution, ::Any)
+#cf(d::UnivariateDistribution, ::Any)
+
+function shiftwil(wil::wilcoxon, param::Vector{Float64})
+	lambda = param[1]
+	eta = param[2]
+	if lambda != 0.0 && eta != 0.0 
+		return nothing, nothing
+	end
+	if lambda < 0.0 || lambda > 1.0 || eta < 0.0 || eta > 1.0
+		return nothing, nothing
+	end
+	swilw = zeros(Float64, size(wil.w)[1])
+	if lambda == 0.0 && eta == 0.0
+		swilw = copy(wil.w)
+		K = 0.0
+	else
+		max = wil.n1 * wil.n2
+		K = 0.0
+		if lambda != 0.0
+			for i in 1:size(wil.w)[1]
+				swilw[i] = wil.w[i] * (1.0 - lambda)^(i-1)
+				K += swilw[i]
+			end
+		end
+		if eta != 0.0
+			for i in 1:size(wil.w)[1]
+				swilw[i] = wil.w[i] * (1.0 - eta)^(max-i+1)
+				K += swilw[i]
+			end
+		end
+		swilw = swilw ./ K
+		cswil = zeros(Float64, size(swilw)[1])
+		cswil[1] = swilw[1]
+		for i in 2:size(swilw)[1]
+			cswil[i] = cswil[i-1] + swilw[i]
+		end
+	end
+	return swilw, cswil, K
 end
 
 export shiftedwilcoxon
-"""
-	shiftedwilcoxon(lambda::Float64, rel_freq::NamedArrays.NamedVector{Float64}, low::Bool)
-
-Generate the distribution of the shifted Wilcoxon distribution using the distribution of the standard wilcoxon.
-Usage:
-	freqW = wilcoxon(11,13)
-	rel_freqW = prop(freqW)
-	rel_freqSW = shiftedwilcoxon(0.2, rel_freqW, true)
-	bar(names(rel_freqSW2)[1], collect(rel_freqSW2), xlims=[0, N1*N2])  # To see the graph of the distribution.
-
-	shiftedwilcoxon(lambda::Float64, N1::Integer, N2::Integer, low::Bool)
-Generate the distribution of the shifted Wilcoxon distribution using the sample sizes needed to generate a standard Wilcoxon
-
-	shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)
-Provides the value of the shifted Wilcoxon distribution for a specific distance.
-
-"""
-function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
-	rel_freq2 = copy(rel_freq)
-	distances = names(rel_freq2)[1]
-	max = maximum(distances)
-	K = 0.0
-	if low== true
-		for i in 1:size(rel_freq2)[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^distances[i]
-			K += rel_freq2[i]
+struct shiftedwilcoxon <: DiscreteUnivariateDistribution
+    n1::Int
+    n2::Int
+	param::Vector{Float64}
+    w::Vector{Float64}
+	cw::Vector{Float64}
+    K::Float64
+	function shiftedwilcoxon(n1::Int, n2::Int, param::Vector{Float64}) 
+		if (n1 < 1 || n2 < 1 || (param[1]*param[2]) != 0.0)
+			return nothing
 		end
+		wil = wilcoxon(n1, n2); 
+		sw, csw, K = shiftwil(wil, param)
+		new(n1, n2, param, sw, csw, K)
+	end
+	shiftedwilcoxon(n1::Int, n2::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n1, n2, [lambda, eta])
+	shiftedwilcoxon(n1::Int, n2::Int) = (n1 < 1 || n2 < 1) ? nothing : new(n1, n2, [0.0, 0.0])
+	function shiftedwilcoxon(wil::wilcoxon, param::Vector{Float64})
+		if param[1]*param[2] != 0.0
+			return nothing
+		end
+		sw, csw, K = shiftwil(wil, [lambda, eta]); 
+		new(n1, n2, [lambda, eta], sw, csw, K)
+	end
+end
+
+export lambda
+function lambda(swil::shiftedwilcoxon)::Float64
+	return swil.param[1]
+end
+
+export eta
+function eta(swil::shiftedwilcoxon)::Float64
+	return swil.param[2]
+end
+
+function prtshiftedwilcoxon(io::IO, swil::shiftedwilcoxon)
+	print(io, "ShftWilcoxon(", swil.n1, ",", swil.n2, ",[", swil.param[1], ",", swil.param[2], "])")
+end
+
+Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
+
+function Distributions.pdf(swil::shiftedwilcoxon, k::Int)
+	return swil.w[k+1]
+end
+
+#export likepdf
+function likepdf(param::Vector{Float64}, wil::wilcoxon, k::Int)
+	swil = shiftedwilcoxon(wil, param)
+	value = -Distributions.pdf(swil, k)
+	return value
+end
+
+function Base.getindex(swil::shiftedwilcoxon, k::Int)
+	if insupport(swil, k)
+		return swil.w[k+1]
 	else
-		for i in 1:size(rel_freq2)[1]
-			rel_freq2[i] = rel_freq[i] * (1.0 - lambda)^(max-distances[i])
-			K += rel_freq2[i]
-		end
+		return 0.0
 	end
-	rel_freq2 = rel_freq2 ./ K
-	return(rel_freq2)
 end
 
-function shiftedwilcoxon(lambda::Float64, N1::Integer, N2::Integer, low::Bool)::NamedVector
-	rel_freq = prop(wilcoxon(N1, N2))
-	if lambda == 0.0
-		return(rel_freq)
-	end
-	return(shiftedwilcoxon(lambda, rel_freq, low))
-end
-
-function shiftedwilcoxon(lambda::Float64, rel_freq::NamedVector{Float64}, distance::Integer, low::Bool)::Float64
-	rel_freq2 = shiftedwilcoxon(lambda, rel_freq, low)
-	return(rel_freq2[distance+1])
-end
-
-function momentsshiftedwilcoxon!(infohat::Matrix{Float64}, rel_freq::NamedVector{Float64})
-	for i in 1:size(infohat)[1]
-		lambda = infohat[i, 2] # ça c'est le bon lambda (on suppose)
-		#eta = infohat[i, 3]
-		shiftedlow = shiftedwilcoxon(lambda, rel_freq, true) # donc ça c'est la bonne distribution (on suppose toujours)
-		mu = 0.0
-		sigma = 0.0
-		for k in 0:size(infohat)[1]-1 # donc on va faire la moyenne sur k
-			prob = shiftedlow[k+1] # la probabilité de k puisqu'on connait le vrai lambda
-			lambdahat = infohat[k+1, 2] # donc on estimera lambda par lambdahat
-			mu += lambdahat*prob
-			sigma += lambdahat*lambdahat*prob 
-		end
-		sigma -= (mu*mu)
-		infohat[i, 5] = mu
-		infohat[i, 6] = sigma
-		#shiftedhigh = shiftedwilcoxon(eta, rel_freq, false) # donc ça c'est la bonne distribution (on suppose toujours)
-	end
-	return
-end
-
-export jointshiftedwilcoxon
-"""
-	function jointshiftedwilcoxon(lambda::Float64, rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer, low::Bool)
-
-Function that returns the product of the likelihoods from two different shifted Wilcoxon distributions (different N1 and N2)
-but with the same lambda. It is used primarily to find the joint maximum likelihood estimator under the hylpothesis that both 
-sample (with different sizes) have the same shift parameter. The function is fed into an optimising mechanism such as 
-in the Optim package.
-
-	function jointshiftedwilcoxon(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer,	nb_step::Integer, low::Bool)
-"""
-function jointshiftedwilcoxon(lambda::Float64, rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, 
-		distance1::Integer, distance2::Integer, low::Bool)::Float64
-	rel_freq1s = shiftedwilcoxon(lambda, rel_freq1, low)
-	rel_freq2s = shiftedwilcoxon(lambda, rel_freq2, low)
-	joint = rel_freq1s[distance1+1]*rel_freq2s[distance2+1]
-	return(joint)
-end
-
-function jointshiftedwilcoxon(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer,	nb_step::Integer,
-			low::Bool)
-	increment = 10.0/Float64(nb_step-1)
-	likelihoods = zeros(Float64, nb_step)
-	lambdas = zeros(Float64, nb_step)
-	i = 1
-	for step in -10:increment:0
-		lambdas[i] = exp(step)
-		rel_freqtmp = shiftedwilcoxon(lambdas[i], rel_freq1, low) 
-		temp1 = rel_freqtmp[distance1+1]
-		rel_freqtmp = shiftedwilcoxon(lambdas[i], rel_freq2, low) 
-		temp2 = rel_freqtmp[distance2+1]
-		likelihoods[i] = temp1 * temp2
+#function rand(rng::AbstractRNG, swil::shiftedwilcoxon)
+function Base.rand(rng::AbstractRNG, swil::shiftedwilcoxon)
+	x = rand(rng, 1)
+	cumul = swil.w[1]
+	i = 0
+	while x > cumul
 		i += 1
+		cumul += swil.w[i]
 	end
-	return(lambdas, likelihoods)
-end
-export esperance
-function esperance(lambda::Float64, n::Integer, m::Integer)
-    somme1 = 0.0
-    for i in 1:(n+m)
-        somme1 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-    end
-    somme2 = 0.0
-    for i in 1:n
-        somme2 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-     end
-    somme3 = 0.0
-    for i in 1:m
-        somme3 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-    end
-    println("s1= ", somme1, "  s2= ", somme2, "  s3= ", somme3)
-    println("E[M]= ", somme2+somme3-somme1)
+	return i
 end
 
-function esperance(n::Integer, m::Integer)
-	lambdas = zeros(Float64, 19)
-	EM = zeros(Float64, 19)
-	i = 1
-	for lambda in range(0.1, step=0.05, stop=1.0)
-		lambdas[i] = lambda
-		somme1 = 0.0
-		for i in 1:(n+m)
-			somme1 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-		end
-		somme2 = 0.0
-		for i in 1:n
-			somme2 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-		end
-		somme3 = 0.0
-		for i in 1:m
-			somme3 += (i*(1.0-lambda)^i)/(1.0-(1.0-lambda)^i)
-		end
-		EM[i] = somme2+somme3-somme1
+#sampler(d::Distribution)
+
+#function logpdf(swil::shiftedwilcoxon, x::Real)
+function Distributions.logpdf(swil::shiftedwilcoxon, x::Real)
+	if insupport(swil, x) == false 
+		return -Inf
+	end
+	if x != trunc(x)
+		return -Inf
+	end
+	i = Int(trunc(x))
+	return log(swil.w[i+1])
+end
+
+#function cdf(swil::shiftedwilcoxon, x::Real)
+function Distributions.cdf(swil::shiftedwilcoxon, x::Real)
+	cumul = swil.w[1]
+	i = 0
+	while x > cumul
 		i += 1
+		cumul += swil.w[i]
 	end
-	return(lambdas, EM)
+	return i
 end
 
-function approxsomme(lambda::Float64, n::Integer)::Float64
-	estim = 0.0
-	a = log(1.0-lambda)
-	#estim = (reli2(exp(a*n))+a*n*log(1-exp(a*n))-reli2(exp(a))-a*log(1-exp(a)))/(a*a)
-	estim = pi*pi/(6*a*a) - (reli2(exp(a*n))+a*n*log(1.0-exp(a*n)))/(a*a)
-	return(estim)
+#function quantile(swil::shiftedwilcoxon, q::Real)
+function Distributions.quantile(swil::shiftedwilcoxon, q::Real)
+	return cdf(swil, q)
 end
 
-export likelihood
-"""
-	function likelihood(rel_freq::NamedVector{Float64}, distance::Integer, nb_step::Integer)
-
-Returns two vectors using the Wilcoxon distribution. For different values of lambda ranging from 0.0 to 1.0 it Will
-generate the shifted Wilcoxon distribution and extract the value of the distribution for the specified distance.
-The function returns two vectors, one containing the lambdas used to generate the shifted Wilcoxon distributions 
-and one containing the value of the of the distributions for the specified distance. It therefore shows the likelihood 
-function of λ for a given observed distance.
-
-Usage:
-	distance = 20
-	lambdas, likelihoods = likelihood(freq_relW, distance, 500) # Where freq_relW is generated by wilcoxon() and shiftwilcoxon() toether.
-	likelilabel = "Distance = 20"
-	plot(lambdas, likelihoods, label=likelilabel) # This will give an idea of the behaviour of the likelihood of λ when the observed distence = 20.
-	
-	function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Integer)
-
-Returns two vectors using the sample sizes needed to build the Wilcoxon distribution. This method is slower than the method
-using directly the Wilcoxon distribution. It should be avoided if it needs to be used repeatidely with the same sample sizes
-In this case the Wilcoxon distribution should be generated using the function twodistribution and fed into the
-first version of the likelihood function.
-"""
-function likelihood(rel_freq::NamedVector{Float64}, M::Integer, nb_step::Integer)
-	increment = 10.0/Float64(nb_step-1)
-	likelihoods = zeros(Float64, nb_step)
-	lambdas = zeros(Float64, nb_step)
-	max = maximum(names(rel_freq)[1])
-	if M < Integer(trunc(max/2))
-		low = true
-	else
-		low = false
-	end
-	i = 1
-	for step in -10:increment:0
-		lambdas[i] = exp(step)
-		rel_freq2 = shiftedwilcoxon(lambdas[i], rel_freq, low) # on shifte la distribution selon différentes valeurs de lambda
-		likelihoods[i] = rel_freq2[M+1]
-		i += 1
-	end
-	return(lambdas, likelihoods)
+#function minimum(swil::shiftedwilcoxon)
+function Base.minimum(swil::shiftedwilcoxon)
+	return 0.0
 end
 
-function likelihood(N1::Integer, N2::Integer, distance::Integer, nb_step::Integer)
-	rel_freq = prop(wilcoxon(N1, N2)) # on calcule la distribution de Wilcoxon non shiftée
-	lambda, likelihood = likelihood(rel_freq, distance, nb_step)
-	return(lambda, likelihood)
+#function maximum(swil::shiftedwilcoxon)
+function Base.maximum(swil::shiftedwilcoxon)
+	return(swil.n1*swil.n2)
 end
 
-export lambdahat
-"""
-	function lambdahat(rel_freq::NamedVector{Float64}, distance::Integer)
-
-Function to compute the maximum likelihood estimator of the shift parameter ``\\lambda`` given that "distance" is the observed value of the 
-distance of the ranks of population 2 from the origin.
-
-Usage: In this example we have to populations of size 11 and 13 and we observe a distance of '30' for poipulation 2. We estimate
-lambda and compute the value of the probability of '30' with this estimated parameter.
-```
-julia> rel_freq = prop(wilcoxon(11,13))
-julia> distance = 30	# Say, we have a distance of '30' for the observations of population 2 and we want to estimate the shift parameter lambda
-julia> lambdahat = lambdahat(rel_freq, distance)	# This is the maximum likelihood estimator
-julia> likelihat = shiftedwilcoxon(lambdahat, rel_freq, distance, true) # This is the probability of the observation if lambda  equals lambdahat
-```
-
-	function lambdahat(N1::Integer, N2::Integer, low::Bool)
-
-Same as previous, except that you don't need to generate the wilcoxon distribution, it will be done for you.
-
-	function lambdahat(rel_freq::NamedVector{Float64}, low::Bool)::NamedVector{Float64}
-
-Function to compute the maximum likelihood estimator for all possible observed distance from 0 to ``N1N2/2``.
-
-Usage:
-```
-julia> rel_freq = prop(wilcoxon(11,13))
-julia> lambdahatlist = lambdahat(rel_freq)
-julia> bar(collect(lambdahatlist), label=L"N_1=11, N_2=13", title="Values of " * L"\\hat{\\lambda}")
-julia> latexexport = [names(lambdahatlist)[1] collect(lambdahatlist)]
-julia> latexify(latexexport, env=:tabular)
-```
-"""
-function lambdahat(rel_freq::NamedVector{Float64}, M::Integer)
-	estimate = 0.0
-	lambda = 0.0
-	eta = 0.0
-	if M < Integer(trunc(size(rel_freq)[1]/2.0)) 
-		low = true
-	else
-		low = false
+#function insupport(swil::shiftedwilcoxon, x::Int)
+function Distributions.insupport(swil::shiftedwilcoxon, x::Int)
+	if x < 0.0 || x > maximum(swil) 
+		return false
 	end
-	estimate = 0.0
-	res = optimize(estimate -> -shiftedwilcoxon(estimate, rel_freq, M, low), 0.0, 1.0) 
-	if res.minimizer < 0.00000001
-		estimate = 0.0
-	else
-		estimate = res.minimizer
-	end
-	if res.minimizer > 0.99999999
-		estimate = 1.0
-	else
-		estimate = res.minimizer
-	end
-	lambda = 0.0
-	eta = 0.0
-	if M < Integer(trunc(size(rel_freq)[1]/2.0)) 
-		lambda = estimate
-	else
-		eta = estimate
-	end
-	return(; lambda, eta)
+	return true
 end
 
-function lambdahat(rel_freq::NamedVector{Float64})::DataFrame
-	halfsize = Integer(trunc((size(rel_freq)[1]/2))) + 1
-	infovect = zeros(Float64, size(rel_freq)[1], 4)
-	for M in 0:(size(rel_freq)[1])-1
-		if M < halfsize
-			low = true
+#function insupport(swil::shiftedwilcoxon, x::Real)
+function Distributions.insupport(swil::shiftedwilcoxon, x::Real)
+	if x != trunc(x) 
+		return false
+	end
+	if x < 0.0 || x > maximum(swil) 
+		return false
+	end
+	return true
+end
+
+#function mean(swil::shiftedwilcoxon)
+function Statistics.mean(swil::shiftedwilcoxon)
+	moy = 0.0
+	for i in 1:size(swil.w)[1]
+		moy += (i-1)*swil.w[i]
+	end
+	return(moy / size(swil.w)[1])
+end
+
+#function var(swil::shiftedwilcoxon)
+function Distributions.var(swil::shiftedwilcoxon)
+	moy = Statistics.mean(swil)
+	var = 0.0
+	for i in 1:size(swil.w)[1]
+		var += (i-1-moy)*(i-1-moy)*swil.w[i]
+	end
+	return var
+end
+
+#function modes(swil::shiftedwilcoxon)
+function Distributions.modes(swil::shiftedwilcoxon)
+	m = zeros(Float64, 1)
+	m[1] = mode(swil)
+	return [m]
+end
+
+#function mode(swil::shiftedwilcoxon)
+function Distributions.mode(swil::shiftedwilcoxon)
+	m = 0
+	for i in 2:size(swil.w)[1]
+		if swil.w[i] > swil.w[i-1]
+			m = i-1
 		else
-			low = false
+			return m
 		end
-		infovect[M+1, 1] = M
+	end
+	return m
+end
+
+#function skewness(swil::shiftedwilcoxon)
+function Distributions.skewness(swil::shiftedwilcoxon)
+	skew = 0.0
+	moy = Statistics.mean(swil)
+	for i in 1:size(swil.w)[1]
+		skew += (i-1-moy)*(i-1-moy)*(i-1-moy)*swil.w[i]
+	end
+	vari = var(wil)
+	skew = skew/(vari^(3.0/2.0))
+	return skew
+end
+
+#function kurtosis(swil::shiftedwilcoxon, excess::Bool)
+function Distributions.kurtosis(swil::shiftedwilcoxon, excess::Bool)
+	quad = 0.0
+	for i in 1:size(swil.w)[1]
+		quad += (i-1-moy)*(i-1-moy)*(i-1-moy)*(i-1-moy)*swil.w[i]
+	end
+	vari = var(wil)
+	quad = quad/(vari*vari)
+	if excess == true
+		quad -= 3.0
+	end
+	return quad
+end
+
+#function entropy(swil::shiftedwilcoxon, b::Real)
+function Distributions.entropy(swil::shiftedwilcoxon, b::Real)
+	entrop = 0.0
+	for i in 1:size(swil.w)[1]
+		entrop += swil.w[i]*log(swil.w[i], b)
+	end
+	return entrop
+end
 #=
-		lambdahat = 0.0
-		res = optimize(lambdahat -> -shiftedwilcoxon(lambdahat, rel_freq, distance, low), 0.0, 1.0) 
+mgf(swil::shiftedwilcoxon, ::Any)
+cf(swil::shiftedwilcoxon, ::Any)
 =#
-		lambda, eta = lambdahat(rel_freq, M)
-		infovect[M+1, 2] = lambda
-		infovect[M+1, 3] = eta
-		if M < halfsize
-			low = true
-			estim = lambda
-		else
-			low = false
-			estim = eta
-		end
-		infovect[M+1, 4] = shiftedwilcoxon(estim, rel_freq, M, low)
+
+export slikelihood
+function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
+	swil = shiftedwilcoxon(wil, param)
+	return(Distributions.pdf(swil, k))
+end
+
+# Pour fin de graphique dans l'article
+function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
+	increment = 10.0/Float64(nb_step-1)
+	likelihoods = zeros(Float64, nb_step)
+	lambdas = zeros(Float64, nb_step)
+	i = 1
+	for step in -10:increment:0
+		lambdas[i] = exp(step)
+		swil = shiftedwilcoxon(wil, [lambda[i], 0.0])
+		likelihoods[i] = Distributions.pdf(swil, k)
+		i += 1
 	end
-	#momentsshiftedwilcoxon!(infovect, rel_freq)
-	
-	infohats = DataFrame(infovect, :auto)
-	rename!(infohats, ["k", "lambda k", "eta k ", "L"] )
-	return(infohats)
+	return(lambdas, likelihoods)
 end
 
-function lambdahat(N1::Integer, N2::Integer)::NamedVector{Float64}
-	rel_freq = prop(wilcoxon(N1, N2))
-	return(lambdahat(rel_freq))
+export jointslikelihood
+function jointslikelihood(param::Vector{Float64}, wil1::wilcoxon, wil2::wilcoxon, k::Integer, l::Integer)::Float64
+	swil1 = shiftedwilcoxon(wil1, param)
+	swil2 = shiftedwilcoxon(wil2, param)
+	return(Distributions.pdf(swil1, k)*Distributions.pdf(swil2, l))
 end
 
-function lambdahat(rel_freq1::NamedVector{Float64}, rel_freq2::NamedVector{Float64}, distance1::Integer, distance2::Integer)::Float64
-	lambdahat = 0.0
-	res = optimize(lambdahat -> -jointshiftedwilcoxon(lambdahat, rel_freq1, rel_freq2, distance1, distance2), 0.0, 1.0) 
-	return(res.minimizer)
+export oneparamlikelihood
+function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
+	if abs(zeta) > 1.0
+		return Inf
+	end
+	param = [0.0, 0.0]
+	if zeta < 0 
+		param[2] = -zeta
+	else
+		param[1] = zeta
+	end
+	return (likepdf(param, wil, k))
 end
 
-export approxlambdahat
-function approxlambdahat(N1::Integer, N2::Integer, distance::Integer)
-	l0 = log(N1+N2)
-	l1 = log(N1)
-	l2 = log(N2)
-	logbinomial = ((N1+N2)*l0)-(N1*l1)-(N2*l2) - 0.5*(l0-l1-l2-log(2*pi))
-	return(1-(distance/logbinomial) , 1.0-2.0*distance/(N1*N2))
+export estimate
+function estimate(wil::wilcoxon, k::Int)
+	zeta = 0.0
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -1.0 , 1.0) 
+	if (abs(res.minimizer) < 0.00000001)
+		zeta = 0.0
+	else
+		zeta = res.minimizer
+	end
+	param = [0.0, 0.0]
+	if zeta < 0.0
+		if zeta < -0.99999999
+			param[2] = 1.0
+		else
+			param[2] = - zeta
+		end
+	else
+		if zeta > 0.99999999
+			lambda = 1.0
+		else
+			lambda = zeta
+		end
+	end
+	return(param)
 end
 
 export simulranks
@@ -379,6 +526,7 @@ export simulranks
 Generate a simulation of distances from two populations with distribution1 and distribution2, each of size N1 and N2.
 """
 function simulranks(distribution1::UnivariateDistribution, distribution2::UnivariateDistribution, N1::Integer, N2::Integer, Taillesimul::Integer)::Vector{Integer}
+	rand(Xoshiro(), Bool)
 	FreqD = Vector{Integer}(undef, Taillesimul)
 	for i in 1:Taillesimul
 		sample1 = rand(distribution1, N1)
@@ -410,7 +558,6 @@ function simulranks(distribution11::UnivariateDistribution, distribution12::Univ
 	end
 	return(FreqD)
 end
-
 #=
 #############################################################################################
 # Exemple d'utilisation
@@ -421,10 +568,11 @@ end
 N1 = 5
 N2 = 7
 frequencies = wilcoxon(N1, N2)
-StrDistances = string.(names(frequencies)[1])
+StrDistances = range(start=0, step=1, stop=N1*N2)
 graphe_histo = bar()
 for lambda in [0.0, 0.1, 0.2, 0.3]
-	distance_vect, distribution = shiftedwilcoxon(lambda, frequencies, true)
+	param = [lambda, 0.0]
+	distance_vect, distribution = shiftedwilcoxon(frequencies, param)
 	etiquette = "α = " * string(lambda)
 	graphe_histo = bar!(StrDistances, distribution, label=etiquette, xlim=(0,N1*N2))
 end
@@ -446,12 +594,10 @@ display(graphe_likelihood)
 #
 # Estimation du maximum de vraisemblance
 #
-lambda = 0.0
-distance=11
-lower = [0.0]
-upper = [1.0]
+param = [0.0, 0.0]
+k = 11
 initial_x = [0.0]
-res = optimize(lambda -> shiftedwilcoxon(lambda, frequencies, distance, true), 0.0, 1.0) # shiftedwilcoxon(lambda, frequencies, true, distance)
+lambdaopt = lambdahat(wil, k)
 println("α = ", res.minimizer, " ", "P(d;α) = ", -res.minimum)
 
 lambda = res.minimizer
