@@ -174,9 +174,28 @@ values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the stan
 valid under the null hypothesis of no difference between the probability distributions of the two populations.
 
 \begin{figure}[!ht]
-\centering
-\includegraphics[width=0.8\textwidth]{Shiftedwilcoxondistributions.png} % [totalheight=8cm]
-\caption{\(P_\lambda(k) \) when \(n=6\) and \(m=17\)}\label{fig:histogram}
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon10.png}
+        \caption{\(\lambda = 0.1\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon20.png} 
+        \caption{\(\lambda=0.2\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon30.png} 
+        \caption{\(\lambda=0.3\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon50.png}
+        \caption{\(\lambda=0.5\)}
+    \end{subfigure}
+    \caption{The shiftedwilcoxon distribution with different values of \(\lambda\) when \(n=6, m=7\)}\label{fig:histogram}
 \end{figure}
 
 Assuming that \(M\) has a low-shifted Wilcoxon distributions under \(\mathcal{H}_A\) is of course arbitrary. But, not more that the standard assumption of independant, 
@@ -258,19 +277,19 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(M)\) for dif
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.8\textwidth]{likelihoodlambdabyM.png}
-\caption{ \(P_\lambda (k)\) as a function of \(\lambda, n=6, m=7\)}\label{fig:likelihood}
+\caption{ \(P_\lambda (M)\) as a function of \(\lambda\), when \(n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
-There are three diffrent cases for the maximum of the likelihood of the event \( \{ M=k \} \).
+There are three diffrent cases for the maximum of the likelihood of \(  M  \):
 
-Firstly, if \(k=0\), then the function \(P_\lambda(k)\) is an increasing function of \(\lambda \) and the 
+Firstly, if \(M=0\), then the function \(P_\lambda(M)\) is an increasing function of \(\lambda \) and the 
 maximum likelihood estimator of \(\lambda \) equals 1. This corresponds to the maximum shift of 
 the Wilcoxon distribution and it is degenerated to the value 0 with probability 1.
 
-Secondly, if \(0<k<nm/2\), \(P_\lambda (k)\) has one and only one maximum. To see this, first note that
-\(P_0(k) = w_0 > 0\) and that \(\lim_{\lambda \to 1}P_\lambda(k)\) because
+Secondly, if \(0<M<nm/2\), \(P_\lambda (M)\) has one and only one maximum. To see this, first note that
+\(P_0(M) = w_0 > 0\) and that \(\lim_{\lambda \to 1}P_\lambda(M)\) because
 \[
-\lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0
+\lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0 + \lim_{\lambda \to 1} \sum_{i=1}^{nm}w_i{(1-\lambda)}^i = w_0
 \]
 Also,
 \begin{equation}
@@ -278,7 +297,7 @@ Also,
 +w_k{(1-\lambda)}^{k}\sum_{i=0}^{nm}i w_i{(1-\lambda)}^{i-1}}{{\left[ \sum_{i=0}^{nm}w_i{(1-\lambda)}^i \right]}^2}
 \label{eq.derivativeP}
 \end{equation}
-So that \(dP_0 (k)/d\lambda = w_k(nm-k/2) > 0\) since \(k<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
+So that \(dP_0 (M)/d\lambda = w_k(nm-M/2) > 0\) since \(M<nm/2\). Therefore the continuous function \(P_\lambda(k)\) start 
 at a positive value for \(\lambda=0\) with a positive slope and ends a 0 when \(\lambda \) reaches 0. 
 We can conclude that there is at least one maximum for the function. 
 
@@ -330,48 +349,48 @@ If \(k>nm/2\) then \(dS(\lambda)/d\lambda \) is always positive so the minimum o
 \(\lambda=0\). The maximum likelyhood estimator is then always equal to 0. This corresponds 
 to a standard (not shifted) Wilcoxon distribution.
 
-We can also use equation~\ref{eq.derivativeP} and set it equal to 0 for \(\hat{\lambda}\). Neglecting the
+We can also use equation~\ref{eq.derivativeP} and set it equal to 0 for \(\hat{\lambda}(k)\). Neglecting the
 denominator, rearranging and simplifying terms leads to:
 \begin{equation}
-	E_{\hat{\lambda}}\left[ M \right] = k
+	E_{\hat{\lambda}(k)}\left[ M \right] = k
 \end{equation}
-in other words, \(\hat{\lambda}\) is the value of \(\lambda \) that make the expected value of \(M\) 
+in other words, \(\hat{\lambda}(k)\) is the value of \(\lambda \) that make the expected value of \(M\) 
 equal to the observed value \(k\).
 
 The maximum likelihood estimator of \(\lambda \) is therefore well defined, even though we do not have an explicit 
 closed-form formula for it. 
 \begin{equation}
-\hat{\lambda_k} = 
+\hat{\lambda}(M) = 
 \begin{cases} 
-	1 \mbox{ if } k = 0 \\
-	\mbox{value of }\lambda \mbox{ maximizing } P_\lambda(k) \mbox{ if } 0<k<\frac{mn}{2} \\
+	1 \mbox{ if } M = 0 \\
+	\mbox{value of }\lambda \mbox{ maximizing } P_\lambda (M) \mbox{ if } 0< M <\frac{mn}{2} \\
 	0 \mbox{ if } k\geq \frac{mn}{2}
 \end{cases}\label{eq.estimlambda}
 \end{equation}
 
 Since there is only a finite number of values for \(M\), ranging from 0 to \(nm\), there are only that same
-number of possible values for \(\hat{\lambda_k}\). These can be calculated for any given pair \(n\), \(m\) and \(k\). 
+number of possible values for \(\hat{\lambda}(M)\). These can be calculated for any given pair \(n\), \(m\) and \(M\). 
 
 Given the true, but unknown, value of \(\lambda \) it is therefore possible to compute the expected value and the variance of our estimator by:
 \[
 \begin{aligned}
-	E(\hat{\lambda}_k) =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\lambda)}^k}{K(\lambda)} \\
-	V(\hat{\lambda}_k) =& \sum_{d=0}^{nm} {\big(\hat{\lambda}_k - E(\hat{\lambda}_k) \big)}^2 \frac{w_k {(1-\lambda)}^k}{K(\lambda)}
+	E_\lambda(\hat{\lambda}(M)) =& \sum_{k=0}^{nm} \hat{\lambda}(k) \frac{w_k {(1-\lambda)}^k}{K(\lambda)} \\
+	V_\lambda(\hat{\lambda}(M)) =& \sum_{k=0}^{nm} {\left( \hat{\lambda}(k) - E(\hat{\lambda}(M)) \right)}^2 \, \frac{w_k {(1-\lambda)}^k}{K(\lambda)}
 \end{aligned}
 \]
 
 Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
 \[
 \begin{aligned}
-	\widehat{E\left[ \hat{\lambda}_k \right]} =& \sum_{k=0}^{nm} \hat{\lambda}_k \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)} \\
-	\widehat{V\left[ \hat{\lambda}_k\right] } =& \sum_{d=0}^{nm} {\big(\hat{\lambda}_k - 
-        \widehat{E(\hat{\lambda}_k)} \big)}^2 \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)}
+	\widehat{E\left[ \hat{\lambda}(M) \right]} =& \sum_{k=0}^{nm} \hat{\lambda}(k) \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)} \\
+	\widehat{V\left[ \hat{\lambda}(M)\right] } =& \sum_{k=0}^{nm} {\big(\hat{\lambda}(k) - 
+        \widehat{E(\hat{\lambda}(M))} \big)}^2 \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)}
 \end{aligned}
 \]
 
-The likelihood measured for the value of \(\hat{\lambda}_k\) is given by 
+The likelihood measured for the value of \(\hat{\lambda}(k)\) is given by 
 \begin{equation}
-P_{\hat{\lambda}_k} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda}_k)}^k}{K(\hat{\lambda}_k)} 
+P_{\hat{\lambda}(k)} \left( M=k \right)= \frac{w_k {(1-\hat{\lambda}(k))}^k}{K\left(\hat{\lambda}(k) \right)} 
 \label{eq.estimatedlikelihood}
 \end{equation}
 Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
@@ -388,18 +407,18 @@ P_\eta \big( M = k \big) = P_\eta \left( k \right) = \frac{w_k{(1-\eta)}^{mn-k}}
 Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(M\) are 
 favoured and we have:
 \begin{equation}
-\hat{\eta_k} = 
+\hat{\eta(M)} = 
 \begin{cases} 
-	0 \mbox{ if } k \leq \frac{mn}{2} \\
-	\mbox{value of }\eta \mbox{ maximizing } P_\eta \left( k \right) \mbox{ if } \frac{mn}{2}<k<mn \\
-	1 \mbox{ if } k= mn
+	0 \mbox{ if } M \leq \frac{mn}{2} \\
+	\mbox{value of }\eta \mbox{ maximizing }  \frac{w_M{(1-\eta)}^M}{K(\eta)}  \mbox{ if } \frac{mn}{2}< M <mn \\
+	1 \mbox{ if } M = mn
 \end{cases}
 \label{eq.estimeta}
 \end{equation}
 
 And, by virtue of the symetry of the Wilcoxon distribution we have 
 \[
-\hat{\eta}_k = \hat{\lambda}_{nm-k}
+\hat{\eta}(M) = \hat{\lambda}(nm-M)
 \]
 
 We can combine both distribution as follow:
@@ -409,24 +428,23 @@ P_{\lambda,\eta} \big( M = k \big) = \frac{w_k {(1-\lambda)}^{k} {(1-\eta)}^{mn-
 \label{eq.probbothshift}
 \end{equation}
 
-We can then combine the two estimators \(\hat{\lambda}_k\) and \(\hat{\eta}_k\) in our analysis 
+We can then combine the two estimators \(\hat{\lambda}(M)\) and \(\hat{\eta}(M)\) in our analysis 
 of the behaviour of \(M\).
 \begin{itemize}
-	\item Use distribution~\ref{eq.prowilcoxon} and estimator \(\hat{\lambda}_k\) when \(M<mn/2\) 
-	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta}_k\) when \(M>mn/2\)
-	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda}_k = 0 \) and \(\hat{\eta}_k=0\) if \(M=mn/2\)
+	\item Use distribution~\ref{eq.prowilcoxon} and estimator \(\hat{\lambda}(M)\) when \(M<mn/2\) 
+	\item Use distribution~\ref{eq.probhighshift} and estimator \(\hat{\eta}(M)\) when \(M>mn/2\)
+	\item Assume a standard Wilcoxon distribution with \(\hat{\lambda}(M) = 0 \) and \(\hat{\eta}(M)=0\) if \(M=mn/2\)
 \end{itemize}
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
 \(\lambda \) and \(\eta \) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
-of the observation when maximized with \(\hat{\lambda}_k\) and \(\hat{\eta}\) and an the expected value and variance of these 
+of the observation when maximized with \(\hat{\lambda}(M)\) and \(\hat{\eta}(M)\) and an the expected value and variance of these 
 estimator should the real unknown value of \(\lambda \) or \(\eta \) equal the estimated one. Several observations can 
 be made.
 \begin{enumerate}
-	\item The estimator is baised. This is not so surprizing given that \(k\) could be smaller than \(nm/2\) even if 
-	\(\lambda \) is null and no shift to lower values is more probable. Therfore, there is always a probability to get a 
-	positive value for \(\hat{\lambda}_k\). The same argument can be made for \(\eta \).
-	\item The variance of \(\hat{\lambda}_k\) is very small compared to the variance of the distribution. The variance seems 
+	\item The estimator \(\hat{\lambda}(M)\) is baised. This is not so surprizing given that \(M\) could be larger than \(nm/2\) even if 
+	\(\lambda \) is not null. The same argument can be made for \(\hat{\eta}(M)\).
+	\item The variance of \(\hat{\lambda}(M)\) is very small compared to the variance of the distribution. The variance seems 
 	to be decreasing as N and m become large. I need to work on the asymtotic behaviour.
 \end{enumerate}
 
@@ -437,39 +455,39 @@ much as the null hypothesis.
 \begin{table}[ht!]
 \centering
 \begin{tabular}{ccc}
-\(M\) & \(\hat{\lambda}_{k}\) & \(\hat{\eta}_{k} \) \\
+\(M\) & \(\hat{\lambda}(M)\) & \(\hat{\eta}_{k} \) \\
 \toprule
-0.0 & 1.0 & 0.0 \\
-1.0 & 0.65735 & 0.0 \\
-2.0 & 0.54256 & 0.0 \\
-3.0 & 0.47082 & 0.0 \\
-4.0 & 0.41767 & 0.0 \\
-5.0 & 0.37482 & 0.0 \\
-6.0 & 0.33846 & 0.0 \\
-7.0 & 0.30654 & 0.0 \\
-8.0 & 0.27779 & 0.0 \\
-9.0 & 0.25141 & 0.0 \\
-10.0 & 0.22682 & 0.0 \\
-11.0 & 0.20362 & 0.0 \\
-12.0 & 0.18148 & 0.0 \\
-13.0 & 0.16017 & 0.0 \\
-14.0 & 0.13949 & 0.0 \\
-15.0 & 0.11926 & 0.0 \\
-16.0 & 0.099334 & 0.0 \\
-17.0 & 0.079589 & 0.0 \\
-18.0 & 0.059899 & 0.0 \\
-19.0 & 0.040148 & 0.0 \\
-20.0 & 0.020221 & 0.0 \\
-21.0 & 0.0 & 0.0 \\
-22.0 & 0.0 & 0.020221 \\
-23.0 & 0.0 & 0.040148 \\
-24.0 & 0.0 & 0.059899 \\
-25.0 & 0.0 & 0.079589 \\
+0 & 1.0 & 0.0 \\
+1 & 0.65735 & 0.0 \\
+2 & 0.54256 & 0.0 \\
+3 & 0.47082 & 0.0 \\
+4 & 0.41767 & 0.0 \\
+5 & 0.37482 & 0.0 \\
+6 & 0.33846 & 0.0 \\
+7 & 0.30654 & 0.0 \\
+8 & 0.27779 & 0.0 \\
+9 & 0.25141 & 0.0 \\
+10 & 0.22682 & 0.0 \\
+11 & 0.20362 & 0.0 \\
+12 & 0.18148 & 0.0 \\
+13 & 0.16017 & 0.0 \\
+14 & 0.13949 & 0.0 \\
+15 & 0.11926 & 0.0 \\
+16 & 0.099334 & 0.0 \\
+17 & 0.079589 & 0.0 \\
+18 & 0.059899 & 0.0 \\
+19 & 0.040148 & 0.0 \\
+20 & 0.020221 & 0.0 \\
+21 & 0.0 & 0.0 \\
+22 & 0.0 & 0.020221 \\
+23 & 0.0 & 0.040148 \\
+24 & 0.0 & 0.059899 \\
+25 & 0.0 & 0.079589 \\
 \(\vdots \) &\(\vdots \) &\(\vdots \) \\
-41.0 & 0.0 & 0.65735 \\
-42.0 & 0.0 & 1.0 \\
+41 & 0.0 & 0.65735 \\
+42 & 0.0 & 1.0 \\
 \end{tabular}
-\caption{Example of estimated \(\lambda \) and \(\eta \), \(n=6, m=7\)}\label{tbl.lambdahat}
+\caption{Example of \(\hat{\lambda}(M)\) and \(\hat{\eta}(M)\), when \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
 
 The biais and variance of our estimate is visible in Figure~\ref{fig.biaisvariance}. As could have been 
@@ -492,6 +510,33 @@ very small.
     \caption{Simulation of \(M\) for two normal distributions with different mean}\label{fig.biaisvariance}
 \end{figure}
 
+Building a confidence interval for \(\lambda\) or \(\eta\) is not simple since the shape of the distribution 
+of \(\hat{\lambda}\) depends on \(\lambda\) (resp.~\(\eta\)). 
+
+We first consider a confidence interval for \(\lambda\). The case for \(\eta\) is almost identical.
+Say we observe \(M\), then we want to define \({x_l}(M)\) and \({x_h}(M)\) to be the limits of our interval for the parameter. We 
+would then have \(nm\) such intervals, one for each possible value of \(M\).
+The probability of this set of intervals to cover the true unknown \(\lambda\) has to be at least \(1-\alpha\), but the 
+intervals have to be as small as possible. 
+%So, the sum of probability of those \(nm\) intervals to cover \(\lambda\) has to be at least \(1-\alpha\), no 
+%matter what is the true value of \(\lambda\).
+\[
+\sum_{k=0}^{nm} P( {x_l}(M) < \lambda < {x_h}(M)) \geq 1-\alpha \;\; \forall \lambda
+\]
+
+One way to deal with this is to simplify the type of interval we are seeking and restrict ourselves to intervals of the form 
+\([x_l, x_h] = [\max (0, \hat{\lambda}(M) - a_l) ,  \min (1, \hat{\lambda}(M) + a_h )] \). These intervals are based on \(\hat{\lambda}(M)\) 
+and increase with it linearly. Then we seek the values \(a_l\) and \(a_h\) that are as near to each other as possible but still 
+provide the required \(1-\alpha\) probability constraint. When \(\hat{\lambda}(M) = \hat{\lambda}_k\), then 
+\(M = k\). So, we want to minimize \( |a_h-a_l | \) under the constraint that:
+\begin{equation}
+    \begin{aligned}
+        \sum_{k=0}^{nm} P \left( {k_l}(M) < \lambda < {k_l}(M) \right) =& \sum_{k=0}^{nm} P \left( \hat{\lambda}(M) - a_l < \lambda < \hat{\lambda}(M) + a_h \right) \\
+        =& \sum_{k=0}^{nm} P \left( \hat{\lambda}(M) - a_l < \lambda < \hat{\lambda}(M) + a_h \mid M \right) \, P_\lambda \left( M \right) \\
+        =& \sum_{k=0}^{nm} P \left( \hat{\lambda}(M) - a_l < \lambda < \hat{\lambda}(M) + a_h \mid M \right) \frac{w_M {(1-\lambda)}^M}{K(\lambda)} \\
+        \geq& (1-\alpha) \; \forall \; \lambda \in [0,1]
+    \end{aligned}
+\end{equation}
 
 We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
 two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 

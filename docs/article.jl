@@ -12,17 +12,21 @@ willy2 = wilcoxon(N21,N22)
 swilly1 = shiftedwilcoxon(N11, N12, [0.1, 0.0])
 swilly2 = shiftedwilcoxon(N11, N12, [0.2, 0.0])
 swilly3 = shiftedwilcoxon(N11, N12, [0.3, 0.0])
+swilly4 = shiftedwilcoxon(N11, N12, [0.5, 0.0])
 
 mann1 = range(minimum(swilly1), step=1, stop=maximum(swilly1))
-mann1 = range(minimum(swilly2), step=1, stop=maximum(swilly2))
-mann1 = range(minimum(swilly3), step=1, stop=maximum(swilly3))
+mann2 = range(minimum(swilly2), step=1, stop=maximum(swilly2))
+mann3 = range(minimum(swilly3), step=1, stop=maximum(swilly3))
+mann4 = range(minimum(swilly4), step=1, stop=maximum(swilly4))
 
 bar(mann1, pdf(swilly1), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
 savefig("docs\\src\\images\\Shiftedwilcoxon10.png")
-bar(mann2, pdf(swilly2), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
+bar(mann2, pdf(swilly2), label="", xlim=[minimum(swilly2), maximum(swilly2)], color = :black)
 savefig("docs\\src\\images\\Shiftedwilcoxon20.png")
-bar(mann3, pdf(swilly3), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
+bar(mann3, pdf(swilly3), label="", xlim=[minimum(swilly3), maximum(swilly3)], color = :black)
 savefig("docs\\src\\images\\Shiftedwilcoxon30.png")
+bar(mann4, pdf(swilly4), label="", xlim=[minimum(swilly4), maximum(swilly4)], color = :black)
+savefig("docs\\src\\images\\Shiftedwilcoxon50.png")
 
 # graphique pour lambda
 N11 = 6
@@ -32,7 +36,7 @@ nb_step = 500
 M = 1
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
-plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(k)", linestyle = [:dot])
+plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(M)", linestyle = [:dot])
 M = 5
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
