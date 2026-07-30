@@ -402,6 +402,13 @@ And, by virtue of the symetry of the Wilcoxon distribution we have
 \hat{\eta}_k = \hat{\lambda}_{nm-k}
 \]
 
+We can combine both distribution as follow:
+\begin{equation}
+P_{\lambda,\eta} \big( M = k \big) = \frac{w_k {(1-\lambda)}^{k} {(1-\eta)}^{mn-k}}{K_{\lambda,\eta}} \mbox{ where } 0\leq \lambda \leq 1,\, 0\leq \eta \leq 1
+\mbox{ and }  \lambda\eta=0
+\label{eq.probbothshift}
+\end{equation}
+
 We can then combine the two estimators \(\hat{\lambda}_k\) and \(\hat{\eta}_k\) in our analysis 
 of the behaviour of \(M\).
 \begin{itemize}
@@ -429,40 +436,62 @@ much as the null hypothesis.
 
 \begin{table}[ht!]
 \centering
-\begin{tabular}{ccccc}
-\(k\) & \(\lambda_{k}\) & \(\eta_{k} \) & \(\mathcal{L}(k)\) \\
+\begin{tabular}{ccc}
+\(M\) & \(\hat{\lambda}_{k}\) & \(\hat{\eta}_{k} \) \\
 \toprule
-\(0\) & \(1\) & \(0\) & \(1\) \\
-\(1\) & \(0.65735\) & \(0\) & \(0.18703\) \\
-\(2\) & \(0.54256\) & \(0\) & \(0.15128\) \\
-\(3\) & \(0.47082\) & \(0\) & \(0.11233\) \\
-\(4\) & \(0.41767\) & \(0\) & \(0.10421\) \\
-\(5\) & \(0.37482\) & \(0\) & \(0.088163\) \\
-\(6\) & \(0.33846\) & \(0\) & \(0.089181\) \\
-\(7\) & \(0.30654\) & \(0\) & \(0.076926\) \\
-\(8\) & \(0.27779\) & \(0\) & \(0.073917\) \\
-\(9\) & \(0.25141\) & \(0\) & \(0.068676\) \\
-\(10\) & \(0.22682\) & \(0\) & \(0.067504\) \\
-\(11\) & \(0.20362\) & \(0\) & \(0.063235\) \\
-\(12\) & \(0.18148\) & \(0\) & \(0.063483\) \\
-\(13\) & \(0.16017\) & \(0\) & \(0.059507\) \\
-\(14\) & \(0.13949\) & \(0\) & \(0.059349\) \\
-\(15\) & \(0.11926\) & \(0\) & \(0.057601\) \\
-\(16\) & \(0.099334\) & \(0\) & \(0.057341\) \\
-\(17\) & \(0.079589\) & \(0\) & \(0.055646\) \\
-\(18\) & \(0.059899\) & \(0\) & \(0.056237\) \\
-\(19\) & \(0.040148\) & \(0\) & \(0.054637\) \\
-\(20\) & \(0.020221\) & \(0\) & \(0.055341\) \\
-\(21\) & \(0\) & \(0\) & \(0.054779\) \\
-\(22\) & \(0\) & \(0.020221\) & \(0.055341\) \\
-\(23\) & \(0\) & \(0.040148\) & \(0.054637\) \\
-\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) \\
-\(40\) & \(0\) & \(0.54256\) & \(0.15128\) \\
-\(41\) & \(0\) & \(0.65735\) & \(0.18703\) \\
-\(42\) & \(0\) & \(1\) & \(1\) \\
+0.0 & 1.0 & 0.0 \\
+1.0 & 0.65735 & 0.0 \\
+2.0 & 0.54256 & 0.0 \\
+3.0 & 0.47082 & 0.0 \\
+4.0 & 0.41767 & 0.0 \\
+5.0 & 0.37482 & 0.0 \\
+6.0 & 0.33846 & 0.0 \\
+7.0 & 0.30654 & 0.0 \\
+8.0 & 0.27779 & 0.0 \\
+9.0 & 0.25141 & 0.0 \\
+10.0 & 0.22682 & 0.0 \\
+11.0 & 0.20362 & 0.0 \\
+12.0 & 0.18148 & 0.0 \\
+13.0 & 0.16017 & 0.0 \\
+14.0 & 0.13949 & 0.0 \\
+15.0 & 0.11926 & 0.0 \\
+16.0 & 0.099334 & 0.0 \\
+17.0 & 0.079589 & 0.0 \\
+18.0 & 0.059899 & 0.0 \\
+19.0 & 0.040148 & 0.0 \\
+20.0 & 0.020221 & 0.0 \\
+21.0 & 0.0 & 0.0 \\
+22.0 & 0.0 & 0.020221 \\
+23.0 & 0.0 & 0.040148 \\
+24.0 & 0.0 & 0.059899 \\
+25.0 & 0.0 & 0.079589 \\
+\(\vdots \) &\(\vdots \) &\(\vdots \) \\
+41.0 & 0.0 & 0.65735 \\
+42.0 & 0.0 & 1.0 \\
 \end{tabular}
 \caption{Example of estimated \(\lambda \) and \(\eta \), \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
+
+The biais and variance of our estimate is visible in Figure~\ref{fig.biaisvariance}. As could have been 
+expected, the biais is positive because our estimator will not give negative values when \(M\) 
+has a value larger than \(nm/2\), which is still possible, but less likely, if \(\lambda \) is null or 
+very small.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{biaisestimator.png}
+        \caption{Expected value of \(\hat{\lambda}\) as a function of \(\lambda\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{varianceestimator.png} 
+        \caption{Variance of \(\hat{\lambda}\)}
+    \end{subfigure}
+    \caption{Simulation of \(M\) for two normal distributions with different mean}\label{fig.biaisvariance}
+\end{figure}
+
 
 We now have a model for the behaviour of the Mann-Whitney statistic \(M\) under the alternative hypothesis that the 
 two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 

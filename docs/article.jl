@@ -1,57 +1,115 @@
 using AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables
 
 N11 = 6
 N12 = 7
 N21 = 12
 N22 = 14
-wilcox1 = wilcoxon(N11,N12)
-wilcox2 = wilcoxon(N21,N22)
-freq_relW1 = prop(wilcox1)
-freq_relW2 = prop(wilcox2)
+willy1 = wilcoxon(N11,N12)
+willy2 = wilcoxon(N21,N22)
 
-freq_relSW1 = shiftedwilcoxon(0.1, freq_relW1, true)
-freq_relSW2 = shiftedwilcoxon(0.2, freq_relW1, true)
-freq_relSW3 = shiftedwilcoxon(0.3, freq_relW1, true)
-Ms1 = names(freq_relW1)[1]
-bar(Ms1, collect(freq_relSW3), label=L"\lambda=0.3", xlabel=L"k", ylabel=L"P_\lambda(k)", xlims=[0, N11*N12], color = :black)
-bar!(Ms1, collect(freq_relSW2), label=L"\lambda=0.2", xlims=[0, N11*N12], color = :grey40)
-bar!(Ms1, collect(freq_relSW1), label=L"\lambda=0.1", xlims=[0, N11*N12], color = :grey60)
-bar!(Ms1, collect(freq_relW1), label=L"\lambda=0.0", xlims=[0, N11*N12], color = :grey80)
-savefig("docs\\src\\images\\Shiftedwilcoxondistributions.png")
+swilly1 = shiftedwilcoxon(N11, N12, [0.1, 0.0])
+swilly2 = shiftedwilcoxon(N11, N12, [0.2, 0.0])
+swilly3 = shiftedwilcoxon(N11, N12, [0.3, 0.0])
+
+mann1 = range(minimum(swilly1), step=1, stop=maximum(swilly1))
+mann1 = range(minimum(swilly2), step=1, stop=maximum(swilly2))
+mann1 = range(minimum(swilly3), step=1, stop=maximum(swilly3))
+
+bar(mann1, pdf(swilly1), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
+savefig("docs\\src\\images\\Shiftedwilcoxon10.png")
+bar(mann2, pdf(swilly2), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
+savefig("docs\\src\\images\\Shiftedwilcoxon20.png")
+bar(mann3, pdf(swilly3), label="", xlim=[minimum(swilly1), maximum(swilly1)], color = :black)
+savefig("docs\\src\\images\\Shiftedwilcoxon30.png")
 
 # graphique pour lambda
 N11 = 6
 N12 = 7
-wilcox1 = wilcoxon(N11,N12)
-freq_relW1 = prop(wilcox1)
+willy1 = wilcoxon(N11,N12)
 nb_step = 500
 M = 1
-lambdas, likelihoods = likelihood(freq_relW1, M, nb_step)
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
 plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(k)", linestyle = [:dot])
 M = 5
-lambdas, likelihoods = likelihood(freq_relW1, M, nb_step)
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dashdot])
 M = 10
-lambdas, likelihoods = likelihood(freq_relW1, M, nb_step)
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dash])
 M = 21
-lambdas, likelihoods = likelihood(freq_relW1, M, nb_step)
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
 likelilabel = "M = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:solid])
 savefig("docs\\src\\images\\likelihoodlambdabyM.png")
 
-N01 = 6
-N02 = 7
-wilcox0 = wilcoxon(N01,N02)
-freq_rel0 = prop(wilcox0)
-lambdahats = lambdahat(freq_rel0)
-tableau = latexify(lambdahats, env=:table, fmt = x -> round(x, sigdigits=5))
-textarticle = display("text/latex", tableau)
+# Tableau d'estimation des paramêtres et graphiques biais/variance
+n = 6
+m = 7
+willy = wilcoxon(n, m)
+lambdahats = zeros(Float64, maximum(willy)+1, 3)
+for k in minimum(willy):maximum(willy)
+    parametres = likelihoodestimate(willy, k)
+    parametres[1] = round(parametres[1], sigdigits=5)
+    parametres[2] = round(parametres[2], sigdigits=5)
+    lambdahats[k+1,1] = Float64(k)
+    lambdahats[k+1,2] = parametres[1]
+    lambdahats[k+1,3] = parametres[2]
+    println(k, " ", parametres[1], " ", parametres[2])
+end
+tableau = latexify(lambdahats, env=:raw)
+
+R = range(start=0.0, step=0.05, stop=1.0)
+moy = zeros(Float64, length(R))
+vari = zeros(Float64, length(R))
+i = 1
+for lambda in R
+    vparam = [lambda, 0.0]
+    moy[i] = 0.0
+    vari[i] = 0.0
+    swilly = shiftedwilcoxon(n, m, vparam)
+    for k in minimum(swilly):maximum(swilly)
+        moy[i] += lambdahats[k+1, 2] * pdf(swilly, k)
+        vari[i] += lambdahats[k+1, 2] * lambdahats[k+1, 2] * pdf(swilly, k)
+    end
+    vari[i] = vari[i] - (moy[i] * moy[i])
+    i += 1
+end
+plot(R, moy, label="", xlims=[0.0,1.0], ylims=[0.0,1.0], color= :black, linestyle = [:solid])
+plot!(R, R, label="", color=:black, linestyle = [:dash])
+savefig("docs\\src\\images\\biaisestimator.png")
+
+plot(R, vari, label="", xlims=[0.0,1.0], color= :black, linestyle = [:solid])
+savefig("docs\\src\\images\\varianceestimator.png")
+
+# Test d'égalité des paramètre lambda/eta
+n1 = 5
+m1 = 7 # 5*7/2 = 35/2 = 16.5
+n2 = 6
+m2 = 6 # 6*6/2 = 36/2 = 18
+k1 =  4
+k2 = 14
+willy1 = wilcoxon(n1, m1)
+parametres1 = likelihoodestimate(willy1, k1)
+swilly1 = shiftedwilcoxon(willy1, parametres1)
+like1 = pdf(swilly1, k1)
+willy2 = wilcoxon(n2, m2)
+parametres2 = likelihoodestimate(willy2, k2)
+swilly2 = shiftedwilcoxon(willy2, parametres2)
+like2 = pdf(swilly2, k2)
+parametresc = likelihoodestimate(willy1, k1, willy2, k2)
+swilly1c = shiftedwilcoxon(willy1, parametresc)
+like1c = pdf(swilly1c, k1)
+swilly2c = shiftedwilcoxon(willy2, parametresc)
+like2c = pdf(swilly2c, k2)
+ratio = (like1c*like2c)/(like1*like2)
+minuslogratio = (log(like1)+log(like2))-(log(like1c)+log(like2c))
+
+ranktest2x2(n1, m1, k1, n2, m2, k2)
 
 lambda = 0.2
 M1 = Integer(trunc(lambda*N11*N12))-10
