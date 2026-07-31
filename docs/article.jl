@@ -35,21 +35,21 @@ willy1 = wilcoxon(N11,N12)
 nb_step = 500
 M = 1
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "M = " * string(M)
-plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(M)", linestyle = [:dot])
+likelilabel = "U = " * string(M)
+plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(U)", linestyle = [:dot])
 M = 5
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "M = " * string(M)
+likelilabel = "U = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dashdot])
 M = 10
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "M = " * string(M)
+likelilabel = "U = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dash])
 M = 21
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "M = " * string(M)
+likelilabel = "U = " * string(M)
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:solid])
-savefig("docs\\src\\images\\likelihoodlambdabyM.png")
+savefig("docs\\src\\images\\likelihoodlambdabyU.png")
 
 # Tableau d'estimation des paramêtres et graphiques biais/variance
 n = 6
@@ -160,12 +160,9 @@ for mu2 in R
     resultatsim = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
     #resultatsim = simulranks(distribution11, distribution12, distribution21, distribution22, N1, 0.05, N2, 0.05, Taillesimul)
     distributionsim = prop(freqtable(resultatsim))
-    Ms = names(distributionsim)[1]
-    #gr(fmt=:png, display_type=:none) # gr(fmt=:png, display_type=:gui)
-    #graphique = bar(Ms, collect(distributionsim), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"L(%$mu1,1.0) - L(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"C(%$mu1,1.0) - C(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
-    #graphique = bar(Ms, collect(distributionsim), label=L"D-E(%$mu1,1.0) - D-E(%$mu2,1.0)", xlims=[0, N1*N2], color = :black)
+    
+    graphique = bar(Ms, collect(distributionsim), label=L"", xlims=[0, N1*N2], color = :black)
+    
     #nom = "docs\\src\\images\\histogram_M_normal_" * string(mu1) * "_vs_normal_" * string(mu2) * ".png"
     #nom = "docs\\src\\images\\histogram_M_logistic_" * string(mu1) * "_vs_logistic_" * string(mu2) * ".png"
     #nom = "docs\\src\\images\\histogram_M_Cauchy_" * string(mu1) * "_vs_Cauchy_" * string(mu2) * ".png"

@@ -3,6 +3,7 @@
 \contentsline {subsection}{\numberline {2.1}Low shifted Wilcoxon distributions}{4}{}%
 \contentsline {subsection}{\numberline {2.2}Maximum likelihood estimator}{6}{}%
 \contentsline {subsection}{\numberline {2.3}High shifted Wilcoxon distributions and combining}{9}{}%
+\contentsline {subsection}{\numberline {2.4}Confidence interval}{10}{}%
 \contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{12}{}%
 \contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{12}{}%
 \contentsline {section}{\numberline {4}Experiment with two factors}{13}{}%

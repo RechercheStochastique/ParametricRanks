@@ -6,12 +6,14 @@
 ## Functions
 
 ```@docs
-likelihood
 wilcoxon
 shiftedwilcoxon
+lambda
+eta
+likelihoodestimate
+ranktest2x2
+twosidedwilcoxon
 simulranks
-lambdahat
-jointshiftedwilcoxon
 ```
 
 ## Index

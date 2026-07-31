@@ -274,11 +274,21 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 end
 
 export lambda
+"""
+	function lambda(swil::shiftedwilcoxon)::Float64
+
+Returns the value of the lambda parameter of a shifted wilcoxon distribution.
+"""
 function lambda(swil::shiftedwilcoxon)::Float64
 	return swil.param[1]
 end
 
 export eta
+"""
+	function eta(swil::shiftedwilcoxon)::Float64
+
+Returns the value of the eta parameter of a shifted wilcoxon distribution.
+"""
 function eta(swil::shiftedwilcoxon)::Float64
 	return swil.param[2]
 end
@@ -478,7 +488,6 @@ mgf(swil::shiftedwilcoxon, ::Any)
 cf(swil::shiftedwilcoxon, ::Any)
 =#
 
-#export slikelihood
 function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
 	swil = shiftedwilcoxon(wil, param)
 	return(Distributions.pdf(swil, k))
@@ -609,6 +618,12 @@ function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
 end
 
 export ranktest2x2
+"""
+	function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
+
+Performs a rank analysis on a 2 X 2 factorial experiment. The result is displayed in 
+a ranks analysis table
+"""
 function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 	willy1 = wilcoxon(n1, m1)
 	parametres1 = likelihoodestimate(willy1, k1)
@@ -651,6 +666,11 @@ function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 end
 
 export twosidedwilcoxon
+"""
+	function twosidedwilcoxon(wil::wilcoxon, k::Int)::Float64
+
+Performs a two-sided Wilcoxon-Mann-Whitney test of ranks
+"""
 function twosidedwilcoxon(wil::wilcoxon, k::Int)::Float64
 	if k > mean(wil)
 		pvalue = cdf(wil, maximum(wil)-k)

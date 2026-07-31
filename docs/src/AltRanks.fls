@@ -200,12 +200,12 @@ INPUT C:\Users\denys\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\vf\public\dutchcal\dutchcal-r.vf
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\rdutchcalr.tfm
-INPUT .\images\likelihoodlambdabyM.png
-INPUT .\images\likelihoodlambdabyM.png
-INPUT .\images\likelihoodlambdabyM.png
-INPUT .\images\likelihoodlambdabyM.png
-INPUT .\images\likelihoodlambdabyM.png
-INPUT .\images\likelihoodlambdabyM.png
+INPUT .\images\likelihoodlambdabyU.png
+INPUT .\images\likelihoodlambdabyU.png
+INPUT .\images\likelihoodlambdabyU.png
+INPUT .\images\likelihoodlambdabyU.png
+INPUT .\images\likelihoodlambdabyU.png
+INPUT .\images\likelihoodlambdabyU.png
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\tcrm1095.tfm
 INPUT .\images\biaisestimator.png
 INPUT .\images\biaisestimator.png
@@ -352,6 +352,8 @@ INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\c
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi12.pfb
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi6.pfb
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi6.pfb
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi7.pfb
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi7.pfb
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr10.pfb
