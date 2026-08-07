@@ -1,5 +1,10 @@
 \begin{thebibliography}{10}
 
+\bibitem{borkowski}
+John~J. Borkowski.
+\newblock Response surface methodology (stat 578), section 4a, 2014.
+\newblock URL: \url{https://www.math.montana.edu/jobo/st578/sec4a.pdf}.
+
 \bibitem{DiBucchianico}
 A.~Di Bucchianico.
 \newblock Combinatorics, computer algebra and wilcoxon-mann-whitney test.

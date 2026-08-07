@@ -10,44 +10,44 @@ Reallocating 'global_strs' (item size: 1) to 4000000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: ReferencesDenys.bib
-You've used 11 entries,
+You've used 12 entries,
             2943 wiz_defined-function locations,
-            699 strings with 6483 characters,
-and the built_in function-call counts, 4129 in all, are:
-= -- 409
-> -- 128
+            705 strings with 6637 characters,
+and the built_in function-call counts, 4457 in all, are:
+= -- 442
+> -- 136
 < -- 0
-+ -- 47
-- -- 34
-* -- 175
-:= -- 616
-add.period$ -- 33
-call.type$ -- 11
-change.case$ -- 46
++ -- 50
+- -- 36
+* -- 184
+:= -- 658
+add.period$ -- 36
+call.type$ -- 12
+change.case$ -- 50
 chr.to.int$ -- 0
-cite$ -- 11
-duplicate$ -- 122
-empty$ -- 433
-format.name$ -- 34
-if$ -- 1105
+cite$ -- 12
+duplicate$ -- 131
+empty$ -- 474
+format.name$ -- 36
+if$ -- 1199
 int.to.chr$ -- 0
-int.to.str$ -- 11
+int.to.str$ -- 12
 missing$ -- 14
-newline$ -- 58
-num.names$ -- 22
-pop$ -- 114
+newline$ -- 63
+num.names$ -- 24
+pop$ -- 128
 preamble$ -- 1
-purify$ -- 39
+purify$ -- 42
 quote$ -- 0
-skip$ -- 311
+skip$ -- 339
 stack$ -- 0
-substring$ -- 150
-swap$ -- 11
+substring$ -- 155
+swap$ -- 12
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 36
+type$ -- 40
 warning$ -- 0
-while$ -- 27
-width$ -- 13
-write$ -- 118
+while$ -- 29
+width$ -- 14
+write$ -- 128

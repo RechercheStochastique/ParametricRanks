@@ -1,6 +1,6 @@
 using AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables, Revise
 
 N11 = 6
 N12 = 7
@@ -254,3 +254,83 @@ resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
 bar!(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-1.0,1))", xlims=[0, N11*N12])
+
+n = 6
+m = 7
+willy = wilcoxon(n,m)
+etape = 0.01
+Rg = range(start=0.0, step=etape, stop=10)
+Ps = zeros(Float64, length(Rg))
+logPs = zeros(Float64, length(Rg))
+lambdas = zeros(Float64, length(Rg))
+Ks = zeros(Float64, length(Rg))
+logKs = zeros(Float64, length(Rg))
+d1Ps = zeros(Float64, length(Rg))
+d1logPs = zeros(Float64, length(Rg))
+delta1Ks = zeros(Float64, length(Rg))
+delta1logPs = zeros(Float64, length(Rg))
+delta2logPs = zeros(Float64, length(Rg))
+d2logPs = zeros(Float64, length(Rg))
+d1Ks = zeros(Float64, length(Rg))
+d2Ks = zeros(Float64, length(Rg))
+#toto = zeros(Float64, length(Rg))
+#toto1 = zeros(Float64, length(Rg))
+#toto2 = zeros(Float64, length(Rg))
+#tutu = zeros(Float64, length(Rg))
+k = 15
+i = 1
+for lambda in Rg
+    lambdas[i] = lambda
+    swally = shiftedwilcoxon(willy, [lambda, 0.0])
+    Ps[i] = swally[k]
+    #InvPs[i] = 1.0 / Ps[i]
+    logPs[i] = log(Ps[i])
+    Ks[i] = swally.K
+    logKs[i] = log(Ks[i])
+    d1Ks[i] = 0.0
+    for u in (minimum(swally)+1):maximum(swally)
+        d1Ks[i] += u * pdf(swally, u) * exp(-lambda*u)
+    end
+    d1Ks[i] = - d1Ks[i]
+    #tutu[i] = d1Ks[i]/Ks[i]
+    d1logPs[i] = -k - (d1Ks[i]/Ks[i])
+    #d1logPs[i] = -d1logPs[i]
+    for u in (minimum(swally)+2):maximum(swally)
+        d2Ks[i] += u^2 * pdf(swally, u) * exp(-lambda*u)
+    end
+    d2Ks[i] = - d2Ks[i]
+    #toto1[i] = d2Ks[i] / Ks[i]
+    #toto2[i] = - (d1Ks[i]^2) / (Ks[i]^2)
+    #toto[i] = toto1[i] - toto2[i]
+    d2logPs[i] = ((d2Ks[i]*Ks[i]) - (d1Ks[i]^2)) / (Ks[i]^2)
+    i += 1
+end
+#for i in 1:(length(Rg)-1)
+#    delta1logPs[i] = (logPs[i+1] - logPs[i]) / etape
+#    delta2logPs[i] = (d1logPs[i+1] - d1logPs[i]) / etape
+#    delta1Ks[i] = (Ks[i+1] - Ks[i]) / etape
+#end
+scatter(lambdas, Ps, label="Pλ(k)", xlims=[0.0, 1.0])
+scatter(lambdas, Ks, label="K(λ)")
+scatter(lambdas, logPs, label="log(Pλ(k)))")
+scatter(lambdas, logKs, label="log(K(λ))")
+scatter(lambdas, d1Ks, label="d(K(λ))")
+scatter(lambdas, d2Ks, label="d2(K(λ))")
+scatter(lambdas, d1logPs, label="dlog(Pλ(k)))")
+plscatterot!(lambdas, d2logPs, label="d2log(Pλ(k)))")
+scatter(lambdas, delta2logPs, label="Δ2log(Pλ(k)))")
+
+using DataFrames, GLM
+dataA1 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = [28,25,27,36,32,32,18,19,23,31,30,29])
+dataB1 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+    C = [18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])
+using StatsBase
+dataA2 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = ordinalrank([28,25,27,36,32,32,18,19,23,31,30,29]))
+dataB2 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+    C = ordinalrank([18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9]))
+ols_interA = lm(@formula(C ~ A + B + A*B), dataA1)
+ols_nointerA = lm(@formula(C ~ A + B), dataA1)
+ftest(ols_interA.model, ols_nointerA.model)
+ols_interB = lm(@formula(C ~ A + B + A*B), dataB1)
+ols_nointerB = lm(@formula(C ~ A + B), dataB1)
+ftest(ols_interB.model, ols_nointerB.model)

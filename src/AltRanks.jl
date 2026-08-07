@@ -1,12 +1,12 @@
 module AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
 function fwilcoxon(n::Int, m::Int)
 	iter_combi = CoolLexCombinations(n+m,n)
 	vect_combi = collect(iter_combi)
 	vect_distance = zeros(Integer, size(vect_combi)[1])
-	min = Integer(n*(m+1)/2)
+	min = Integer(n*(n+1)/2)
 	k = 1
 	for item in vect_combi
 		vect_distance[k] = sum(item) - min
@@ -49,111 +49,6 @@ end
 
 Base.show(io::IO, wil::wilcoxon) = prtwilcoxon(io, wil)
 
-function Distributions.pdf(wil::wilcoxon, x::Real)
-	if insupport(wil, x) == false
-		return 0.0
-	end
-	k = Int(trunc(x))
-	if k == 0
-		return wil.cdf[1]
-	else
-		return wil.cdf[k+1] - wil.cdf[k]
-	end
-end
-
-function Distributions.pdf(wil::wilcoxon)::Vector{Float64}
-	w = zeros(Float64, size(wil.cdf)[1])
-	w[1] = wil.cdf[1]
-	for k in (minimum(wil)+1):maximum(wil)
-		w[k+1] = wil.cdf[k+1] - wil.cdf[k]
-	end
-	return w
-end
-
-function Base.getindex(wil::wilcoxon)
-	w = zeros(Float64, size(wil.cdf)[1])
-	if insupport(wil, k) == false
-		return 0.0
-	end
-	if k == 0
-		return wil.cdf[1]
-	else
-		return wil.cdf[k+1] - wil.cdf[k]
-	end
-end
-
-function Base.rand(rng::AbstractRNG, wil::wilcoxon)::Int
-	x = rand(rng, 1)[1]
-	k = minimum(wil)
-	while cdf(wil, k) < x
-		k += 1
-	end
-	return k
-end
-
-function Base.rand(rng::AbstractRNG, wil::wilcoxon, t::Int)::Vector{Int}
-	sample = zeros(Int, t)
-	x = rand(rng, t)
-	while t > 0
-		k = minimum(wil)
-		while cdf(wil, k) < x[t]
-			k += 1
-		end
-		sample[t] = k
-		t -= 1
-	end
-	return sample
-end
-
-sampler(wil::wilcoxon) = wil
-
-function Distributions.logpdf(wil::wilcoxon, x::Real)
-	if insupport(wil, x) == false 
-		return -Inf
-	end
-	if x != trunc(x)
-		return -Inf
-	end
-	k = Int(trunc(x))
-	if k == 0
-		return log(wil.cdf[k+1])
-	else
-		return log(wil.cdf[k+1]-wil.cdf[k])
-	end
-end
-
-function Distributions.cdf(wil::wilcoxon, x::Real)
-	k = Int(trunc(x))
-	return wil.cdf[k+1]
-end
-
-function Distributions.quantile(wil::wilcoxon, q::Real)::Int
-	for k in minimum(wil):maximum(wil)
-		if cdf(wil, k) >= q
-			return k 
-		end
-	end
-	return maximum(wil)
-end
-
-function Base.minimum(wil::wilcoxon)::Int
-	return 0
-end
-
-function Base.maximum(wil::wilcoxon)::Int
-	return(wil.n*wil.m)
-end
-
-function Distributions.insupport(wil::wilcoxon, x::Real)
-	if x != trunc(x) 
-		return false
-	end
-	if x < minimum(wil) || x > maximum(wil) 
-		return false
-	end
-	return true
-end
-
 function Statistics.mean(wil::wilcoxon)
 	return(Float64(wil.n)*Float64(wil.m)/2.0)
 end
@@ -178,37 +73,12 @@ function Distributions.skewness(wil::wilcoxon)
 	return (0.0)
 end
 
-function Distributions.kurtosis(wil::wilcoxon, excess::Bool)
-	quad = 0.0
-	moy = Statistics.mean(wil)
-	for k in minimum(wil):maximum(wil)
-		quad += (k-moy)*(k-moy)*(k-moy)*(k-moy)*pdf(wil,k)
-	end
-	vari = var(wil)
-	quad = quad/(vari*vari)
-	if excess == true
-		quad -= 3.0
-	end
-	return quad
-end
-
-function Distributions.entropy(wil::wilcoxon, b::Real)
-	entrop = 0.0
-	for k in minimum(wil):maximum(wil)
-		entrop += pdf(wil, k)*log(b, pdf(wil, k))
-	end
-	return entrop
-end
-
-#mgf(d::UnivariateDistribution, ::Any)
-#cf(d::UnivariateDistribution, ::Any)
-
 function shiftwil(wil::wilcoxon, param::Vector{Float64})
 	K = 0.0
 	if param[1] != 0.0 && param[2] != 0.0 
 		return nothing, nothing
 	end
-	if param[1] < 0.0 || param[1] > 1.0 || param[2] < 0.0 || param[2] > 1.0
+	if param[1] < 0.0  || param[2] < 0.0 
 		return nothing, nothing
 	end
 	cswil = zeros(Float64, size(wil.cdf)[1])
@@ -221,13 +91,15 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 		K = 0.0
 		if param[1] != 0.0
 			for k in minimum(wil):maximum(wil)
-				swilw[k+1] = pdf(wil, k) * (1.0 - param[1])^k
+				#swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
+				swilw[k+1] = pdf(wil, k) * exp(-param[1]* k)
 				K += swilw[k+1]
 			end
 		end
 		if param[2] != 0.0
 			for k in minimum(wil):maximum(wil)
-				swilw[k+1] = pdf(wil, k) * (1.0 - param[2])^(max-k)
+				#swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
+				swilw[k+1] = pdf(wil, k) * exp(-param[2]* (max-k))
 				K += swilw[k+1]
 			end
 		end
@@ -237,7 +109,6 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 			cswil[k] = cswil[k-1] + swilw[k]
 		end
 	end
-	#return swilw, cswil, K
 	return cswil, K
 end
 
@@ -265,7 +136,7 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n, m, [lambda, eta])
 	shiftedwilcoxon(n::Int, m::Int) = (n < 1 || m < 1) ? nothing : new(n, m, [0.0, 0.0])
 	function shiftedwilcoxon(wil::wilcoxon, param::Vector{Float64})
-		if param[1]*param[2] != 0.0
+		if (param[1]*param[2] != 0.0) || (param[1]  < 0.0) || (param[2] < 0.0)
 			return nothing
 		end
 		csw, K = shiftwil(wil, [param[1], param[2]]) 
@@ -278,6 +149,13 @@ export lambda
 	function lambda(swil::shiftedwilcoxon)::Float64
 
 Returns the value of the lambda parameter of a shifted wilcoxon distribution.
+```math
+P_{\\lambda \\eta}(u) = \\frac{w_u\\exp(-\\lambda^u)\\exp(-eta{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+```
+where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
+```math
+K(x) = \\sum_{u=0}^{nm} w_u\\exp(-xu)
+```
 """
 function lambda(swil::shiftedwilcoxon)::Float64
 	return swil.param[1]
@@ -288,21 +166,32 @@ export eta
 	function eta(swil::shiftedwilcoxon)::Float64
 
 Returns the value of the eta parameter of a shifted wilcoxon distribution.
+```math
+P_{\\lambda \\eta}(u) = \\frac{w_u\\exp(-\\lambda^u)\\exp(-eta{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+```
+where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
+```math
+K(x) = \\sum_{u=0}^{nm} w_u\\exp(-xu)
+```
 """
 function eta(swil::shiftedwilcoxon)::Float64
 	return swil.param[2]
 end
 
 function prtshiftedwilcoxon(io::IO, swil::shiftedwilcoxon)
-	print(io, "ShftWilcoxon(", swil.n, ",", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "])")
+	print(io, "ShftWilcoxon(n=", swil.n, ", m=", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "])")
 end
 
 Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
 
-function Distributions.pdf(swil::shiftedwilcoxon, k::Int)
-	if insupport(swil, k) == false
+function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
+	if x != trunc(x) 
+		return 0
+	end
+	if Distributions.insupport(swil, x) == false
 		return 0.0
 	end
+	k = Integer(trunc(x))
 	if k == 0
 		return swil.cdf[1]
 	else
@@ -310,7 +199,7 @@ function Distributions.pdf(swil::shiftedwilcoxon, k::Int)
 	end
 end
 
-function Distributions.pdf(swil::shiftedwilcoxon)::Vector{Float64}
+function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon})::Vector{Float64}
 	w = zeros(Float64, size(swil.cdf)[1])
 	w[1] = swil.cdf[1]
 	for k in (minimum(swil)+1):maximum(swil)
@@ -332,15 +221,15 @@ function likepdf(param::Vector{Float64}, wil1::wilcoxon, k1::Int, wil2::wilcoxon
 	return value
 end
 
-function Base.getindex(swil::shiftedwilcoxon, k::Int)
-	if insupport(swil, k) == true
-		return pdf(swil, k)
+function Base.getindex(swil::Union{wilcoxon, shiftedwilcoxon}, k::Int)
+	if Distributions.insupport(swil, k) == true
+		return Distributions.pdf(swil, k)
 	else
 		return 0.0
 	end
 end
 
-function Base.rand(rng::AbstractRNG, swil::shiftedwilcoxon)
+function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon})
 	x = rand(rng, 1)[1]
 	k = minimum(swil)
 	while cdf(swil, k) < x
@@ -349,7 +238,7 @@ function Base.rand(rng::AbstractRNG, swil::shiftedwilcoxon)
 	return k
 end
 
-function Base.rand(rng::AbstractRNG, swil::shiftedwilcoxon, t::Int)::Vector{Int}
+function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon}, t::Int)::Vector{Int}
 	sample = zeros(Int, t)
 	x = rand(rng, t)
 	while t > 0
@@ -363,9 +252,9 @@ function Base.rand(rng::AbstractRNG, swil::shiftedwilcoxon, t::Int)::Vector{Int}
 	return sample
 end
 
-sampler(swil::shiftedwilcoxon) = swil
+sampler(swil::Union{wilcoxon, shiftedwilcoxon}) = swil
 
-function Distributions.logpdf(swil::shiftedwilcoxon, x::Real)
+function Distributions.logpdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	if insupport(swil, x) == false 
 		return -Inf
 	end
@@ -373,15 +262,21 @@ function Distributions.logpdf(swil::shiftedwilcoxon, x::Real)
 		return -Inf
 	end
 	k = Int(trunc(x))
-	return log(pdf(swil, k))
+	p = pdf(swil, k)
+	return log(p)
 end
 
-function Distributions.cdf(swil::shiftedwilcoxon, x::Real)
+function Distributions.cdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	k = Int(trunc(x))
+	if k > maximum(swil) return 1.0 end
+	if k < minimum(swil) return 0.0 end
 	return swil.cdf[k+1]
 end
 
-function Distributions.quantile(swil::shiftedwilcoxon, q::Real)
+function Distributions.quantile(swil::Union{wilcoxon, shiftedwilcoxon}, q::Real)
+	if (q < 0) || (q > 1) return NaN end
+	if q == 0 return minimum(swil) end
+	if q == 1.0 return maximum(swil) end
 	for k in minimum(swil):maximum(swil)
 		if cdf(swil, k) >= q
 			return k
@@ -390,27 +285,26 @@ function Distributions.quantile(swil::shiftedwilcoxon, q::Real)
 	return maximum(swil)
 end
 
-function Base.minimum(swil::shiftedwilcoxon)::Int
+function Base.minimum(swil::Union{wilcoxon, shiftedwilcoxon})::Int
 	return 0
 end
 
-function Base.maximum(swil::shiftedwilcoxon)::Int
+function Base.maximum(swil::Union{wilcoxon, shiftedwilcoxon})::Int
 	return(swil.n*swil.m)
 end
 
-function Distributions.insupport(swil::shiftedwilcoxon, x::Int)
+function Distributions.insupport(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	if x < minimum(swil) || x > maximum(swil) 
-		return false
+			return false
 	end
 	return true
 end
 
-function Distributions.insupport(swil::shiftedwilcoxon, x::Real)
-	if x != trunc(x) 
-		return false
-	end
-	if x < 0.0 || x > maximum(swil) 
-		return false
+function Distributions.insupport(swil::Union{wilcoxon, shiftedwilcoxon}, x::Vector{Real})
+	for y in x
+		if y < minimum(swil) || y > maximum(swil) 
+			return false
+		end
 	end
 	return true
 end
@@ -461,7 +355,7 @@ function Distributions.skewness(swil::shiftedwilcoxon)
 	return skew
 end
 
-function Distributions.kurtosis(swil::shiftedwilcoxon, excess::Bool)
+function Distributions.kurtosis(swil::Union{wilcoxon, shiftedwilcoxon}, excess::Bool)
 	quad = 0.0
 	moy = Statistics.mean(swil)
 	for k in minimum(swil):maximum(swil)
@@ -475,7 +369,7 @@ function Distributions.kurtosis(swil::shiftedwilcoxon, excess::Bool)
 	return quad
 end
 
-function Distributions.entropy(swil::shiftedwilcoxon, b::Real)
+function Distributions.entropy(swil::Union{wilcoxon, shiftedwilcoxon}, b::Real)
 	entrop = 0.0
 	for k in minimum(swil):maximum(swil)
 		entrop += pdf(swil, k)*log(b, pdf(swil, k))
@@ -483,10 +377,21 @@ function Distributions.entropy(swil::shiftedwilcoxon, b::Real)
 	return entrop
 end
 
-#=
-mgf(swil::shiftedwilcoxon, ::Any)
-cf(swil::shiftedwilcoxon, ::Any)
-=#
+function Distributions.mgf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)
+	mgf = 0.0
+	for u in minimum(swil):maximum(swil)
+		mgf += exp(t*u)*pdf(swil, t)
+	end
+	return mgf
+end
+
+function Distributions.cf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)::Complex
+	charact = ComplexF64(0.0, 0.0)
+	for u in minimum(swil):maximum(swil)
+		charact += exp(Complex(0.0, 1.0)*Complex(t, 0.0)*Complex(u, 0.0))
+	end
+	return charact
+end
 
 function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
 	swil = shiftedwilcoxon(wil, param)
@@ -507,13 +412,6 @@ function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 	end
 	return(lambdas, likelihoods)
 end
-
-#export jointslikelihood
-#function jointslikelihood(param::Vector{Float64}, wil1::wilcoxon, wil2::wilcoxon, k::Integer, l::Integer)::Float64
-#	swil1 = shiftedwilcoxon(wil1, param)
-#	swil2 = shiftedwilcoxon(wil2, param)
-#	return(Distributions.pdf(swil1, k)*Distributions.pdf(swil2, l))
-#end
 
 function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
 	if abs(zeta) > 1.0
@@ -586,10 +484,23 @@ function likelihoodestimate(wil::wilcoxon, k::Int)
 	return(param)
 end
 
+export likelihoodestimate
+"""
+	function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
+
+Returns the joint maximum likelihood estimator of two shifted wilcoxon distributions when the observed values 
+are k1 and k2. n1 and m1 are the parameter of the first distribution while n2, m2 are those of the 
+second distribution. It retruns a vector of two parameters: [λ, η]
+
+	function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
+
+Same as the first use but two wilcoxon distributions are passed as arguments instead of n1,m1,n2,m2. This
+is a bit faster since the wilcoxon distributions do not have to be generated as in the first method.
+"""
 function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 	wil1 = wilcoxon(n1, m1)
 	wil2 = wilcoxon(n2, m2)
-	likelihoodestimate(wil1, k1, wil2, k2)
+	return likelihoodestimate(wil1, k1, wil2, k2)
 end
 
 function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
