@@ -63,9 +63,10 @@ for k in minimum(willy):maximum(willy)
     lambdahats[k+1,1] = Float64(k)
     lambdahats[k+1,2] = parametres[1]
     lambdahats[k+1,3] = parametres[2]
-    println(k, " ", parametres[1], " ", parametres[2])
+    #println(k, " ", parametres[1], " ", parametres[2])
 end
-tableau = latexify(lambdahats, env=:raw)
+tableau = latexify(lambdahats, env=:raw);
+show(IOContext(stdout, :limit => false), "text/plain", tableau)
 
 R = range(start=0.0, step=0.05, stop=1.0)
 moy = zeros(Float64, length(R))
@@ -334,3 +335,13 @@ ftest(ols_interA.model, ols_nointerA.model)
 ols_interB = lm(@formula(C ~ A + B + A*B), dataB1)
 ols_nointerB = lm(@formula(C ~ A + B), dataB1)
 ftest(ols_interB.model, ols_nointerB.model)
+
+dataA3 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], 
+    C = [ordinalrank([28,25,27,36,32,32]); ordinalrank([18,19,23,31,30,29])] )
+U1 = sum(dataB3[1:3, "C"])
+U2 = sum(dataB3[7:9 "C"])
+
+dataB3 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+    C = [ordinalrank([18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5]) ; ordinalrank([15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])] )
+U1 = sum(dataB3[1:4, "C"])
+U2 = sum(dataB3[5:8 "C"])

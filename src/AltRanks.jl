@@ -1,5 +1,6 @@
 module AltRanks
 
+const LIMITE = 10.0
 using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
 function fwilcoxon(n::Int, m::Int)
@@ -182,7 +183,19 @@ function prtshiftedwilcoxon(io::IO, swil::shiftedwilcoxon)
 	print(io, "ShftWilcoxon(n=", swil.n, ", m=", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "])")
 end
 
+
 Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
+
+export graphique 
+function graphique(swil::shiftedwilcoxon)
+	origine = range(minimum(swil), step=1, stop=maximum(swil))
+	abcisse = zeros(Float64, length(origine))
+	for i in minimum(swil):maximum(swil)
+		abcisse[i+1] = pdf(swil, i)
+	end
+	etiquette = "λ=" * string(lambda(swil)) * " η=" * string(eta(swil))
+	bar(origine, abcisse, label=etiquette)
+end
 
 function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	if x != trunc(x) 
@@ -414,7 +427,7 @@ function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 end
 
 function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
-	if abs(zeta) > 1.0
+	if abs(zeta) > LIMITE
 		return Inf
 	end
 	param = [0.0, 0.0]
@@ -427,7 +440,7 @@ function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
 end
 
 function oneparamlikelihood(zeta::Float64, wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
-	if abs(zeta) > 1.0
+	if abs(zeta) > LIMITE
 		return Inf
 	end
 	param = [0.0, 0.0]
@@ -461,7 +474,7 @@ end
 
 function likelihoodestimate(wil::wilcoxon, k::Int)
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -1.0 , 1.0) 
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -469,14 +482,14 @@ function likelihoodestimate(wil::wilcoxon, k::Int)
 	end
 	param = [0.0, 0.0]
 	if zeta < 0.0
-		if zeta < -0.99999999
-			param[2] = 1.0
+		if zeta < (-LIMITE) + 0.000001
+			param[2] = -Inf
 		else
 			param[2] = - zeta
 		end
 	else
-		if zeta > 0.99999999
-			param[1] = 1.0
+		if zeta > LIMITE - 0.000001
+			param[1] = Inf
 		else
 			param[1] = zeta
 		end
@@ -505,7 +518,7 @@ end
 
 function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, k1, wil2, k2), -1.0 , 1.0) 
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, k1, wil2, k2), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -513,14 +526,14 @@ function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
 	end
 	param = [0.0, 0.0]
 	if zeta < 0.0
-		if zeta < -0.99999999
-			param[2] = 1.0
+		if zeta < (-LIMITE) + 0.000001
+			param[2] = -Inf
 		else
 			param[2] = - zeta
 		end
 	else
-		if zeta > 0.99999999
-			param[1] = 1.0
+		if zeta > LIMITE - 0.000001
+			param[1] = Inf
 		else
 			param[1] = zeta
 		end
