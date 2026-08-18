@@ -55,7 +55,7 @@ savefig("docs\\src\\images\\likelihoodlambdabyU.png")
 n = 6
 m = 7
 willy = wilcoxon(n, m)
-lambdahats = zeros(Float64, maximum(willy)+1, 3)
+lambdahats = zeros(Float64, maximum(willy)+1, 4)
 for k in minimum(willy):maximum(willy)
     parametres = likelihoodestimate(willy, k)
     parametres[1] = round(parametres[1], sigdigits=5)
@@ -63,7 +63,9 @@ for k in minimum(willy):maximum(willy)
     lambdahats[k+1,1] = Float64(k)
     lambdahats[k+1,2] = parametres[1]
     lambdahats[k+1,3] = parametres[2]
-    #println(k, " ", parametres[1], " ", parametres[2])
+    println(parametres)
+    swil = shiftedwilcoxon(willy, parametres)
+    lambdahats[k+1,4] = round(pdf(swil, k), sigdigits=5)
 end
 tableau = latexify(lambdahats, env=:raw);
 show(IOContext(stdout, :limit => false), "text/plain", tableau)

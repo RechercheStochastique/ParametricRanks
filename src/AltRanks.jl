@@ -1,6 +1,8 @@
 module AltRanks
 
-const LIMITE = 10.0
+const LIMITE = 1.0 #10.0
+const LIMITETHRESHOLD = 0.9999999
+
 using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
 function fwilcoxon(n::Int, m::Int)
@@ -92,15 +94,15 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 		K = 0.0
 		if param[1] != 0.0
 			for k in minimum(wil):maximum(wil)
-				#swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
-				swilw[k+1] = pdf(wil, k) * exp(-param[1]* k)
+				swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
+				#swilw[k+1] = pdf(wil, k) * exp(-param[1]* k)
 				K += swilw[k+1]
 			end
 		end
 		if param[2] != 0.0
 			for k in minimum(wil):maximum(wil)
-				#swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
-				swilw[k+1] = pdf(wil, k) * exp(-param[2]* (max-k))
+				swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
+				#swilw[k+1] = pdf(wil, k) * exp(-param[2]* (max-k))
 				K += swilw[k+1]
 			end
 		end
@@ -151,11 +153,11 @@ export lambda
 
 Returns the value of the lambda parameter of a shifted wilcoxon distribution.
 ```math
-P_{\\lambda \\eta}(u) = \\frac{w_u\\exp(-\\lambda^u)\\exp(-eta{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+P_{\\lambda \\eta}(u) = \\frac{w_u\\(1-\\lambda)^u)\\(1-eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
 where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
 ```math
-K(x) = \\sum_{u=0}^{nm} w_u\\exp(-xu)
+K(x) = \\sum_{i=0}^{nm} w_i(1-x)^i
 ```
 """
 function lambda(swil::shiftedwilcoxon)::Float64
@@ -168,11 +170,11 @@ export eta
 
 Returns the value of the eta parameter of a shifted wilcoxon distribution.
 ```math
-P_{\\lambda \\eta}(u) = \\frac{w_u\\exp(-\\lambda^u)\\exp(-eta{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+P_{\\lambda \\eta}(u) = \\frac{w_u\\(1-\\lambda)^u\\(1-eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
 where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
 ```math
-K(x) = \\sum_{u=0}^{nm} w_u\\exp(-xu)
+K(x) = \\sum_{i=0}^{nm} w_i\\(1-x^i
 ```
 """
 function eta(swil::shiftedwilcoxon)::Float64
@@ -427,8 +429,8 @@ function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 end
 
 function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
-	if abs(zeta) > LIMITE
-		return Inf
+	if abs(zeta) > LIMITETHRESHOLD
+		return LIMITE
 	end
 	param = [0.0, 0.0]
 	if zeta < 0 
@@ -440,8 +442,8 @@ function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
 end
 
 function oneparamlikelihood(zeta::Float64, wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
-	if abs(zeta) > LIMITE
-		return Inf
+	if abs(zeta) > LIMITETHRESHOLD
+		return LIMITE
 	end
 	param = [0.0, 0.0]
 	if zeta < 0 
@@ -466,39 +468,7 @@ Usage:
 	param = likelihoodestimate(n, m, k)
 	swil = shiftedwilcoxon(n, m, param)
 	likelihood = pdf(swil, k)
-"""
-function likelihoodestimate(n::Int, m::Int, k::Int)
-	wil = wilcoxon(n, m)
-	likelihoodestimate(wil, k)
-end
 
-function likelihoodestimate(wil::wilcoxon, k::Int)
-	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -LIMITE , LIMITE) 
-	if (abs(res.minimizer) < 0.00000001)
-		zeta = 0.0
-	else
-		zeta = res.minimizer
-	end
-	param = [0.0, 0.0]
-	if zeta < 0.0
-		if zeta < (-LIMITE) + 0.000001
-			param[2] = -Inf
-		else
-			param[2] = - zeta
-		end
-	else
-		if zeta > LIMITE - 0.000001
-			param[1] = Inf
-		else
-			param[1] = zeta
-		end
-	end
-	return(param)
-end
-
-export likelihoodestimate
-"""
 	function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 
 Returns the joint maximum likelihood estimator of two shifted wilcoxon distributions when the observed values 
@@ -510,6 +480,44 @@ second distribution. It retruns a vector of two parameters: [λ, η]
 Same as the first use but two wilcoxon distributions are passed as arguments instead of n1,m1,n2,m2. This
 is a bit faster since the wilcoxon distributions do not have to be generated as in the first method.
 """
+function likelihoodestimate(n::Int, m::Int, k::Int)
+	wil = wilcoxon(n, m)
+	likelihoodestimate(wil, k)
+end
+
+function likelihoodestimate(wil::wilcoxon, k::Int)
+	param = [0.0, 0.0]
+	if k == 0
+		param = [LIMITE, 0.0]
+		return(param)
+	end
+	if k == maximum(wil)
+		param = [0.0, LIMITE]
+		return(param)
+	end
+	zeta = 0.0
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -LIMITE , LIMITE) 
+	if (abs(res.minimizer) < 0.00000001)
+		zeta = 0.0
+	else
+		zeta = res.minimizer
+	end
+	if zeta < 0.0
+		if zeta < -LIMITETHRESHOLD
+			param[2] = LIMITE
+		else
+			param[2] = - zeta
+		end
+	else
+		if zeta > LIMITETHRESHOLD
+			param[1] = LIMITE
+		else
+			param[1] = zeta
+		end
+	end
+	return(param)
+end
+
 function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 	wil1 = wilcoxon(n1, m1)
 	wil2 = wilcoxon(n2, m2)
@@ -526,14 +534,14 @@ function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
 	end
 	param = [0.0, 0.0]
 	if zeta < 0.0
-		if zeta < (-LIMITE) + 0.000001
-			param[2] = -Inf
+		if zeta < -LIMITETHRESHOLD
+			param[2] = LIMITE
 		else
 			param[2] = - zeta
 		end
 	else
-		if zeta > LIMITE - 0.000001
-			param[1] = Inf
+		if zeta > LIMITETHRESHOLD
+			param[1] = LIMITE
 		else
 			param[1] = zeta
 		end

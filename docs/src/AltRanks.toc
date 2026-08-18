@@ -3,12 +3,12 @@
 \contentsline {subsection}{\numberline {2.1}Low shifted Wilcoxon distributions}{4}{}%
 \contentsline {subsection}{\numberline {2.2}High shifted Wilcoxon distributions and combining}{6}{}%
 \contentsline {subsection}{\numberline {2.3}Confidence interval}{7}{}%
-\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{9}{}%
+\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{10}{}%
 \contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{10}{}%
-\contentsline {section}{\numberline {4}Experiment with two factors}{11}{}%
+\contentsline {section}{\numberline {4}Experiment with two factors}{10}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{12}{}%
 \contentsline {subsection}{\numberline {4.2}Two examples}{16}{}%
-\contentsline {subsection}{\numberline {4.3}The \(2 \times J\) experiment}{17}{}%
-\contentsline {subsection}{\numberline {4.4}The \(I \times J\) experiment}{17}{}%
-\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{17}{}%
-\contentsline {section}{\numberline {6}Conclusions}{17}{}%
+\contentsline {subsection}{\numberline {4.3}The \(2 \times J\) experiment}{16}{}%
+\contentsline {subsection}{\numberline {4.4}The \(I \times J\) experiment}{18}{}%
+\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{18}{}%
+\contentsline {section}{\numberline {6}Conclusions}{18}{}%
