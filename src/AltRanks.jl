@@ -153,7 +153,7 @@ export lambda
 
 Returns the value of the lambda parameter of a shifted wilcoxon distribution.
 ```math
-P_{\\lambda \\eta}(u) = \\frac{w_u\\(1-\\lambda)^u)\\(1-eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+P_{\\lambda \\eta}(u) = \\frac{w_u (1-\\lambda)^u) (1-\\eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
 where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
 ```math
@@ -170,11 +170,11 @@ export eta
 
 Returns the value of the eta parameter of a shifted wilcoxon distribution.
 ```math
-P_{\\lambda \\eta}(u) = \\frac{w_u\\(1-\\lambda)^u\\(1-eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
+P_{\\lambda \\eta}(u) = \\frac{w_u(1-\\lambda)^u(1-\\eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
 where K(λ) and K(η) are the normalizing constants for the λ and η parameters respectively:
 ```math
-K(x) = \\sum_{i=0}^{nm} w_i\\(1-x^i
+K(x) = \\sum_{i=0}^{nm} w_i(1-x)^i
 ```
 """
 function eta(swil::shiftedwilcoxon)::Float64
@@ -188,15 +188,15 @@ end
 
 Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
 
-export graphique 
-function graphique(swil::shiftedwilcoxon)
+export graphique!
+function graphique!(swil::shiftedwilcoxon)
 	origine = range(minimum(swil), step=1, stop=maximum(swil))
 	abcisse = zeros(Float64, length(origine))
 	for i in minimum(swil):maximum(swil)
 		abcisse[i+1] = pdf(swil, i)
 	end
-	etiquette = "λ=" * string(lambda(swil)) * " η=" * string(eta(swil))
-	bar(origine, abcisse, label=etiquette)
+	etiquette = "λ=" * string(round(lambda(swil), sigdigits=4)) * " η=" * string(round(eta(swil), sigdigits=4))
+	bar!(origine, abcisse, label=etiquette)
 end
 
 function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
@@ -413,7 +413,6 @@ function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
 	return(Distributions.pdf(swil, k))
 end
 
-# Pour fin de graphique dans l'article
 function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 	increment = 10.0/Float64(nb_step-1)
 	likelihoods = zeros(Float64, nb_step)
@@ -480,23 +479,23 @@ second distribution. It retruns a vector of two parameters: [λ, η]
 Same as the first use but two wilcoxon distributions are passed as arguments instead of n1,m1,n2,m2. This
 is a bit faster since the wilcoxon distributions do not have to be generated as in the first method.
 """
-function likelihoodestimate(n::Int, m::Int, k::Int)
+function likelihoodestimate(n::Int, m::Int, U::Int)
 	wil = wilcoxon(n, m)
-	likelihoodestimate(wil, k)
+	likelihoodestimate(wil, U)
 end
 
-function likelihoodestimate(wil::wilcoxon, k::Int)
+function likelihoodestimate(wil::wilcoxon, U::Int)
 	param = [0.0, 0.0]
-	if k == 0
+	if U == 0
 		param = [LIMITE, 0.0]
 		return(param)
 	end
-	if k == maximum(wil)
+	if U == maximum(wil)
 		param = [0.0, LIMITE]
 		return(param)
 	end
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil, k), -LIMITE , LIMITE) 
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil, U), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -518,15 +517,26 @@ function likelihoodestimate(wil::wilcoxon, k::Int)
 	return(param)
 end
 
-function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
-	wil1 = wilcoxon(n1, m1)
-	wil2 = wilcoxon(n2, m2)
-	return likelihoodestimate(wil1, k1, wil2, k2)
+function likelihoodestimate(wil::wilcoxon, Us::Vector{Int})
+	params = Matrix{Float64}(undef, size(Us)[1], 2)
+	i = 1
+	for U in Us
+		param = likelihoodestimate(wil, U)
+		params[i,1] = param[1]
+		params[i,2] = param[2]
+	end
+	return params
 end
 
-function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
+function likelihoodestimate(n1::Int, m1::Int, U1::Int, n2::Int, m2::Int, U2::Int)
+	wil1 = wilcoxon(n1, m1)
+	wil2 = wilcoxon(n2, m2)
+	return likelihoodestimate(wil1, U1, wil2, U2)
+end
+
+function likelihoodestimate(wil1::wilcoxon, U1::Int, wil2::wilcoxon, U2::Int)
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, k1, wil2, k2), -LIMITE , LIMITE) 
+	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, U1, wil2, U2), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -548,6 +558,53 @@ function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
 	end
 	return(param)
 end
+
+export alllikelihoodestimate
+"""
+	function alllikelihoodestimate(wil::wilcoxon)
+
+Will compute the complete table of likelihood estimates based on the 
+provided Wilcoxon distribution. 
+Returns a (nm+1) X 4 array with columns U, λ, η and P(U)
+"""
+function alllikelihoodestimate(wil::wilcoxon)
+	params = Matrix{Float64}(undef, maximum(wil)-minimum(wil)+1, 4)
+	for U in minimum(wil):maximum(wil)
+		parametres = likelihoodestimate(wil, U)
+    	parametres[1] = round(parametres[1], sigdigits=5)
+    	parametres[2] = round(parametres[2], sigdigits=5)
+    	params[U + 1, 1] = Float64(U)
+    	params[U + 1, 2] = parametres[1]
+    	params[U + 1, 3] = parametres[2]
+    	swil = shiftedwilcoxon(wil, parametres)
+    	params[U + 1, 4] = round(pdf(swil, U), sigdigits=5)
+	end
+	return params
+end
+
+export lambdaexpected
+"""
+	function lambdaexpected(lambda::Float64, wil::wilcoxon)
+
+Computes the expected value of the maximum likelihood estimator for a given value of λ.
+The table of all estimated values is created and then the expected value is computed using the "real" value of 
+lambda.
+"""
+function lambdaexpected(lambda::Float64, wil::wilcoxon)
+	table = alllikelihoodestimate(wil)
+	assumedrealparam = [lambda, 0.0]
+	expectedparam = [ 0.0, 0.0]
+	swil = shiftedwilcoxon(wil, assumedrealparam)
+	for u in minimum(wil):maximum(wil)
+		expectedparam[1] += table[u + 1, 2] * pdf(swil, u)
+		expectedparam[2] += table[u + 1, 3] * pdf(swil, u)
+	end
+	return expectedparam
+end
+
+#function expectedminus(lambda::Float64, wil::wilcoxon)
+#	expected
+#find_zero(paramexpected, (0.0,  1.0))
 
 export ranktest2x2
 """

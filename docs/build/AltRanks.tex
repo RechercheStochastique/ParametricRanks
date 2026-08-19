@@ -145,30 +145,21 @@ We have the following property for \(P_0\):
 	V_0 \left[ U \right] =& \sum_{u=0}^{nm} {\left(u- \frac{nm}{2}\right)}^2 \,w_u = \frac{nm(n+m+1)}{12}
 \end{aligned}
 \]
-And the probability generating function of the distribution \(P_0\) is given by~\cite{DiBucchianico}:
-\begin{equation}
-\sum_{u=0}^{mn}P_0\big(M=u\big)q^u = \sum_{u=0}^{mn}w_u\, q^u = 
-{\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-q^i)}{\prod_{i=1}^{n}(1-q^i)\prod_{i=1}^{m}(1-q^i)}
-\end{equation}\label{eq.generating}
 
 \subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
 We now assume that the distribution of \(U\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
  \begin{equation}
- P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_u {(1-\lambda)}^u}{K(\lambda)} = \frac{P_0(U=u){(1-\lambda)}^u}{K(\lambda)} \; \; \lambda \in[0,1]
+ P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_u {(1 - \lambda)}^u}{K(\lambda)}  \; \; \lambda \in[0,1]
 \end{equation}\label{eq.problowdhift}
 where
  \[
- K(\lambda) = \sum_{u=0}^{nm} w_u {(1-\lambda)}^u
+ K(\lambda) = \sum_{u=0}^{nm} w_u {(1 - \lambda)}^u
  \]
 is the normalizing constant for equation~\ref{eq.problowdhift}. We call distribution \(P_\lambda \) 
-the low-shifted Wilcoxon distribution with parameter \(\lambda \) bacause it favour lower ranks for the \(n\) observations from population 1. 
+the low-shifted Wilcoxon distribution with parameter \(\lambda \) bacause it favour lower ranks for the \(n\) observations from population~1. 
+Note that \(K(\lambda) > 0\), \(K(0) = 1\) and \(\lim_{\lambda \to 1} K(\lambda) = w_0\). 
 
-Note that \(K(0) = 1\) and \(K(1) = 1/w_0\) and, from equation~\ref{eq.generating}, we have:
-\[
-K(\lambda) = {\binom{m+n}{n}}^{-1}\frac{\prod_{i=1}^{n+m}(1-{(1-\lambda)}^i)}{\prod_{i=1}^{n}(1-{(1-\lambda)}^i)\prod_{i=1}^{m}(1-{(1-\lambda)}^i)}
-\]
-
-Graphs of this distribution
+Histograms of this distribution
 for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
 values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Wilcoxon distribution, 
 valid under the null hypothesis of no difference between the probability distributions of the two populations.
@@ -203,195 +194,89 @@ identically distributed errors with a \(N(0,\sigma)\) distribution.
 As long as the theory leads to meaningfull testing statistics, the true, but unknown, distribution of \(U\) is only relevant when the rejection 
 region for \(\mathcal{H_0}\) is set. We shall discuss later in Section~\ref{sect.simulations} how well it fits with standard continuous distributions.
 
-We have:
-\[
-E_\lambda \left[ U \right] = \frac{1}{K(\lambda)}\sum_{u=0}^{nm}u\,w_u{(1-\lambda)}^u = -\frac{(1-\lambda)}{K(\lambda)} \frac{dK(\lambda)}{d\lambda}
-= -(1-\lambda)\frac{d\log(K(\lambda))}{d\lambda}
-\]
-
-Since
-\[
-\log\big( K(\lambda) \big) = -\log \left( {\binom{n+m}{n}} \right) + \sum_{i=0}^{n+m}\log \big(  1-{(1-\lambda)}^i \big) -
-\sum_{i=0}^{n}\log \big(  1-{(1-\lambda)}^i \big) - \sum_{i=0}^{m}\log \big(  1-{(1-\lambda)}^i \big)
-\]
-we have
-\begin{equation}
-\frac{d \log \big( K(\lambda) \big)}{d\lambda} = \sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i-1}}{1-{(1-\lambda)}^{i}} \right) -
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i-1}}{1-{(1-\lambda)}^i} \right) - \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^{i-1}}{1-{(1-\lambda)}^{i}} \right)
-\label{eq.derivlogfdelambda}
-\end{equation}
-So,
-\begin{equation}
-E_\lambda(U) = -\sum_{i=0}^{n+m} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \right) +
-\sum_{i=0}^{n} \left(  \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^{i})} \right) + \sum_{i=0}^{m} \left(  \frac{i{(1-\lambda)}^i}{(1-{(1-\lambda)}^i)} \right)
-\label{eq.esperanceU}
-\end{equation}
-The following approximation can be used to compute the sums in equation~\ref{eq.esperanceU}:
-\[
-\begin{aligned}
-\sum_{i=0}^{n} \frac{i{(1-\lambda)}^{i}}{(1-{(1-\lambda)}^i)} \approx &\int_0^n \frac{x{(1-\lambda )}^x}{1 - {(1-\lambda )}^x} dx \\
-= & 
-\frac{\pi^{2}}{6\log^{2}(1-\lambda)} - \frac{\operatorname{Li}_{2}\left(( {(1-\lambda)}^n )\right) + n \log(1-\lambda) \ln\left(1 - {(1-\lambda)}^n \right)}{\log^{2}(1-\lambda)}
-\end{aligned}
-\]
-Also, since 
-\[
-{(1-\lambda)}^2 \frac{d^2 K(\lambda)}{d\lambda^2} = \sum_{u=0}^{nm}u^2 w_u {(1-\lambda)}^u - \sum_{u=0}^{nm}u w_u {(1-\lambda)}^u
-= E_\lambda \left[ U^2 \right] - E_\lambda \left[ U \right]
-\]
-and 
-\[
-\frac{d^2 K(\lambda)}{d\lambda^2} = K(\lambda) {\left[ \frac{d \log(K(\lambda))}{d\lambda} \right]}^2
-+ K(\lambda) \frac{d^2 \log(K(\lambda))}{d\lambda^2}
-\]
-
-\begin{equation}
-\begin{aligned}
-\frac{d^2 \log(K(\lambda))}{d\lambda^2} = &
--\sum_{i=1}^{n+m} \frac{i(i-1){(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2} \\
-&
-+\sum_{i=1}^{n} \frac{i(i-1)1-{(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2} \\
-&
-+\sum_{i=1}^{m} \frac{i(i-1)1-{(1-\lambda)}^{i-2}\big(1-{(1-\lambda)}^i\big) + {\big(i {(1-\lambda)}^{i-1} \big)}^2}{ {\big(1-{(1-\lambda)}^i \big)}^2}
-\end{aligned}
-\label{eq.derivsecondelogfdelambda}
-\end{equation}
-
-we get:
-\begin{equation}
-	\begin{aligned}
-		V_\lambda \left[ U \right] = & E_\lambda \left[ U^2 \right] - {\left( E_\lambda \left[ U \right] \right)}^2 \\
-		= & {(1-\lambda)}^2 \frac{d^2 K(\lambda)}{d\lambda^2} +  E_\lambda \left[ U \right] - {\left( E_\lambda \left[ U \right] \right)}^2 \\
-		= & {(1-\lambda)}^2K(\lambda) \left[ {\left( \frac{d \log(K(\lambda))}{d\lambda}\right)}^2 + \frac{d^2 \log(K(\lambda))}{d\lambda^2} \right]
-		+  E_\lambda \left[ U \right] - {\left( E_\lambda \left[ U \right] \right)}^2
-	\end{aligned}
-\label{eq.varianceU}
-\end{equation}
-where the members of equation~\ref{eq.varianceU} can be found in equation~\ref{eq.derivlogfdelambda},~\ref{eq.esperanceU} and~\ref{eq.derivsecondelogfdelambda}
-
-\subsection{Maximum likelihood estimator}\label{sect.maximumlikelihood}
-We now look at the estimation of \(\lambda \). We shall use the maximum likelihood approach. So assume that the statistic \(U\) has been measured and we now want to maximize \(P_\lambda(U)\). 
-
 One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(U)\) for different values of \(\lambda \)
-
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.8\textwidth]{likelihoodlambdabyU.png}
 \caption{ \(P_\lambda (U)\) as a function of \(\lambda\), when \(n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
-There are three diffrent cases for the maximum of the likelihood of \( U \):
+If we seek the maximum likelihood estimator of \(\lambda\), we have three cases. 
 
-Firstly, if \(u=0\), then the function \(P_\lambda (u)\) is an increasing function of \(\lambda \) and the 
-maximum likelihood estimator of \(\lambda \) equals 1. This corresponds to the maximum shift of 
-the Wilcoxon distribution and it is degenerated to the value 0 with probability 1.
-
-Secondly, if \(0< u <nm/2\), then \(P_\lambda (u)\) has one and only one maximum. To see this, first note that
-\(P_0 (u) = 1\) and that \(\lim_{\lambda \to 1}P_\lambda (u) = 0\) because
+Case 1: \(U=0\). The probability of this event is equal to \(w_0/K(\lambda)\). So to maximise, we need to minimize \(K(\lambda)\) and this is reached at 
+\(\lambda = 1\) since the derivative with respect to \(\lambda\) is equal to:
 \[
-\lim_{\lambda \to 1} K(\lambda) = \lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0 + \lim_{\lambda \to 1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i = w_0
+\frac{d \,K(\lambda)}{d \lambda} = - \sum_{i=0}^{nm} i\, w_u \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
 \]
-so, as \(\lambda \to 1\) the numerator of \(P_\lambda (u)\) goes to 0 while the denominator goes to a positive constant.
-Also,
-\begin{equation}
-\frac{dP_\lambda (u)}{d\lambda} = \frac{-uw_u{(1-\lambda)}^{u-1}\sum_{i=0}^{nm}w_i{(1-\lambda)}^i
-+w_u{(1-\lambda)}^{u}\sum_{i=0}^{nm}i w_i{(1-\lambda)}^{i-1}}{{\left[ \sum_{i=0}^{nm}w_i{(1-\lambda)}^i \right]}^2}
-\label{eq.derivativeP}
-\end{equation}
-So that \(dP_\lambda (u)/d\lambda \mid_{\lambda=0}  = w_u(nm/2-u) > 0\) since \(u < nm/2\). Therefore the continuous function \(P_\lambda(u)\) start 
-at a positive value for \(\lambda=0\) with a positive slope and ends at 0 when \(\lambda \to 1\). 
-We can conclude that there is at least one maximum for the function. 
 
-To show uniqueness we will now investigate the second derivative. 
-But, to simplify formulas, we shall woru on the derivatives of \(1/P_\lambda(u)\) instead of \(P_\lambda(u)\) and 
-seek a unique minimum instead of a unique maximum. Let
+Case 2: \(0 < U < nm/2\). We observe that
+\(P_\lambda \left(0 \right) = w_0 > 0\), \(\lim_{\lambda \to 1} P_\lambda \left(u \right) = 0\) and that 
+
 \[
-S(\lambda)= \frac{1}{P_\lambda(u)} = \frac{\sum_{i=0}^{nm}w_i{(1-\lambda)}^i}{w_u{(1-\lambda)}^u}
+\frac{dP_\lambda \left(u \right)}{d \lambda} = w_u \left( \frac{{-u\,{(1 - \lambda)}^{u-1} \,K(\lambda)
++ {(1-\lambda)}^u} \, \sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1} \, }{{K(\lambda)}^2}  \right)
 \]
-Then,
+When evaluated at \(\lambda=0\), the derivative equals \(w_u(nm/2-u)\). Therefore the derivative is positive since 
+\(U < nm/2\). This proves that there exist at lest one maximum to the probability when considered 
+as a function of \(\lambda\). To prove uniqueness of the maximum we shall analyse the derivative of the logaritm of \(P_\lambda \left(u \right)\) which 
+is simpler. We have:
 \[
-\begin{aligned}
-\frac{dS(\lambda)}{d\lambda}= &\frac{-w_u{(1-\lambda)}^u\sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i-1} +
-uw_u{(1-\lambda)}^{u-1} \sum_{i=0}^{nm}w_i{(1-\lambda)}^i}{{[w_u{(1-\lambda)}^u]}^2} \\
-=& \frac{w_u{(1-\lambda)}^{u-1}}{{[w_u{(1-\lambda)}^u]}^2} \left[ u\sum_{i=0}^{nm}w_i{(1-\lambda)}^i - 
-(1-\lambda)\sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i-1} \right] \\
-=& \frac{1}{w_u{(1-\lambda)}^{u+1}} \left[ u\sum_{i=0}^{nm}w_i{(1-\lambda)}^{i} - \sum_{i=0}^{nm}iw_i{(1-\lambda)}^{i} \right] \\
-=& \frac{1}{w_u{(1-\lambda)}^{u+1}} \sum_{i=0}^{nm}(u-i)w_i{(1-\lambda)}^{i}
-\end{aligned}
+\log P_\lambda \left(u \right) = \log w_u + u \log (1 - \lambda) - \log K(\lambda)
 \]
-So,
+so,
 \[
-\frac{dS(0)}{d\lambda} =  \frac{1}{w_u} \sum_{i=0}^{nm}(u-i)w_i = \frac{1}{w_u} [u - nm/2] < 0
+\frac{d \log P_\lambda \left(u \right)}{d \lambda} = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1}}{K(\lambda)}
+ = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i}}{(1 - \lambda)K(\lambda)}
 \]
-since \(u<nm/2\). And 
+and
 \[
-\lim_{\lambda \to 1}\frac{dS(\lambda)}{d\lambda} =  +\infty
+\frac{d^2 \log P_\lambda \left(u \right)}{d \lambda^2} = \frac{-u}{{(1- \lambda)}^2} + \left[  
+    \frac{- \sum_{i=2}^{nm} i(i-1) \, w_i \, {(1 - \lambda)}^{i-2} \, K(\lambda) - 
+    {\left( \sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1} \right)}^2}{{K(\lambda)}^2}    
+\right]
 \]
-because the numerator tends to \(uw_0>0\) as \(\lambda \to 1\) and the denominator goes to 0.
 
-The second derivative of \(S(\lambda)\) is equal to:
+We see that the first derivative equals \(nm/2-u\) when \(\lambda=0\) and that \(\lim_{\lambda \to 1} \log P_\lambda \left(u \right) = -\infty \). 
+Further, it is obvious that the second derivative is always negative. The root of the first derivative is therefore unique.
+
+Setting \( d \log P_\lambda (u)/d \lambda = 0\) at \(\hat{\lambda}\), we have:
 \[
-\begin{aligned}
-\frac{d^2S(\lambda)}{d\lambda^2}= & \frac{-w_u{(1-\lambda)}^{u+1}\sum_{i=0}^{nm}i(u-i)w_i{(1-\lambda)}^{i-1} +
-(u+1)w_u{(1-\lambda)}^{u} \sum_{i=0}^{nm}(u-i)w_i{(1-\lambda)}^{i} }{{\left[w_u{(1-\lambda)}^{u+1}\right]}^2} \\
-=& \frac{w_u{(1-\lambda)}^{u}}{{\left[w_u{(1-\lambda)}^{u+1}\right]}^2} \left[ (u+1) \sum_{i=0}^{nm}(u-i)w_i{(1-\lambda)}^{i} 
-- \sum_{i=0}^{nm}i(u-i)w_i {(1-\lambda)}^{i} \right] \\
-=& \frac{1}{{w_u{(1-\lambda)}^{u}}}\left[  \sum_{i=0}^{nm}(u+1)(u-i)w_i{(1-\lambda)}^{i} 
-- \sum_{i=0}^{nm}i(u-i)w_i {(1-\lambda)}^{i} \right] \\
-=& \frac{1}{{w_u{(1-\lambda)}^{u}}} \sum_{i=0}^{nm} (u+1-i)(u-i) w_i{(1-\lambda)}^{i} > 0
-\end{aligned}
+u = \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_\lambda \left[ U \right]
 \]
-because \((u+1-i)(u-i) >0\) if \(i \neq u\) and equals 0 otherwise.
+The maximum likelihood estimator \(\hat{\lambda}\) is therefore the value of \(\lambda\) that equates the expected 
+value of \(U\) with the observed value \(u\).
 
-The second derivative of \(S(\lambda)\) is therefore always positive. So the derivative has only one root. Hence,
-\(S(\lambda)\) has only one minimum and therefore \(P_\lambda(u)\) has only one maximum. 
+Case 3: \(u \geq nm/2\). Then \(P_\lambda \left(u \right)\) decreases as \(\lambda\) 
+increases, so the maximum is reached at \(\lambda=0\). 
 
-If \(u>nm/2\) then \(dS(\lambda)/d\lambda \) is always positive so the minimum of \(S\) is at 
-\(\lambda=0\). The maximum likelyhood estimator is then always equal to 0. This corresponds 
-to a standard (not shifted) Wilcoxon distribution.
-
-We can also use equation~\ref{eq.derivativeP} and set it equal to 0 for \(\hat{\lambda}(u)\). Neglecting the
-denominator, which is not equal to 0, rearranging and simplifying terms leads to:
-\begin{equation}
-	E_{\hat{\lambda}(u)}\left[ U \right] = u
-\end{equation}
-in other words, \(\hat{\lambda}(u)\) is the value of \(\lambda \) that make the expected value of \(U\) 
-equal to the observed value \(u\).
-
-The maximum likelihood estimator of \(\lambda \) is therefore well defined, even though we do not have an explicit 
-closed-form formula for it. 
-\begin{equation}
-\hat{\lambda}(U) = 
-\begin{cases} 
-	1 \mbox{ if } U = 0 \\
-	\mbox{value of }\lambda \mbox{ maximizing } P_\lambda (U) \mbox{ if } 0< U <\frac{mn}{2} \\
-	0 \mbox{ if } U\geq \frac{mn}{2}
-\end{cases}\label{eq.estimlambda}
-\end{equation}
+For the case \(0< u < nm/2\)
+we will maximize the logarithm of the probability. 
+For the specific case when \(u=0\), the probability is maximised for \(\lambda=\infty\), which 
+minimises \(K(\lambda)\). 
 
 Since there is only a finite number of values for \(U\), ranging from 0 to \(nm\), there are only that same
 number of possible values for \(\hat{\lambda}(U)\). These can be calculated for any given pair \(n\), \(m\) and \(U\). 
-
-Given the true, but unknown, value of \(\lambda \) it is therefore possible to compute the expected value and the variance of our estimator by:
+If we define \(\hat{\lambda}_u\) to be the estimated value of \(\lambda \) when we observe \(U=u\), then 
+it is possible to compute the expected value and the variance of our estimator by:
 \[
 \begin{aligned}
-	E_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} \hat{\lambda}(u) \frac{w_u {(1-\lambda)}^u}{K(\lambda)} \\
-	V_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} {\left( \hat{\lambda}(u) - E(\hat{\lambda}(U)) \right)}^2 \, \frac{w_u {(1-\lambda)}^u}{K(\lambda)}
+	E_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} \hat{\lambda}_u \frac{w_u {1 - \lambda}^u}{K(\lambda)} \\
+	V_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} {\left( \hat{\lambda}_u - E(\hat{\lambda}(U)) \right)}^2 \, \frac{w_u {1 - \lambda}^u}{K(\lambda)}
 \end{aligned}
 \]
 
 Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
 \[
 \begin{aligned}
-	\widehat{E\left[ \hat{\lambda}(U) \right]} =& \sum_{u=0}^{nm} \hat{\lambda}(u) \frac{w_u {(1-\hat{\lambda}_u)}^u}{K(\hat{\lambda}_u)} \\
-	\widehat{V\left[ \hat{\lambda}(U)\right] } =& \sum_{u=0}^{nm} {\big(\hat{\lambda}(u) - 
-        \widehat{E(\hat{\lambda}(U))} \big)}^2 \frac{w_u {(1-\hat{\lambda}_u)}^u}{K(\hat{\lambda}_u)}
+	\widehat{E\left( \hat{\lambda}(U) \right)} =& \sum_{u=0}^{nm} \hat{\lambda}_u \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K(\hat{\lambda}_u)} \\
+	\widehat{V\left( \hat{\lambda}(U)\right) } =& \sum_{u=0}^{nm} {\big(\hat{\lambda}_u - 
+        \widehat{E(\hat{\lambda}(U))} \big)}^2 \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K(\hat{\lambda}_u)}
 \end{aligned}
 \]
 
 The likelihood measured for the value of \(\hat{\lambda}(u)\) is given by 
 \begin{equation}
-P_{\hat{\lambda}(u)} \left( U=u \right)= \frac{w_u {(1-\hat{\lambda}(u))}^u}{K\left(\hat{\lambda}(u) \right)} 
+P_{\hat{\lambda}_u} \left( U=u \right)= \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K\left(\hat{\lambda}_u \right)} 
 \label{eq.estimatedlikelihood}
 \end{equation}
 Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
@@ -402,32 +287,29 @@ Instead of reducing the probability of high values of \(U\), the opposit will be
 are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
 values, we will use \(\eta \) instead of \(\lambda \):
 \begin{equation}
-P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_u{(1-\eta)}^{mn-u}}{K(\eta)}
+P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_u\, {(1- \eta)}_{nm-u}}{K(\eta)}
 \label{eq.probhighshift}
 \end{equation}
+Similarly to the case of the low-shifted distribution, we have 
+And, by virtue of the symetry of the Wilcoxon distribution we have the maximum likelihood estimator of \(\eta\) 
+satisfying the equation:
 
-And, by virtue of the symetry of the Wilcoxon distribution we have 
+\begin{equation}
+\frac{ \sum_{i=0}^{nm} i \, w_i \, {(1-\hat{\eta})}^(nm-i)}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
+\end{equation}\label{eq.estimeta}
+
+By symetry, we have
 \[
-\hat{\eta}(U) = \hat{\lambda}(nm-U)
+\hat{\eta}_u = \hat{\lambda}_{nm-U}
 \]
-So the computation of \(K(\eta)\) is the same as for \(K(\lambda)\)
+so, the computation of \(K(\eta)\) is the same as for \(K(\lambda)\)
 
 Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(U\) are 
-favoured and we have:
-\begin{equation}
-\hat{\eta}(U) = 
-\begin{cases} 
-	0 \mbox{ if } U \leq \frac{mn}{2} \\
-	\mbox{value of }\eta \mbox{ maximizing }  \frac{w_U{(1-\eta)}^U}{K(\eta)}  \mbox{ if } \frac{mn}{2}< U <mn \\
-	1 \mbox{ if } U = mn
-\end{cases}
-\label{eq.estimeta}
-\end{equation}
+favoured.
 
-
-We can combine both distribution as follow:
+We can combine the low-shift and the high-shift distribution as follow:
 \begin{equation}
-P_{\lambda,\eta} \big( U = u \big) = \frac{w_u {(1-\lambda)}^{u} {(1-\eta)}^{mn-u}}{K(\lambda)K(\eta)} 
+P_{\lambda,\eta} \big( U = u \big) = \frac{w_u \, {(1-\lambda)}^u \, -\eta(mn-u)}{K(\lambda)K(\eta)} 
 \mbox{ where } 0\leq \lambda \leq 1,\, 0\leq \eta \leq 1
 \mbox{ and }  \lambda \cdot \eta=0
 \label{eq.probbothshift}
@@ -436,11 +318,13 @@ P_{\lambda,\eta} \big( U = u \big) = \frac{w_u {(1-\lambda)}^{u} {(1-\eta)}^{mn-
 We can then combine the two estimators \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\) in our analysis 
 of the behaviour of \(U\).
 \begin{itemize}
-	\item  Set \(\hat{\lambda}(U) = 1\) and \(\hat{\eta}(U)=0\) when \(U = 0\)
-	\item Set \(\hat{\lambda}(U)\) as in~\ref{eq.estimlambda} and \(\hat{\eta}(U)=0\)  when \(0 < U < mn/2\)
-	\item Set \(\hat{\lambda}(U) = 0\)and \(\hat{\eta}(U)=0\)  when \(U = mn/2\)
-	\item Set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\) as in~\ref{eq.estimeta}  when \(nm/2 < U < mn\)
-	\item Set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=1\) when \(U = mn\)
+	\item  When \(U=0\), set \(\hat{\lambda}(U) = \infty\) and \(\eta=0\) and assume the distribution of \(U\) is degenerated to 0 
+    with probability 1.
+	\item When \(0 < U < mn/2\), set \(\hat{\lambda}(U)\) as in~\ref{eq.estimlambda} and \(\hat{\eta}(U)=0\).
+	\item When \(U = mn/2\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\).
+	\item When \(nm/2 < U < mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\) as in~\ref{eq.estimeta}.
+	\item When \(U = mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=\infty\) and assume the distribution of \(U\) is 
+	degenerated at \(nm\) with probability 1.
 \end{itemize}
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
@@ -450,38 +334,41 @@ estimator should the real unknown value of \(\lambda \) or \(\eta \) equal the e
 
 \begin{table}[ht!]
 \centering
-\begin{tabular}{ccc}
-\(U\) & \(\hat{\lambda}(U)\) & \(\hat{\eta}_{u} \) \\
+\begin{tabular}{cccc}
+\(u\) & \(\hat{\lambda}_u\) & \(\hat{\eta}_u \) & likelihood \\
 \toprule
-0 & 1.0 & 0.0 \\
-1 & 0.65735 & 0.0 \\
-2 & 0.54256 & 0.0 \\
-3 & 0.47082 & 0.0 \\
-4 & 0.41767 & 0.0 \\
-5 & 0.37482 & 0.0 \\
-6 & 0.33846 & 0.0 \\
-7 & 0.30654 & 0.0 \\
-8 & 0.27779 & 0.0 \\
-9 & 0.25141 & 0.0 \\
-10 & 0.22682 & 0.0 \\
-11 & 0.20362 & 0.0 \\
-12 & 0.18148 & 0.0 \\
-13 & 0.16017 & 0.0 \\
-14 & 0.13949 & 0.0 \\
-15 & 0.11926 & 0.0 \\
-16 & 0.099334 & 0.0 \\
-17 & 0.079589 & 0.0 \\
-18 & 0.059899 & 0.0 \\
-19 & 0.040148 & 0.0 \\
-20 & 0.020221 & 0.0 \\
-21 & 0.0 & 0.0 \\
-22 & 0.0 & 0.020221 \\
-23 & 0.0 & 0.040148 \\
-24 & 0.0 & 0.059899 \\
-25 & 0.0 & 0.079589 \\
+0.0 & 1.0 & 0.0 & 1.0 \\
+1.0 & 0.65735 & 0.0 & 0.18703 \\
+2.0 & 0.54256 & 0.0 & 0.15128 \\
+3.0 & 0.47082 & 0.0 & 0.11233 \\
+4.0 & 0.41767 & 0.0 & 0.10421 \\
+5.0 & 0.37482 & 0.0 & 0.088163 \\
+6.0 & 0.33846 & 0.0 & 0.089181 \\
+7.0 & 0.30654 & 0.0 & 0.076926 \\
+8.0 & 0.27779 & 0.0 & 0.073917 \\
+9.0 & 0.25141 & 0.0 & 0.068676 \\
+10.0 & 0.22682 & 0.0 & 0.067504 \\
+11.0 & 0.20362 & 0.0 & 0.063235 \\
+12.0 & 0.18148 & 0.0 & 0.063483 \\
+13.0 & 0.16017 & 0.0 & 0.059507 \\
+14.0 & 0.13949 & 0.0 & 0.059349 \\
+15.0 & 0.11926 & 0.0 & 0.057601 \\
+16.0 & 0.099334 & 0.0 & 0.057341 \\
+17.0 & 0.079589 & 0.0 & 0.055646 \\
+18.0 & 0.059899 & 0.0 & 0.056237 \\
+19.0 & 0.040148 & 0.0 & 0.054637 \\
+20.0 & 0.020221 & 0.0 & 0.055341 \\
+21.0 & 0.0 & 0.0 & 0.054779 \\
+22.0 & 0.0 & 0.020221 & 0.055341 \\
+23.0 & 0.0 & 0.040148 & 0.054637 \\
+24.0 & 0.0 & 0.059899 & 0.056237 \\
+25.0 & 0.0 & 0.079589 & 0.055646 \\
+26.0 & 0.0 & 0.099334 & 0.057341 \\
+27.0 & 0.0 & 0.11926 & 0.057601 \\
 \(\vdots \) &\(\vdots \) &\(\vdots \) \\
-41 & 0.0 & 0.65735 \\
-42 & 0.0 & 1.0 \\
+40.0 & 0.0 & 0.54256 & 0.15128 \\
+41.0 & 0.0 & 0.65735 & 0.18703 \\
+42.0 & 0.0 & 1.0 & 1.0 \\
 \end{tabular}
 \caption{Example of \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\), when \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
@@ -865,6 +752,42 @@ possible to select, all the couples \(u,l\) with the smallest so that the sum of
 We have considered the problem of comparing the ranking of \(N_{11}\) versus \(N_{12}\) and \(N_{21}\) versus \(N_{22}\) but one might 
 ask what would have happened if, instead, we would have ranked \(N_{11}\) versus \(N_{21}\) and \(N_{12}\) versus \(N_{22}\). Would 
 the result be different? Is the likelihood ratio invariant on the factor used to compute the shift parameter?
+
+\subsection{Two examples}
+We now compare the use of the test a presented in Section~\ref{sect.2x2} on two data sets. The first one can be found in~\cite{montgomery} 
+and the second one is from~\cite{borkowski}.
+
+The data of example 1 is presented in Table~\ref{tabl.mongomrery}. 
+\begin{table}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule \\
+        Treatment & \multicolumn{3}{c}{Replicate} \\
+        Combinaison & I & II & III \\
+        A low, B low & 28 & 25 & 27 \\
+        A high, B low & 36 & 32 & 32 \\
+        A low, B high & 18 & 19 & 23 \\
+        A high, B high & 31 & 30 & 29 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Data set from Mongomery~\cite{montgomery}, page 181}\label{tabl.mongomrery}
+\end{table} 
+
+The second data set is presented in table~\ref{tabl.borkowski}.
+\begin{table}
+    \centering
+    \begin{tabular}{lccccc}
+        \toprule \\
+        Treatment & \multicolumn{3}{c}{Replicate} \\
+        Combinaison & I & II & III \\
+        A minus, B minus & 18.2 & 18.9 & 12.9 & 14.4 \\
+        A plus, B minus & 27.2 & 24.0 & 22.4 & 22.5 \\
+        A minus, B plus & 15.9 & 14.5 & 15.1 & 14.2 \\
+        A plus, B plus & 41.0 & 43.9 & 36.3 & 39.9 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Data set from Borkowski~\cite{borkowski}, page 40}\label{tabl.borkowski}
+\end{table} 
 
 \subsection{The \(2 \times J\) experiment}\label{sect.2xJ}
 Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment. 

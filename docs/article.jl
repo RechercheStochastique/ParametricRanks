@@ -132,10 +132,12 @@ for item in Mvalues
     println("M= ", item, "  λ= ", lambdaestim)
 end
 
+#
 # Differents Distribution pour regarder le comportement des rangs.
-N1 = 6
-N2 = 7
-rel_freq = prop(wilcoxon(N1,N2))
+#
+n = 6
+m = 7
+willy = wilcoxon(n,m)
 mu1 = 0.0
 sigma1 = 1.0
 sigma2 = 1.0
@@ -145,7 +147,61 @@ lambdas = zeros(Float64, length(R))
 mus = zeros(Float64, length(R))
 stdvarlambda = zeros(Float64, length(R))
 mu_i = 1
-bar()
+distribs = Matrix{UnivariateDistribution}(undef, length(R)*4, 2)
+i = 1
+for mu2 in R
+    distribs[i,1] = Normal(mu1,sigma1)
+    distribs[i,2] = Normal(mu2,sigma1)
+    i += 1
+end
+for mu2 in R
+    distribs[i,1] = Logistic(mu1,sigma1)
+    distribs[i,2] = Logistic(mu2,sigma1)
+    i += 1
+end
+for mu2 in R
+    distribs[i,1] = DoubleExponential(mu1,sigma1)
+    distribs[i,2] = DoubleExponential(mu2,sigma1)
+    i += 1
+end
+for mu2 in R
+    distribs[i,1] = Cauchy(mu1,sigma1)
+    distribs[i,2] = Cauchy(mu2,sigma1)
+    i += 1
+end
+
+for i in 1:size(distribs)[1]
+    resultatsim = simulranks(distribs[i,1], distribs[i,2], n, m, Taillesimul)
+    lambdachapeau = zeros(Float64, size(resultatsim)[1])
+    lambdamoy = 0.0
+    variancelambda = 0.0
+    for sim in 1:size(resultatsim)[1]
+        lambdachapeau[sim], eta = likelihoodestimate(willy, resultatsim[sim])
+        lambdamoy += lambdachapeau[sim]
+        variancelambda += (lambdachapeau[sim] * lambdachapeau[sim])
+    end
+    lambdamoy /= Taillesimul
+    lambdaunbiaised = (2.0 * lambdamoy) - lambdaexpected(lambdamoy, willy)[1]
+    variancelambda /= Taillesimul
+    variancelambda -= (lambdamoy * lambdamoy)
+    swilly1 = shiftedwilcoxon(willy, [lambdamoy, 0.0])
+    bar()
+    graphique!(swilly1)
+    swilly2 = shiftedwilcoxon(willy, [lambdaunbiaised, 0.0])
+    graphique!(swilly2)
+    distributionsim = prop(freqtable(resultatsim))
+    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", xlims=[0, n*m], color = :red)
+    nom1 = "docs\\src\\images\\histogram_" * string(distribs[i,1]) * "_vs_" * string(distribs[i,2]) * ".png"
+    nom2 = ""
+    for j in nom1
+        if UInt(j) != 32 
+            nom2 *= j 
+        end
+    end
+    println("lambdamoy:", lambdamoy, " variancelambda:", variancelambda, " ", nom2)
+    savefig(nom2)
+end
+
 for mu2 in R
     mus[mu_i] = mu2
     distribution1 = Normal(mu1,sigma1)
@@ -189,7 +245,15 @@ for mu2 in R
     println(distrlambdachapeau)
     graphique = bar(Ms, collect(distrlambdachapeau), label=L"N(%$mu1,1.0) - N(%$mu2,1.0)", 
         xlims=[0.0, 1.0], show=true, color = :black)
-    nom = "docs\\src\\images\\histogram lambda_normal_" * string(mu1) * "_normal_" * string(mu2)* ".png"
+    nom1 = "docs\\src\\images\\histogram lambda_normal_" * string(mu1) * "_normal_" * string(mu2)* ".png"
+    nom2 = ""
+    for j in nom1
+        if UInt(j) != 32 
+            println(j, " ", UInt(j))
+            nom2 *= j 
+        end
+    end
+
     savefig(graphique, nom) 
 
     lambdamoy /= size(resultatsim)[1]
@@ -276,10 +340,6 @@ delta2logPs = zeros(Float64, length(Rg))
 d2logPs = zeros(Float64, length(Rg))
 d1Ks = zeros(Float64, length(Rg))
 d2Ks = zeros(Float64, length(Rg))
-#toto = zeros(Float64, length(Rg))
-#toto1 = zeros(Float64, length(Rg))
-#toto2 = zeros(Float64, length(Rg))
-#tutu = zeros(Float64, length(Rg))
 k = 15
 i = 1
 for lambda in Rg
