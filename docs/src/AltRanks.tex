@@ -110,7 +110,8 @@ X_{ijk}=\mu+\tau_i+\beta_j+{(\tau\beta)}_{ij} + \epsilon_{ijk}
     j = 1, \ldots, J \\
     k = 1, \ldots, n_{ij} 
 \end{cases}
-\end{equation}\label{eq.ANOVAIxJ}
+\label{eq.ANOVAIxJ}
+\end{equation}
 and \(\epsilon_{ijk}\) are independant, identically distributed white noise with a normal distribution with mean 0 and variance \(\sigma \). The 
 \(X\)s are therefore all normally distributed differing only potentially in mean.
 
@@ -134,7 +135,8 @@ for that finite probability distribution, but tables, for different values of \(
 will also provide them. So, let
 \begin{equation}
 P_0\left( U = u \right) = P_0\big(u) = w_u \; \; u=0,\ldots,nm
-\end{equation}\label{eq.prowilcoxon}
+\label{eq.prowilcoxon}
+\end{equation}
 We call equation~\ref{eq.prowilcoxon} the Wilcoxon distribution.
 The index 0 for the probability symbol will become clear in Section~\ref{sect.lowshift} below. 
 We have the following property for \(P_0\):
@@ -150,7 +152,8 @@ We have the following property for \(P_0\):
 We now assume that the distribution of \(U\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
  \begin{equation}
  P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_u {(1 - \lambda)}^u}{K(\lambda)}  \; \; \lambda \in[0,1]
-\end{equation}\label{eq.problowdhift}
+\label{eq.problowdhift}
+\end{equation}
 where
  \[
  K(\lambda) = \sum_{u=0}^{nm} w_u {(1 - \lambda)}^u
@@ -277,9 +280,9 @@ Since \(\lambda \) is not known, we can't evaluate the expected value or the var
 The likelihood measured for the value of \(\hat{\lambda}(u)\) is given by 
 \begin{equation}
 P_{\hat{\lambda}_u} \left( U=u \right)= \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K\left(\hat{\lambda}_u \right)} 
-\label{eq.estimatedlikelihood}
+\label{eq.estimlambda}
 \end{equation}
-Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
+Equation~\ref{eq.estimlambda} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
 \subsection{High shifted Wilcoxon distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
@@ -295,8 +298,9 @@ And, by virtue of the symetry of the Wilcoxon distribution we have the maximum l
 satisfying the equation:
 
 \begin{equation}
-\frac{ \sum_{i=0}^{nm} i \, w_i \, {(1-\hat{\eta})}^(nm-i)}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
-\end{equation}\label{eq.estimeta}
+\frac{ \sum_{i=0}^{nm} i \, w_i \, {(1-\hat{\eta})}^{(nm-i)}}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
+\label{eq.estimeta}
+\end{equation}
 
 By symetry, we have
 \[
@@ -318,12 +322,12 @@ P_{\lambda,\eta} \big( U = u \big) = \frac{w_u \, {(1-\lambda)}^u \, -\eta(mn-u)
 We can then combine the two estimators \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\) in our analysis 
 of the behaviour of \(U\).
 \begin{itemize}
-	\item  When \(U=0\), set \(\hat{\lambda}(U) = \infty\) and \(\eta=0\) and assume the distribution of \(U\) is degenerated to 0 
+	\item  When \(U=0\), set \(\hat{\lambda}(U) = 1\) and \(\eta=0\) and assume the distribution of \(U\) is degenerated to 0 
     with probability 1.
 	\item When \(0 < U < mn/2\), set \(\hat{\lambda}(U)\) as in~\ref{eq.estimlambda} and \(\hat{\eta}(U)=0\).
 	\item When \(U = mn/2\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\).
-	\item When \(nm/2 < U < mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\) as in~\ref{eq.estimeta}.
-	\item When \(U = mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=\infty\) and assume the distribution of \(U\) is 
+	\item When \(nm/2 < U < mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)\) as in~\ref{eq.estimeta}.
+	\item When \(U = mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=1\) and assume the distribution of \(U\) is 
 	degenerated at \(nm\) with probability 1.
 \end{itemize}
 
@@ -426,14 +430,16 @@ provide the required \(1-\alpha\) probability constraint. So, we want to minimiz
         - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) > \lambda - a_h  \right)  P_\lambda (u) \\ 
         &\geq (1-\alpha) \; \forall \; \lambda \in [0,1]
     \end{aligned}
-\end{equation}\label{eq.probconfidence1}
+\label{eq.probconfidence1}
+\end{equation}
 
 Now, \(\hat{\lambda}(U)\) is an decreasing function of \(U\) so we may define \(\hat{\lambda}^{-1}(\lambda)\) as a function from the set \([0,1]\) to the set 
 \( \{0,\ldots,nm\} \) and rewrite equation~\ref{eq.probconfidence1} as:
 \begin{equation}
 \sum_{u=0}^{nm} P_\lambda \left[ u > \hat{\lambda}^{-1}(\lambda + a_l)  \right] P_\lambda \left( u \right) -
 \sum_{u=0}^{nm} P_\lambda \left[ u < \hat{\lambda}^{-1}(\lambda - a_h)  \right] P_\lambda \left( u \right) \geq (1-\alpha) \; \forall \; \lambda
-\end{equation}\label{eq.probconfidence2}
+\label{eq.probconfidence2}
+\end{equation}
 
 To simplify matter we may seek a a minimization over the \(nm\) possible values of \(\lambda\) instead 
 of a minimum over the \([0,1]\) 
@@ -665,7 +671,8 @@ So, \(K_1(\lambda) \) and \(K_2(\lambda) \) are not equal even if the shift para
 The null hypothesis is therefore \(\mathcal{H}_0:\;\lambda_1 = \lambda_2 = \lambda_{c} \) and the joint distribution of \(U_1\) and \(U_2\) is given by:  
 \begin{equation}
 P_{\lambda_{c}}\left( U_1=u, U_2=l \right) = \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}
-\end{equation}\label{eq.probH0}
+\label{eq.probH0}
+\end{equation}
 with
 \[
 {K_1(\lambda_{c})} = \sum_{u=0}^{n_1m_1} w_u{(1-\lambda_{c})}^u \mbox{ and } {K_2(\lambda_{c})} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_{c})}^l
@@ -687,7 +694,8 @@ The likelihood ratio test is then given by:
 %\frac{ \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}  }{ \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}  } =
 \frac{w_u{(1-\lambda_{c})}^{u}v_l{(1-\lambda_{c})}^{l}}{{K_1(\lambda_{c})} {K_2(\lambda_{c})}}
 \frac{{K_1(\lambda_1)}{K_2(\lambda_2)}}{w_u{(1-\lambda_1)}^{u}v_l{(1-\lambda_2)}^{l}}
-\end{equation}\label{eq.likelihoodratio}
+\label{eq.likelihoodratio}
+\end{equation}
 
 In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u,l\) that the couple of 
 random variable \(U_1\) and \(U_2\) can take. We also need to compute the probability of the couple \(u,l\) under the null hypothesis: \(\lambda_{c}\). 
@@ -716,7 +724,7 @@ The main difference in our approach to the rank transform is that we perform the
 of the Mann-Whitney statistic are then compared to see if they differ significantly.
 
 Let 
-\begin{equation}\label{eq.G2x2}
+\begin{equation}
 	\begin{aligned}
 		G(u,l) = &- \log \left(\frac{\mathcal{L}_0}{\mathcal{L}_A} \right) \\
 		=& u \left[ \log \left( 1- \hat{\lambda}(u,l) \right) - \log \left( 1- \hat{\lambda}(u) \right) \right] +
@@ -724,6 +732,7 @@ Let
 		 & \log \left( K_{\hat{\lambda}(u)} \right) + \log \left( L_{\hat{\lambda}(l)} \right) -
 		 \log \left( K_{\hat{\lambda}(u,l)} \right) - \log \left( L_{\hat{\lambda}(u,l)} \right)
 	\end{aligned}
+\label{eq.G2x2}
 \end{equation}
 
 \begin{table} [ht!]
@@ -804,7 +813,8 @@ In this case, the statistic \(G\) would take the form:
 		&+ \sum_{j=1}^J
 		\log \left( K_{\hat{\lambda}(u_j)} \right) - \log \left( K_{\hat{\lambda}(u_1,u_2,\ldots,u_J)} \right)
 	\end{aligned}
-\end{equation}\label{eq.G2xJ}
+\label{eq.G2xJ}
+\end{equation}
 This would, of course, need to generate the \(n_1m_1 \times n_2m_2 \times \cdot \times n_j m_j\) table 
 for all possible configurations.
 

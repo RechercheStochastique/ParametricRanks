@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  17 AUG 2026 21:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  20 AUG 2026 14:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -355,144 +355,141 @@ LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
 <./images/Shiftedwilcoxon10.png, id=24, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxon10.png Graphic file (type png)
 <use ./images/Shiftedwilcoxon10.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxon10.png  used on input line 171.
+Package pdftex.def Info: ./images/Shiftedwilcoxon10.png  used on input line 174.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.0pt on input line 172.
+(Font)              scaled to size 10.0pt on input line 175.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 7.0pt on input line 172.
+(Font)              scaled to size 7.0pt on input line 175.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 5.0pt on input line 172.
+(Font)              scaled to size 5.0pt on input line 175.
 <./images/Shiftedwilcoxon20.png, id=25, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxon20.png Graphic file (type png)
 <use ./images/Shiftedwilcoxon20.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxon20.png  used on input line 176.
+Package pdftex.def Info: ./images/Shiftedwilcoxon20.png  used on input line 179.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/Shiftedwilcoxon30.png, id=26, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxon30.png Graphic file (type png)
 <use ./images/Shiftedwilcoxon30.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxon30.png  used on input line 181.
+Package pdftex.def Info: ./images/Shiftedwilcoxon30.png  used on input line 184.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/Shiftedwilcoxon50.png, id=27, 602.25pt x 401.5pt>
 File: ./images/Shiftedwilcoxon50.png Graphic file (type png)
 <use ./images/Shiftedwilcoxon50.png>
-Package pdftex.def Info: ./images/Shiftedwilcoxon50.png  used on input line 186.
+Package pdftex.def Info: ./images/Shiftedwilcoxon50.png  used on input line 189.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 12.0pt on input line 189.
+(Font)              scaled to size 12.0pt on input line 192.
 <./images/likelihoodlambdabyU.png, id=28, 602.25pt x 401.5pt>
 File: ./images/likelihoodlambdabyU.png Graphic file (type png)
 <use ./images/likelihoodlambdabyU.png>
-Package pdftex.def Info: ./images/likelihoodlambdabyU.png  used on input line 200.
+Package pdftex.def Info: ./images/likelihoodlambdabyU.png  used on input line 203.
 (pdftex.def)             Requested size: 375.80544pt x 250.54478pt.
  [4 <./images/Shiftedwilcoxon10.png> <./images/Shiftedwilcoxon20.png> <./images/Shiftedwilcoxon30.png> <./images/Shiftedwilcoxon50.png>] [5 <./images/likelihoodlambdabyU.png>] [6]
-
-LaTeX Warning: Reference `eq.estimlambda' on page 7 undefined on input line 323.
-
 <./images/biaisestimator.png, id=41, 602.25pt x 401.5pt>
 File: ./images/biaisestimator.png Graphic file (type png)
 <use ./images/biaisestimator.png>
-Package pdftex.def Info: ./images/biaisestimator.png  used on input line 388.
+Package pdftex.def Info: ./images/biaisestimator.png  used on input line 392.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/varianceestimator.png, id=42, 602.25pt x 401.5pt>
 File: ./images/varianceestimator.png Graphic file (type png)
 <use ./images/varianceestimator.png>
-Package pdftex.def Info: ./images/varianceestimator.png  used on input line 393.
+Package pdftex.def Info: ./images/varianceestimator.png  used on input line 397.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
-[7] [8] [9 <./images/biaisestimator.png> <./images/varianceestimator.png>]
+ [7] [8] [9 <./images/biaisestimator.png> <./images/varianceestimator.png>]
 <./images/histogram_M_normal_0.0_vs_normal_0.0.png, id=55, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_0.0.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_0.0.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_0.0.png  used on input line 478.
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_0.0.png  used on input line 484.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_normal_0.0_vs_normal_-0.5.png, id=56, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png  used on input line 483.
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-0.5.png  used on input line 489.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_normal_0.0_vs_normal_-1.0.png, id=57, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png  used on input line 488.
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.0.png  used on input line 494.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_normal_0.0_vs_normal_-1.5.png, id=58, 602.25pt x 401.5pt>
 File: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_normal_0.0_vs_normal_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png  used on input line 493.
+Package pdftex.def Info: ./images/histogram_M_normal_0.0_vs_normal_-1.5.png  used on input line 499.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_logistic_0.0_vs_logistic_0.0.png, id=59, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_0.0.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_0.0.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_0.0.png  used on input line 505.
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_0.0.png  used on input line 511.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png, id=60, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png  used on input line 510.
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png  used on input line 516.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png, id=61, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png  used on input line 515.
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png  used on input line 521.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png, id=62, 602.25pt x 401.5pt>
 File: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png  used on input line 520.
+Package pdftex.def Info: ./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png  used on input line 526.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png, id=63, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png  used on input line 530.
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png  used on input line 536.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png, id=64, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png  used on input line 535.
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png  used on input line 541.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png, id=65, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png  used on input line 540.
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png  used on input line 546.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png, id=66, 602.25pt x 401.5pt>
 File: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png  used on input line 545.
+Package pdftex.def Info: ./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png  used on input line 551.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png, id=67, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png  used on input line 555.
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png  used on input line 561.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png, id=68, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png  used on input line 560.
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png  used on input line 566.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png, id=69, 602.25pt x 401.5pt>
 File: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png Graphic file (type png)
 <use ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png>
-Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png  used on input line 565.
+Package pdftex.def Info: ./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png  used on input line 571.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram lambda_normal_0.0_normal_-1.0.png, id=70, 602.25pt x 401.5pt>
 File: ./images/histogram lambda_normal_0.0_normal_-1.0.png Graphic file (type png)
 <use ./images/histogram lambda_normal_0.0_normal_-1.0.png>
-Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_-1.0.png  used on input line 577.
+Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_-1.0.png  used on input line 583.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram lambda_normal_0.0_normal_-0.5.png, id=71, 602.25pt x 401.5pt>
 File: ./images/histogram lambda_normal_0.0_normal_-0.5.png Graphic file (type png)
 <use ./images/histogram lambda_normal_0.0_normal_-0.5.png>
-Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_-0.5.png  used on input line 582.
+Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_-0.5.png  used on input line 588.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
 <./images/histogram lambda_normal_0.0_normal_0.0.png, id=72, 602.25pt x 401.5pt>
 File: ./images/histogram lambda_normal_0.0_normal_0.0.png Graphic file (type png)
 <use ./images/histogram lambda_normal_0.0_normal_0.0.png>
-Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_0.0.png  used on input line 587.
+Package pdftex.def Info: ./images/histogram lambda_normal_0.0_normal_0.0.png  used on input line 593.
 (pdftex.def)             Requested size: 207.44154pt x 138.29709pt.
  [10]
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 14.4pt on input line 622.
+(Font)              scaled to size 14.4pt on input line 628.
  [11 <./images/histogram_M_normal_0.0_vs_normal_0.0.png> <./images/histogram_M_normal_0.0_vs_normal_-0.5.png> <./images/histogram_M_normal_0.0_vs_normal_-1.0.png> <./images/histogram_M_normal_0.0_vs_normal_-1.5.png>] [12 <./images/histogram_M_logistic_0.0_vs_logistic_0.0.png> <./images/histogram_M_logistic_0.0_vs_logistic_-0.5.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.0.png> <./images/histogram_M_logistic_0.0_vs_logistic_-1.5.png>] [13 <./images/histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png> <./images/histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png>] [14 <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png> <./images/histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png>] [15 <./images/histogram lambda_normal_0.0_normal_-1.0.png> <./images/histogram lambda_normal_0.0_normal_-0.5.png> <./images/histogram lambda_normal_0.0_normal_0.0.png>] [16] (AltRanks.bbl [17]
 Underfull \hbox (badness 10000) in paragraph at lines 16--19
 []\OT1/cmr/m/n/10.95 D. Gagnon.  Para-met-ric rank test-ing, 2016.  URL: $\OT1/cmtt/m/n/10.95 https : / / github . com /
@@ -503,21 +500,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 16--19
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
  ) 
 Here is how much of TeX's memory you used:
- 6572 strings out of 467691
- 118121 string characters out of 5414987
- 547575 words of memory out of 5000000
- 35530 multiletter control sequences out of 15000+600000
+ 6571 strings out of 467691
+ 118097 string characters out of 5414987
+ 546564 words of memory out of 5000000
+ 35529 multiletter control sequences out of 15000+600000
  644109 words of font info for 106 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  69i,12n,117p,427b,651s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\denys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/dutchcal/DutchCalReg.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on AltRanks.pdf (18 pages, 629956 bytes).
+Output written on AltRanks.pdf (18 pages, 629676 bytes).
 PDF statistics:
  190 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
