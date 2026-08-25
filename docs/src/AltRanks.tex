@@ -7,6 +7,7 @@
 \usepackage{hhline}
 \usepackage{enumitem}
 \usepackage{multirow}
+\usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{subfig}
@@ -76,7 +77,7 @@ The introduction of rank based tests of hypothesis was mainly drived by the need
 Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruscal-Wallis statistics
 has remained the limits so far given that the behaviour of the ranks when comparing populations influenced by two or more 
 factors does not have a simple distribution even under the null hypothesis. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
-will discuss the correlation Spearman coefficient, Kendall's \(\tau\) or regression analysis. However, the full potential of ANOVA to treat 
+will discuss the correlation Spearman coefficient, Kendall's \(\tau \) or regression analysis. However, the full potential of ANOVA to treat 
 experiments with an arbitrary number of factors has not been matched by a similar rank based methodology. Alternative approaches have been proposed, 
 such as the rank transform method~\cite{conover} or the aligned rank transform method~\cite{mansouri}.
 
@@ -167,29 +168,29 @@ for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As
 values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Wilcoxon distribution, 
 valid under the null hypothesis of no difference between the probability distributions of the two populations.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon10.png}
         \caption{\(\lambda = 0.1\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon20.png} 
         \caption{\(\lambda=0.2\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon30.png} 
         \caption{\(\lambda=0.3\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon50.png}
         \caption{\(\lambda=0.5\)}
     \end{subfigure}
-    \caption{The shiftedwilcoxon distribution with different values of \(\lambda\) when \(n=6, m=7\)}\label{fig:histogram}
+    \caption{The shiftedwilcoxon distribution with different values of \(\lambda \) when \(n=6, m=7\)}\label{fig:histogram}
 \end{figure}
 
 Assuming that \(U\) has a low-shifted Wilcoxon distributions under \(\mathcal{H}_A\) is of course arbitrary. But, not more that the standard assumption of independant, 
@@ -201,13 +202,13 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(U)\) for dif
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.8\textwidth]{likelihoodlambdabyU.png}
-\caption{ \(P_\lambda (U)\) as a function of \(\lambda\), when \(n=6, m=7\)}\label{fig:likelihood}
+\caption{ \(P_\lambda (U)\) as a function of \(\lambda \), when \(n=6, m=7\)}\label{fig:likelihood}
 \end{figure}
 
-If we seek the maximum likelihood estimator of \(\lambda\), we have three cases. 
+If we seek the maximum likelihood estimator of \(\lambda \), we have three cases. 
 
 Case 1: \(U=0\). The probability of this event is equal to \(w_0/K(\lambda)\). So to maximise, we need to minimize \(K(\lambda)\) and this is reached at 
-\(\lambda = 1\) since the derivative with respect to \(\lambda\) is equal to:
+\(\lambda = 1\) since the derivative with respect to \(\lambda \) is equal to:
 \[
 \frac{d \,K(\lambda)}{d \lambda} = - \sum_{i=0}^{nm} i\, w_u \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
 \]
@@ -221,7 +222,7 @@ Case 2: \(0 < U < nm/2\). We observe that
 \]
 When evaluated at \(\lambda=0\), the derivative equals \(w_u(nm/2-u)\). Therefore the derivative is positive since 
 \(U < nm/2\). This proves that there exist at lest one maximum to the probability when considered 
-as a function of \(\lambda\). To prove uniqueness of the maximum we shall analyse the derivative of the logaritm of \(P_\lambda \left(u \right)\) which 
+as a function of \(\lambda \). To prove uniqueness of the maximum we shall analyse the derivative of the logaritm of \(P_\lambda \left(u \right)\) which 
 is simpler. We have:
 \[
 \log P_\lambda \left(u \right) = \log w_u + u \log (1 - \lambda) - \log K(\lambda)
@@ -246,10 +247,10 @@ Setting \( d \log P_\lambda (u)/d \lambda = 0\) at \(\hat{\lambda}\), we have:
 \[
 u = \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_\lambda \left[ U \right]
 \]
-The maximum likelihood estimator \(\hat{\lambda}\) is therefore the value of \(\lambda\) that equates the expected 
+The maximum likelihood estimator \(\hat{\lambda}\) is therefore the value of \(\lambda \) that equates the expected 
 value of \(U\) with the observed value \(u\).
 
-Case 3: \(u \geq nm/2\). Then \(P_\lambda \left(u \right)\) decreases as \(\lambda\) 
+Case 3: \(u \geq nm/2\). Then \(P_\lambda \left(u \right)\) decreases as \(\lambda \) 
 increases, so the maximum is reached at \(\lambda=0\). 
 
 For the case \(0< u < nm/2\)
@@ -294,7 +295,7 @@ P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_u\, {(1- \eta)}_{nm
 \label{eq.probhighshift}
 \end{equation}
 Similarly to the case of the low-shifted distribution, we have 
-And, by virtue of the symetry of the Wilcoxon distribution we have the maximum likelihood estimator of \(\eta\) 
+And, by virtue of the symetry of the Wilcoxon distribution we have the maximum likelihood estimator of \(\eta \) 
 satisfying the equation:
 
 \begin{equation}
@@ -380,19 +381,19 @@ estimator should the real unknown value of \(\lambda \) or \(\eta \) equal the e
 One may observe that \(\hat{\lambda}(U)\) \(\hat{\eta}(U)\) are baised. This is not so surprizing given that \(U\) could be larger than 
 \(nm/2\) even if \(\lambda(U) > 0\) and \(\eta(U) = 0\) and vice versa. The biais of the estimator is a minor issue as far as we are 
 concerned because our main goal is to provide an hypothesis testing methodology. 
-The difference between the expected value of \(\hat{\lambda}(U)\) and \(\lambda\)is shown in Figure~\ref{fig.biaisvariance}. It variance is also presented. 
+The difference between the expected value of \(\hat{\lambda}(U)\) and \(\lambda \)is shown in Figure~\ref{fig.biaisvariance}. It variance is also presented. 
 As could have been expected, the biais is positive because our estimator will not give negative values when \(U\) 
 has a value larger than \(nm/2\), which is still possible, but less likely, if \(\lambda \) is null or 
 very small.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{biaisestimator.png}
-        \caption{\( E_\lambda [\hat{\lambda} ] \) versus \(\lambda\)}
+        \caption{\( E_\lambda [\hat{\lambda} ] \) versus \(\lambda \)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{varianceestimator.png} 
         \caption{\( V_\lambda [ \hat{\lambda} ]\)}
@@ -400,54 +401,54 @@ very small.
     \caption{Biais and variance of the estimator \(\hat{\lambda}(U)\) when \(n,6, m=7\)}\label{fig.biaisvariance}
 \end{figure}
 
-\subsection{Confidence interval}\label{sect.confidence}
+% \subsection{Confidence interval}\label{sect.confidence}
 
-Building a confidence interval for \(\lambda\) or \(\eta\) is not simple since the shape of the distribution 
-of \(\hat{\lambda}(U)\) depends on \(\lambda\) (resp.~\(\eta\)). 
-We first consider a confidence interval for \(\lambda\). The case for \(\eta\) is almost identical.
+% Building a confidence interval for \(\lambda \) or \(\eta \) is not simple since the shape of the distribution 
+% of \(\hat{\lambda}(U)\) depends on \(\lambda \) (resp.~\(\eta \)). 
+% We first consider a confidence interval for \(\lambda \). The case for \(\eta \) is almost identical.
 
-Say we observe \(U\), then we want to define \({x_l}(U)\) and \({x_h}(U)\) to be the limits of our interval for the parameter. We 
-would then have \(nm\) such intervals, one for each possible value of \(U\).
-The probability of this set of intervals to cover the true unknown \(\lambda\) has to be at least \(1-\alpha\), but the 
-intervals have to be as small as possible. 
-\[
-\sum_{u=0}^{nm} P( {x_l}(U) < \lambda < {x_h}(U)) \geq 1-\alpha \;\; \forall \lambda
-\]
+% Say we observe \(U\), then we want to define \({x_l}(U)\) and \({x_h}(U)\) to be the limits of our interval for the parameter. We 
+% would then have \(nm\) such intervals, one for each possible value of \(U\).
+% The probability of this set of intervals to cover the true unknown \(\lambda \) has to be at least \(1-\alpha \), but the 
+% intervals have to be as small as possible. 
+% \[
+% \sum_{u=0}^{nm} P( {x_l}(U) < \lambda < {x_h}(U)) \geq 1-\alpha \;\; \forall \lambda
+% \]
 
-One way to deal with this is to simplify the type of interval we are seeking and restrict ourselves to intervals of the form 
-\([x_l, x_h] = [\max (0, \hat{\lambda}(U) - a_l) ,  \min (1, \hat{\lambda}(U) + a_h )] \). These intervals are based on \(\hat{\lambda}(U)\) 
-and increase with it but are bounded above by 1 and below by 0. Then we seek the values \(a_l\) and \(a_h\) that are as near to each other as possible but still 
-provide the required \(1-\alpha\) probability constraint. So, we want to minimize \( |a_h-a_l | \) under the constraint that:
-\begin{equation}
-    \begin{aligned}
-        \sum_{u=0}^{nm}  P_\lambda (  {x_l}(U) & < \lambda < {x_h}(U) ) 
-        = \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(U) - a_l < \lambda < \hat{\lambda}(U) + a_h \right) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) \, P_\lambda \left( U=u \right) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) P_\lambda (u) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda  \right)  P_\lambda (u) 
-        - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) + a_h > \lambda  \right)  P_\lambda (u) \\ 
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) < \lambda + a_l \right)  P_\lambda (u) 
-        - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) > \lambda - a_h  \right)  P_\lambda (u) \\ 
-        &\geq (1-\alpha) \; \forall \; \lambda \in [0,1]
-    \end{aligned}
-\label{eq.probconfidence1}
-\end{equation}
+% One way to deal with this is to simplify the type of interval we are seeking and restrict ourselves to intervals of the form 
+% \([x_l, x_h] = [\max (0, \hat{\lambda}(U) - a_l) ,  \min (1, \hat{\lambda}(U) + a_h )] \). These intervals are based on \(\hat{\lambda}(U)\) 
+% and increase with it but are bounded above by 1 and below by 0. Then we seek the values \(a_l\) and \(a_h\) that are as near to each other as possible but still 
+% provide the required \(1-\alpha \) probability constraint. So, we want to minimize \( |a_h-a_l | \) under the constraint that:
+% \begin{equation}
+%     \begin{aligned}
+%         \sum_{u=0}^{nm}  P_\lambda (  {x_l}(U) & < \lambda < {x_h}(U) ) 
+%         = \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(U) - a_l < \lambda < \hat{\lambda}(U) + a_h \right) \\
+%         &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) \, P_\lambda \left( U=u \right) \\
+%         &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) P_\lambda (u) \\
+%         &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda  \right)  P_\lambda (u) 
+%         - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) + a_h > \lambda  \right)  P_\lambda (u) \\ 
+%         &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) < \lambda + a_l \right)  P_\lambda (u) 
+%         - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) > \lambda - a_h  \right)  P_\lambda (u) \\ 
+%         &\geq (1-\alpha) \; \forall \; \lambda \in [0,1]
+%     \end{aligned}
+% \label{eq.probconfidence1}
+% \end{equation}
 
-Now, \(\hat{\lambda}(U)\) is an decreasing function of \(U\) so we may define \(\hat{\lambda}^{-1}(\lambda)\) as a function from the set \([0,1]\) to the set 
-\( \{0,\ldots,nm\} \) and rewrite equation~\ref{eq.probconfidence1} as:
-\begin{equation}
-\sum_{u=0}^{nm} P_\lambda \left[ u > \hat{\lambda}^{-1}(\lambda + a_l)  \right] P_\lambda \left( u \right) -
-\sum_{u=0}^{nm} P_\lambda \left[ u < \hat{\lambda}^{-1}(\lambda - a_h)  \right] P_\lambda \left( u \right) \geq (1-\alpha) \; \forall \; \lambda
-\label{eq.probconfidence2}
-\end{equation}
+% Now, \(\hat{\lambda}(U)\) is an decreasing function of \(U\) so we may define \(\hat{\lambda}^{-1}(\lambda)\) as a function from the set \([0,1]\) to the set 
+% \( \{0,\ldots,nm\} \) and rewrite equation~\ref{eq.probconfidence1} as:
+% \begin{equation}
+% \sum_{u=0}^{nm} P_\lambda \left[ u > \hat{\lambda}^{-1}(\lambda + a_l)  \right] P_\lambda \left( u \right) -
+% \sum_{u=0}^{nm} P_\lambda \left[ u < \hat{\lambda}^{-1}(\lambda - a_h)  \right] P_\lambda \left( u \right) \geq (1-\alpha) \; \forall \; \lambda
+% \label{eq.probconfidence2}
+% \end{equation}
 
-To simplify matter we may seek a a minimization over the \(nm\) possible values of \(\lambda\) instead 
-of a minimum over the \([0,1]\) 
+% To simplify matter we may seek a a minimization over the \(nm\) possible values of \(\lambda \) instead 
+% of a minimum over the \([0,1]\) 
 
-We now have a model for the behaviour of the Mann-Whitney statistic \(U\) under the alternative hypothesis that the 
-two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
-with two factors. But before we proceed we will look at how the behaviour of \(U\) under different 
-cases with simulations and see how close our models fits.
+% We now have a model for the behaviour of the Mann-Whitney statistic \(U\) under the alternative hypothesis that the 
+% two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
+% with two factors. But before we proceed we will look at how the behaviour of \(U\) under different 
+% cases with simulations and see how close our models fits.
 
 \section{Fitting the model with distributions simulations}\label{sect.simulations}
 The models presented above has been, so far, assumed to be representative of real situations. If we take a ``pre ranking'' approach, we may ask ourselves what 
@@ -472,146 +473,107 @@ each iteration to compute \(U\). From this, we get \(\hat{\lambda}(U_1),\ldots,\
 \(\bar{\lambda} = \sum_i^{100000} \hat{\lambda}(U_i)/100000\), it is possible to approximate the distribution of \(U\) using this value. The resulting distribution 
 should not be too far from the observed distribution of \(U_1,\ldots,U_{100000}\). 
 This comparison can be done graphically be plotting the observed cumulative distribution of the \( \hat{\lambda}(U_i) \)  
-against the cumulative distribution with \(\bar{\lambda}\).
+against the cumulative distribution with \(\bar{\lambda}\). We have also added a corresponding shifted Wilcoxon distribution with an estimated 
+\(\lambda \) parameter. The estimation was realized by taking the average value of \(\hat{\lambda} \) for each run. As one can see the 
+fit is not good and there is a difference for the modes of each distribution. This is as one would have expected since \(\hat{\lambda} \) is baised.
 
-Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
-pretend that the fit should be exact, but rather, that it should not be too far.
-
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_0.0.png}
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal0.0.png}
         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-0.5.png} 
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-0.5.png} 
         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.0.png} 
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.0.png} 
         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.5.png}
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.5.png}
         \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
     \end{subfigure}
-    \caption{Simulation of \(U\) for two normal distributions with different mean}\label{fig.simulationsNormal}
+    \caption{Simulation of \(U\) for two normal distributions with different mean, compared to a shifted Wilcoxon}\label{fig.simulationsNormal}
 \end{figure}
 
-The same simulations were also run for two logistic distributions. As one can see, the impact of 
-the mean difference is felt more slowly.
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_0.0.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogistic}
-\end{figure}
+Given the biais of \(\hat{\lambda} \), we have adjusted the estimation by a quick and dirty method of removing the estimated biais 
+using \(\hat{\lambda} \). The fit is better. Arguably, improvement could be done but we will not dweal too much on parameter estimation 
+given that is is not of interest in itself, our goal to to build a maximum likelihood ratio test for a two-factor experiment. Nevertheless,
+the graphic with the quick fix are presented in Figure~\ref{fig.simulationsNormalunbiaised}
 
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(0.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two double-exponential (Laplace) distributions with different mean}\label{fig.simulationsDE}
-\end{figure}
-
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchy}
-\end{figure}
-
-Another way of looking at the simulations is to plot the distribution of \(\hat{\lambda}_u\). 
-In Figure~\ref{fig.lambdahat}, we have plotted the distribution of \(\hat{\lambda}_u\) for the same simulations as above.
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_0.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal0.0_unbiaised.png}
         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
     \end{subfigure}
-    \caption{Distribution of \(\hat{\lambda}_u\) for two normal distributions}\label{fig.lambdahat}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-0.5_unbiaised.png} 
+        \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.0_unbiaised.png} 
+        \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.5_unbiaised.png}
+        \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two normal distributions with different mean, compared to a corrected shifted Wilcoxon}\label{fig.simulationsNormalunbiaised}
 \end{figure}
 
-Looking at the third plot in Figure~\ref{fig.lambdahat}, we can see that the distribution of \(\hat{\lambda}_u\) under \(\mathcal{H}_0\). There is 
-a probability a bit superior to 50\% that the estimation of \(\lambda\) will be different 
-from 0. This still leave almost 50\% of probability of a non-null estimation. But this is 
-consistent with the distribution of \(U\) since \(\hat{\lambda}_u\) is a decreasing 
-function of \(U\). So any test based on \(\hat{\lambda}_u\) will bring anything new that 
-the Mann-Whitney test did not bring already.
+As can be seen in the graphics of Figure~\ref{fig.simulationsNormal} and~\ref{fig.simulationsNormalunbiaised} the 
+shifted Wilcoxon distribution is a relatively good fit for what one would expect to seen when comparing the samples 
+of two distributions differing only by the centrality parameter.
+
+% Another way of looking at the simulations is to plot the distribution of \(\hat{\lambda}_u\). 
+% In Figure~\ref{fig.lambdahat}, we have plotted the distribution of \(\hat{\lambda}_u\) for the same simulations as above.
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}[t]{0.43\textwidth}
+%         \centering
+% 		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-1.0.png} % [totalheight=3.3cm]
+%         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
+%     \end{subfigure}
+%     \begin{subfigure}[t]{0.43\textwidth}
+%         \centering
+% 		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-0.5.png} % [totalheight=3.3cm]
+%         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
+%     \end{subfigure}
+%     \begin{subfigure}[t]{0.43\textwidth}
+%         \centering
+% 		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_0.0.png} % [totalheight=3.3cm]
+%         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
+%     \end{subfigure}
+%     \caption{Distribution of \(\hat{\lambda}_u\) for two normal distributions}\label{fig.lambdahat}
+% \end{figure}
+
+% Looking at the third plot in Figure~\ref{fig.lambdahat}, we can see that the distribution of \(\hat{\lambda}_u\) under \(\mathcal{H}_0\). There is 
+% a probability a bit superior to 50\% that the estimation of \(\lambda \) will be different 
+% from 0. This still leave almost 50\% of probability of a non-null estimation. But this is 
+% consistent with the distribution of \(U\) since \(\hat{\lambda}_u\) is a decreasing 
+% function of \(U\). So any test based on \(\hat{\lambda}_u\) will bring anything new that 
+% the Mann-Whitney test did not bring already.
 
 \section{Experiment with two factors}\label{sect.2factors}
-Having developped a model for ranks behaviour under the alternative hypothesis that two populations do not have the same distribution 
+Having developped a model for ranks behaviour under the alternative hypothesis of two populations not having the same distribution 
 function, we are now in position to look at the analysis of experiment with two factors as described by equation~\ref{eq.ANOVAIxJ}.
 
 The goal of a two-factor ANOVA is to validate if the factors have an impact on the observation \(X_{ijk}\). But before a test can be made on any of 
 the two factor, one must check first if there is an interaction between these factors. This is expressed with the term \({(\tau\beta)}_{ij} \) in the 
 model. Unfortunately, using ranks to perform such an analysis is not possible with the Wilcoxon-Mann-Withney statistic 
 because, even under \( \mathcal{H}_0 \) of no significant interaction (\( {(\tau\beta)}_{ij} = 0 \; \forall i,j \)), the 
-The averages of each population is potentially different because of the parameters \(\beta\) and \(\tau\). 
+The averages of each population is potentially different because of the parameters \(\beta\) and \(\tau \). 
 Therefore, ranking any population against another will not be uniform unless the other parameters 
 are null. But we can't assume this since we have not tested them yet.
 
@@ -635,66 +597,80 @@ X_{ijk}=\mu+\tau_i+\beta_j + \epsilon_{ijk}
     k = 1, \ldots, n_{ij} 
 \end{cases} 
 \]
-But, this hypothesis is similat as saying that \((1,1)\) differs to group \((1,2)\) by only the parameter \(\beta\) since the \(\tau\) parameter is 
+But, this hypothesis is similat as saying that \((1,1)\) differs to group \((1,2)\) by only the parameter \(\beta \) since the \(\tau \) parameter is 
 the same. If we compare group \((2,1)\) differs to group \((2,2)\) it is the same situation. Therefore 
 ranking observations of the group \((1,1)\) versus group \((1,2)\) and ranking observations of the group \((2,1)\) versus group \((2,2)\) should 
 yield the same distribution of ranks. This opens the door for a maximum likelihood ratio test of hypothesis with 
-\(\mathcal{H}_0\) being that the \(\lambda\) (or \(\eta\)) parameter is the same in both cases. And 
-the alternative hypothesis \(\mathcal{H}_A\) being that the \(\lambda\) (or \(\eta\)) parameter is different in both cases. 
+\(\mathcal{H}_0\) being that the \(\lambda \) (or \(\eta \)) parameter is the same in both cases. And 
+the alternative hypothesis \(\mathcal{H}_A \) being that the \(\lambda \) (or \(\eta \)) parameter is different in both cases. 
 The maximum likelihood ratio test is a very standard way of building tests of hypothesis.  
 We will do the same with our statistical modeling of the ranks. 
 
 Say we ranks observations of population \((1,1)\) and \((1,2)\). We have 
 \(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(U_1=u\). Similarly, we rank observations of the groups 
-\((2,1)\) and \((2,2)\) and get \(U_2=l\). The likelihood of the result \(u\) and \(l\) under \(\mathcal{H}_0\) can be computed 
+\((2,1)\) and \((2,2)\) and get \(U_2=v\). The likelihood of the result \(u\) and \(v\) under \(\mathcal{H}_0\) can be computed 
 as the product of the likelihood when maximised using a common parameter estimate. The likelihood under \(\mathcal{H}_A\) 
-is given by the product of the likelihoods when a separate estimation is performed. The distribution of \(U_1\) and \(U_2\) are both 
-shifted Wilcoxon but the population sizes are different. So, the weight \(w_u\) are different and the range is also different (\(n_1m_1\) 
-versus \(n_1m_1\)). The weight \(w_u\) are also different. In order to limit the use of indexes and complicate formulas we will use 
-\(v_u\; u=0,\ldots \, n_1m_1\) and \(w_u\; u=0,\ldots \, n_2m_2\) to differenciate. 
+is given by the product of the likelihoods when a separate estimation is performed. 
 
+The probability distributions of \(U_1\) and \(U_2\) are both 
+shifted Wilcoxon but the population sizes are potentially different. So, the weight \(w_u\) of the distribution of \(U_1\) and the weight \(w_v\) of \(U_2\) 
+may be different. 
+Further, the ranges can also be different: (\(n_1m_1\) versus \(n_2m_2\)). The normalizing constant could also different even under \(\mathcal{H}_0\) because the 
+ranges are. We will write \(K_1(\lambda)\), \(K_2(\lambda)\) for these constants under \(\mathcal{H}_0\) and \(K_1(\lambda_1)\), \(K_2(\lambda_2)\) under 
+\(\mathcal{H}_A\). Then \(\mathcal{H}_0\) is \(\lambda_1 = \lambda_2 = \lambda\) and \(\mathcal{H}_A \) is \(\lambda_1 \neq \lambda_2 \). The parameter \(\lambda\) 
+without index simply means that it does not depend on the factor being analysed.
 
-In the discussion below, to simplify notation, we will only mention parameter \(\lambda\). But it has to be understood that if we are maximizing 
-the likelihood of \(U_1\) or \(U_2\), we mean that we will use \(\hat{\eta}\) instead of \(\hat{\lambda}\) when the Mann-Whitney statistic is 
-larger that the mean value \(n_1m_1/2\) or \(n_2m_2/2\). The likelihood of the observation will also change from equation~\ref{eq.problowdhift} 
-to~\ref{eq.probhighshift} to correspond to a shift to higher ranks. This simplification is implicit for the remaining of this paper.
+Under \(\mathcal{H}_0\), we have:
+\[
+\begin{aligned}
+ P_{\lambda}(u) = & \frac{w_u {(1-\lambda)}^{u}}{K_1(\lambda)} \\
+ P_{\lambda}(v) = & \frac{w_v {(1-\lambda)}^{v}}{K_2(\lambda)}
+\end{aligned}
+\]
+and under \(\mathcal{H}_A\) we have:
+\[
+\begin{aligned}
+ P_{\lambda_1}(u) = & \frac{w_u {(1-\lambda_1)}^{u}}{K_1(\lambda_1)} \\
+ P_{\lambda_2}(v) = & \frac{w_v {(1-\lambda_2)}^{v}}{K_2(\lambda_2)}
+\end{aligned}
+\]
 
-We will use \(\lambda_{c}\) to refer to the ``common'' \(\lambda\) parameter under \(\mathcal{H}_0\) and \(\lambda_1 \) and \(\lambda_2 \) for 
-the disctict distributions under \(\mathcal{H}_A\).
-
-The normalizing constants of each distribution of \(U_1\) and \(U_2\) are also different, even if the shift parameters are the same because to the sample size differences. 
-We shall use \({K_1(\lambda_1)} \) to indicate the normalizing constants for the first groups with size \(n_1,m_1\) 
-when the parameter is estimated seperately (\(\mathcal{H}_A\)) and \({K_1(\lambda_{c})} \) when the combined parameter is used (\(\mathcal{H}_0\)).
-Similarly, for the second group of size \(n_2,m_2\), we shal use \({K_2(\lambda_2)} \) and \({K_2(\lambda_{c})} \). 
-So, \(K_1(\lambda) \) and \(K_2(\lambda) \) are not equal even if the shift parameter is the same, unless \(n_1= n_2\) and \(m_1= m_2\). 
-
-The null hypothesis is therefore \(\mathcal{H}_0:\;\lambda_1 = \lambda_2 = \lambda_{c} \) and the joint distribution of \(U_1\) and \(U_2\) is given by:  
+The random viriables \(U_1\) and \(U_2\) are independant under both \(\mathcal{H}_0\) and \(\mathcal{H}_A \) and the joint distribution, 
+under \(\mathcal{H}_0\), is given by:  
 \begin{equation}
-P_{\lambda_{c}}\left( U_1=u, U_2=l \right) = \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}
+P_{\lambda}( u, v ) = \frac{w_u{(1-\lambda)}^{u}}{{K_1(\lambda)}} \frac{w_v{(1-\lambda)}^{v}}{{K_2(\lambda)}}
 \label{eq.probH0}
 \end{equation}
-with
-\[
-{K_1(\lambda_{c})} = \sum_{u=0}^{n_1m_1} w_u{(1-\lambda_{c})}^u \mbox{ and } {K_2(\lambda_{c})} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_{c})}^l
-\]
 
-The joint distribution of \(U_1\) and \(U_2\) under \(\mathcal{H}_A\) is given by:
-\[
-P_{\lambda_1\, \lambda_2}\left( U_1=u, U_2=l \right) = \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}
-\] 
-where  
-\[
-{K_1(\lambda_1)} = \sum_{u=0}^{n_1m_1} w_u{(1-\lambda_1)}^u \mbox{ and } {K_2(\lambda_2)} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_2)}^l
-\]
-
-The likelihood ratio test is then given by:
+Under \(\mathcal{H}_A\), the joint distribution is given by: 
 \begin{equation}
-%\frac{\mathcal{L}_\theta}{\mathcal{L}_{\lambda\gamma}} =
-\mathcal{L}(u,l) = \frac{P_{\lambda_{c}}\left( U_1=u, U_2=l \right)}{P_{\lambda_1\, \lambda_2}\left( U_1=u, U_2=l \right)} = 
-%\frac{ \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}  }{ \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}  } =
-\frac{w_u{(1-\lambda_{c})}^{u}v_l{(1-\lambda_{c})}^{l}}{{K_1(\lambda_{c})} {K_2(\lambda_{c})}}
-\frac{{K_1(\lambda_1)}{K_2(\lambda_2)}}{w_u{(1-\lambda_1)}^{u}v_l{(1-\lambda_2)}^{l}}
+P_{\lambda_1, \lambda_2}( u, v ) = \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{w_v{(1-\lambda_2)}^{v}}{{K_2(\lambda_2)}}
+\label{eq.probHA}
+\end{equation}
+
+The maximum likelihood estimators for \(\lambda_1 \) and \(\lambda_2 \) we defined and analysed in Section~\ref{sect.twopopulations}. The maximum likelihood 
+estimator of \(\lambda \) is similar except that the maximization must be perform simultaneously for both probabilities with a common parameter value. Since 
+the joint distribution is the product of the individual distributions, the logarithm of the joint distribution is the sum of the logarithm of the 
+individual distributions. Then the analysis of the first and second derivatives is almost identical to the individual case. Therefore, the maximum exists and is unique. 
+Let \(\hat{\lambda} \), \(\hat{\lambda_1} \) and \(\hat{\lambda_2} \) and  be the maximum likelihood estimators. The first one is needed under \(\mathcal{H}_0\) 
+and the two others under \(\mathcal{H}_A\). The maximum likelihood can therefore be calculated under each hypothesis.
+
+The maximum likelihood ratio test is then given by:
+\begin{equation}
+L = \frac{P_{\hat{\lambda}}( u, v )}{P_{\hat{\lambda_1}\, \hat{\lambda_2}}( u, v )} = 
+\frac{ \frac{w_u{(1-\hat{\lambda})}^{u}w_v{(1-\hat{\lambda})}^{v}}{{K_1(\hat{\lambda})} {K_2(\hat{\lambda})}}}{
+\frac{w_u{(1-\hat{\lambda}_1)}^{u}w_v{(1-\hat{\lambda}_2)}^{v}}{{K_1(\hat{\lambda}_1)}{K_2(\hat{\lambda}_2)}}}
 \label{eq.likelihoodratio}
+\end{equation}
+
+The negative value of the logarithm of the maximum likelihood ration is usually used because of the normal distribution. We shall also 
+adopt this procedure:
+\begin{equation}
+\mathcal{L} = -\log ( L ) = u \log \left( \frac{1-\hat{\lambda}_1}{1-\hat{\lambda}} \right) +
+v\log \left( \frac{1-\hat{\lambda}_2}{1-\hat{\lambda}} \right) +
+\log \left( \frac{K_1(\hat{\lambda})}{K_1(\hat{\lambda}_1)} \right) +
+\log \left( \frac{K_2(\hat{\lambda})}{K_2(\hat{\lambda}_2)} \right)
+\label{eq.loglikelihoodratio}
 \end{equation}
 
 In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u,l\) that the couple of 
@@ -708,9 +684,9 @@ In detail the steps are as follow:
         The combined parameter estimate \(\hat{\lambda}_{c}\) and the individual estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
         computed for each table element.
     \item Build a second table of the same size as the previous one and compute the probability of the couple \(u,l\) using equation~\ref{eq.probH0}
-    \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha\) pick
+    \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha \) pick
         another entry in the first table with the second lowest value and add its corresponding probability to the first selected entry. Proceed like
-        that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha\). These entries correspond
+        that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha \). These entries correspond
         to the couples \(u,l\) that are ine the rejection region.
     \item Perform the experiment and compute \(U_1\) and \( U_2\) after ranking along one of the factor. See if is falls in the rejection region. If so 
         the null hypothesis must be rejected and an interaction factor is significant in your experiment.
@@ -830,6 +806,166 @@ statistic~\cite{kruskal} was designed to take this into account.
 \section{Examples of use and comparison with other methods}\label{sect.examples}
 
 \section{Conclusions}\label{sect.conclusion}
+
+\appendix
+\section{Simulation comparaisons}
+
+
+The same simulations were also run for two logistic distributions. As one can see, the impact of 
+the mean difference is felt more slowly.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist0.0.png}
+        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-0.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.0.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogistic}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist0.0_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-0.5_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.0_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.5_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogisticunbiaised}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel0.0.png}
+        \caption{\(G(0.0,1)\) vs \(G(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-0.5.png}
+        \caption{\(G(0.0,1)\) vs \(G(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.0.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.5.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Gumbel distributions with different mean}\label{fig.simulationsgumbel}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Gumbel (Laplace or double exponential) distributions with different mean}\label{fig.simulationsgumbelunbiaised}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy0.0.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-0.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.0.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchy}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchyunbiaised}
+\end{figure}
+
 
 \bibliography{ReferencesDenys}{}
 \bibliographystyle{plainurl}

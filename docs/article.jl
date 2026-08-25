@@ -186,52 +186,36 @@ for i in 1:size(distribs)[1]
     variancelambda -= (lambdamoy * lambdamoy)
     swilly1 = shiftedwilcoxon(willy, [lambdamoy, 0.0])
     bar()
-    graphique!(swilly1)
-    swilly2 = shiftedwilcoxon(willy, [lambdaunbiaised, 0.0])
-    graphique!(swilly2)
+    graphique!(swilly1, :black)
     distributionsim = prop(freqtable(resultatsim))
-    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", xlims=[0, n*m], color = :red)
-    nom1 = "docs\\src\\images\\histogram_" * string(distribs[i,1]) * "_vs_" * string(distribs[i,2]) * ".png"
+    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", xlims=[0, n*m], color = :grey50)
+    nom1 = "docs\\src\\images\\histogram_" * string(distribs[i,1])[1:6] * string(params(distribs[i,1])[1]) * "_vs_" * 
+        string(distribs[i,2])[1:6]* string(params(distribs[i,2])[1])
     nom2 = ""
     for j in nom1
         if UInt(j) != 32 
             nom2 *= j 
         end
     end
-    println("lambdamoy:", lambdamoy, " variancelambda:", variancelambda, " ", nom2)
-    savefig(nom2)
+    nom3 = nom2 * ".png"
+    println("lambdamoy:", lambdamoy, " variancelambda:", variancelambda, " ", nom3)
+    savefig(nom3)
+    swilly2 = shiftedwilcoxon(willy, [lambdaunbiaised, 0.0])
+    bar()
+    graphique!(swilly2, :black)
+    distributionsim = prop(freqtable(resultatsim))
+    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", xlims=[0, n*m], color = :grey50)
+    nom4 = nom2 *"_unbiaised" * ".png"
+    savefig(nom4)
 end
 
 for mu2 in R
     mus[mu_i] = mu2
     distribution1 = Normal(mu1,sigma1)
     distribution2 = Normal(mu2,sigma2)
-    #distribution1 = Logistic(mu1,sigma1)
-    #distribution2 = Logistic(mu2,sigma2)
-    #distribution1 = DoubleExponential(mu1,sigma1)
-    #distribution2 = DoubleExponential(mu2,sigma2)
-    #distribution1 = Cauchy(mu1,sigma1)
-    #distribution2 = Cauchy(mu2,sigma2)
-    #distribution11 = Normal(mu1,sigma1)
-    #distribution12 = Normal(mu2,sigma2)
-    #distribution21 = Normal(mu1,3*sigma1)
-    #distribution22 = Normal(mu2,3*sigma2)
     resultatsim = simulranks(distribution1, distribution2, N1, N2, Taillesimul)
-    #resultatsim = simulranks(distribution11, distribution12, distribution21, distribution22, N1, 0.05, N2, 0.05, Taillesimul)
     distributionsim = prop(freqtable(resultatsim))
-    
     graphique = bar(Ms, collect(distributionsim), label=L"", xlims=[0, N1*N2], color = :black)
-    
-    #nom = "docs\\src\\images\\histogram_M_normal_" * string(mu1) * "_vs_normal_" * string(mu2) * ".png"
-    #nom = "docs\\src\\images\\histogram_M_logistic_" * string(mu1) * "_vs_logistic_" * string(mu2) * ".png"
-    #nom = "docs\\src\\images\\histogram_M_Cauchy_" * string(mu1) * "_vs_Cauchy_" * string(mu2) * ".png"
-    #nom = "docs\\src\\images\\histogram_M_double_exponential_" * string(mu1) * "_vs_double_exponential_" * string(mu2) * ".png"
-    #savefig(graphique, nom) 
-# On veut estimer lambda à partir de ce résultat de similation.
-# Pour chaque élément de distributionsim on calcul lambdahat(rel_freq, M, true)
-# et on fait la moyenne. 
-# On pourrait aussi essayer de "fitter" la distribution, mais comment?
-
     lambdachapeau = zeros(Float64, size(resultatsim)[1])
     lambdamoy = 0.0
     variancelambda = 0.0
@@ -253,9 +237,7 @@ for mu2 in R
             nom2 *= j 
         end
     end
-
     savefig(graphique, nom) 
-
     lambdamoy /= size(resultatsim)[1]
     lambdas[mu_i] = lambdamoy
     variancelambda /= size(resultatsim)[1]
@@ -263,7 +245,6 @@ for mu2 in R
     stdvarlambda = sqrt(variancelambda)
     println(distribution1, " vs ", distribution2)
     println("Lambda estimé: ", lambdamoy, "  écart-type de l'estimation: ", stdvarlambda)
-    # il faut mettre mu et lambdamoy dans un stack pour faire le graphique
     mu_i += 1
 end
 

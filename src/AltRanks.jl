@@ -189,14 +189,14 @@ end
 Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
 
 export graphique!
-function graphique!(swil::shiftedwilcoxon)
+function graphique!(swil::shiftedwilcoxon, couleur:: Symbol)
 	origine = range(minimum(swil), step=1, stop=maximum(swil))
 	abcisse = zeros(Float64, length(origine))
 	for i in minimum(swil):maximum(swil)
 		abcisse[i+1] = pdf(swil, i)
 	end
 	etiquette = "λ=" * string(round(lambda(swil), sigdigits=4)) * " η=" * string(round(eta(swil), sigdigits=4))
-	bar!(origine, abcisse, label=etiquette)
+	bar!(origine, abcisse, label=etiquette, color = couleur)
 end
 
 function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
