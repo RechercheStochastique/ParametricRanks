@@ -6,7 +6,7 @@
 \contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{9}{}%
 \contentsline {section}{\numberline {4}Experiment with two factors}{11}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{12}{}%
-\contentsline {subsection}{\numberline {4.2}Two examples}{14}{}%
+\contentsline {subsection}{\numberline {4.2}Two examples}{15}{}%
 \contentsline {subsection}{\numberline {4.3}The \(2 \times J\) experiment}{15}{}%
 \contentsline {subsection}{\numberline {4.4}The \(I \times J\) experiment}{16}{}%
 \contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{16}{}%

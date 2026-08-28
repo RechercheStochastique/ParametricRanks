@@ -188,7 +188,8 @@ for i in 1:size(distribs)[1]
     bar()
     graphique!(swilly1, :black)
     distributionsim = prop(freqtable(resultatsim))
-    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", xlims=[0, n*m], color = :grey50)
+    bar!(names(distributionsim)[1], collect(distributionsim), label="simulation", 
+        xlims=[0, n*m], color = :white, bar_width=0.5)
     nom1 = "docs\\src\\images\\histogram_" * string(distribs[i,1])[1:6] * string(params(distribs[i,1])[1]) * "_vs_" * 
         string(distribs[i,2])[1:6]* string(params(distribs[i,2])[1])
     nom2 = ""

@@ -314,7 +314,7 @@ favoured.
 
 We can combine the low-shift and the high-shift distribution as follow:
 \begin{equation}
-P_{\lambda,\eta} \big( U = u \big) = \frac{w_u \, {(1-\lambda)}^u \, -\eta(mn-u)}{K(\lambda)K(\eta)} 
+P_{\lambda,\eta} \big( U = u \big) = \frac{w_u \, {(1-\lambda)}^u \, -\eta^{(mn-u)}}{K(\lambda)K(\eta)} 
 \mbox{ where } 0\leq \lambda \leq 1,\, 0\leq \eta \leq 1
 \mbox{ and }  \lambda \cdot \eta=0
 \label{eq.probbothshift}
@@ -536,6 +536,8 @@ As can be seen in the graphics of Figure~\ref{fig.simulationsNormal} and~\ref{fi
 shifted Wilcoxon distribution is a relatively good fit for what one would expect to seen when comparing the samples 
 of two distributions differing only by the centrality parameter.
 
+Several additional figures are presented in the appendix. Thay all shown a reasonnable 
+
 % Another way of looking at the simulations is to plot the distribution of \(\hat{\lambda}_u\). 
 % In Figure~\ref{fig.lambdahat}, we have plotted the distribution of \(\hat{\lambda}_u\) for the same simulations as above.
 % \begin{figure}[H]
@@ -623,28 +625,28 @@ without index simply means that it does not depend on the factor being analysed.
 Under \(\mathcal{H}_0\), we have:
 \[
 \begin{aligned}
- P_{\lambda}(u) = & \frac{w_u {(1-\lambda)}^{u}}{K_1(\lambda)} \\
- P_{\lambda}(v) = & \frac{w_v {(1-\lambda)}^{v}}{K_2(\lambda)}
+ P_{\lambda \, \eta}(u) = & \frac{w_u {(1-\lambda)}^{u}{(1-\eta)}^{n_1m_1-u}}{K_1(\lambda)K_1(\eta)} \\
+ P_{\lambda \, \eta}(v) = & \frac{w_v {(1-\lambda)}^{v}{(1-\eta)}^{n_2m_2-v}}{K_2(\lambda)K_2(\eta)}
 \end{aligned}
 \]
 and under \(\mathcal{H}_A\) we have:
 \[
 \begin{aligned}
- P_{\lambda_1}(u) = & \frac{w_u {(1-\lambda_1)}^{u}}{K_1(\lambda_1)} \\
- P_{\lambda_2}(v) = & \frac{w_v {(1-\lambda_2)}^{v}}{K_2(\lambda_2)}
+ P_{\lambda_1 \, \eta_1}(u) = & \frac{w_u {(1-\lambda_1)}^{u}{(1-\eta_1)}^{n_1m_1-u}}{K_1(\lambda_1)K_1(\eta_1)} \\
+ P_{\lambda_2 \, \eta_2}(v) = & \frac{w_v {(1-\lambda_2)}^{v}{(1-\eta_2)}^{n_2m_2-v}}{K_2(\lambda_2)K_2(\eta_2)}
 \end{aligned}
 \]
 
 The random viriables \(U_1\) and \(U_2\) are independant under both \(\mathcal{H}_0\) and \(\mathcal{H}_A \) and the joint distribution, 
 under \(\mathcal{H}_0\), is given by:  
 \begin{equation}
-P_{\lambda}( u, v ) = \frac{w_u{(1-\lambda)}^{u}}{{K_1(\lambda)}} \frac{w_v{(1-\lambda)}^{v}}{{K_2(\lambda)}}
+P_{\lambda \, \eta}( u, v ) = P_{\lambda \, \eta}(u) \, P_{\lambda \, \eta}(v) %\frac{w_u{(1-\lambda)}^{u}}{{K_1(\lambda)}} \frac{w_v{(1-\lambda)}^{v}}{{K_2(\lambda)}}
 \label{eq.probH0}
 \end{equation}
 
 Under \(\mathcal{H}_A\), the joint distribution is given by: 
 \begin{equation}
-P_{\lambda_1, \lambda_2}( u, v ) = \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{w_v{(1-\lambda_2)}^{v}}{{K_2(\lambda_2)}}
+P_{\lambda_1 \, \lambda_2 \, \eta_1 \, \eta_2}( u, v ) = P_{\lambda_1 \, \eta_1}(u) \, P_{\lambda_2 \, \eta_2}(v) %\frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{w_v{(1-\lambda_2)}^{v}}{{K_2(\lambda_2)}}
 \label{eq.probHA}
 \end{equation}
 
@@ -657,33 +659,77 @@ and the two others under \(\mathcal{H}_A\). The maximum likelihood can therefore
 
 The maximum likelihood ratio test is then given by:
 \begin{equation}
-L = \frac{P_{\hat{\lambda}}( u, v )}{P_{\hat{\lambda_1}\, \hat{\lambda_2}}( u, v )} = 
-\frac{ \frac{w_u{(1-\hat{\lambda})}^{u}w_v{(1-\hat{\lambda})}^{v}}{{K_1(\hat{\lambda})} {K_2(\hat{\lambda})}}}{
-\frac{w_u{(1-\hat{\lambda}_1)}^{u}w_v{(1-\hat{\lambda}_2)}^{v}}{{K_1(\hat{\lambda}_1)}{K_2(\hat{\lambda}_2)}}}
+L = \frac{P_{\hat{\lambda} \, \hat{\eta}}( u, v )}{P_{\hat{\lambda}_1\, \hat{\lambda}_2 \, \hat{\eta}_1\, \hat{\eta}_2}( u, v )} % = 
 \label{eq.likelihoodratio}
 \end{equation}
 
 The negative value of the logarithm of the maximum likelihood ration is usually used because of the normal distribution. We shall also 
 adopt this procedure:
 \begin{equation}
-\mathcal{L} = -\log ( L ) = u \log \left( \frac{1-\hat{\lambda}_1}{1-\hat{\lambda}} \right) +
-v\log \left( \frac{1-\hat{\lambda}_2}{1-\hat{\lambda}} \right) +
-\log \left( \frac{K_1(\hat{\lambda})}{K_1(\hat{\lambda}_1)} \right) +
-\log \left( \frac{K_2(\hat{\lambda})}{K_2(\hat{\lambda}_2)} \right)
+    \begin{aligned}
+    \mathcal{L}(u,v) =& -\log ( L ) \\
+        =& u \log \left( \frac{1-\hat{\lambda}_1}{1-\hat{\lambda}} \right) +
+        v\log \left( \frac{1-\hat{\lambda}_2}{1-\hat{\lambda}} \right) + 
+        (n_1m_1-u) \left( \frac{1-\hat{\eta}_1}{1-\hat{\eta}} \right) + 
+        (n_2m_2-v) \log \left( \frac{1-\hat{\eta}_2}{1-\hat{\eta}} \right) \\
+        & + \log \left( \frac{K_1(\hat{\lambda})}{K_1(\hat{\lambda}_1)} \right) + 
+        \log \left( \frac{K_2(\hat{\lambda})}{K_2(\hat{\lambda}_2)} \right) +
+        \log \left( \frac{K_1(\hat{\eta})}{K_1(\hat{\eta}_1)} \right) +
+        \log \left( \frac{K_2(\hat{\eta})}{K_2(\hat{\eta}_2)} \right)
+    \end{aligned}
 \label{eq.loglikelihoodratio}
 \end{equation}
+The testing procedure is to reject \(\mathcal{H}_0\) when \(\mathcal{L}(u,v)\) is large.
 
-In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u,l\) that the couple of 
-random variable \(U_1\) and \(U_2\) can take. We also need to compute the probability of the couple \(u,l\) under the null hypothesis: \(\lambda_{c}\). 
-Then we pick all couples \(u,l\) with the smallest likelihood ratio so that the sum of their probabilities is less or equal 
+Since \(u\) and \(v\) can only be in the sets \(\{ 0,\ldots, n_1m_1\}\) and \(\{ 0,\ldots, n_2m_2\}\) respectively, the rejection region 
+can be viewed as a finite subset of entries in a \(n_1m_1 \times n_2m_2\) table. 
+These entries are the ones with the largest values of \(\mathcal{L}(u,v)\) 
+and the sum of their probabilities must be close, ideally equal, to the level 1 error \(\alpha \).
+
+Although it is clear in which order we can add the entries \(u,v\) in the rejection subset, it is unclear when we should stop given that the probability of 
+the rejection region will depend on the value of \(\lambda \) which is unknown. The rejection region will consist of the entries that are the farthest from the 
+diaogal of the table. The element near the diagonal represent situation where \(u\) and \(v\) yield values of \(\lambda_1\) and 
+\(\lambda_2 \) that will be close. Hence the combined estimation will be as well and the maximum 
+likelihood for both hypothesis will be relatively equal and the logarithm of the ratio will be close 
+to 0. On the other hand, entries far from the diagonal correspond to \(u\) and \(v\) disagreeing 
+on their estimation. The estimation under \(\mathcal{H}_0\) will sit in between but will 
+have a much lower likelihood so, \(\mathcal{L}(u,v)\) will be much larger.
+
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{rccccc}
+%         & & & \(v\) && \\
+%         & {\footnotesize \(\mathcal{L}(0,0)\)} & {\footnotesize \(\mathcal{L}(0,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(0,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(0,n_2m_2)\)} \\
+%         & {\footnotesize \(\mathcal{L}(1,0)\)} & {\footnotesize \(\mathcal{L}(1,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(1,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(1,n_2m_2)\)} \\
+%         & {\footnotesize \(\mathcal{L}(2,0)\)} & {\footnotesize \(\mathcal{L}(2,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(2,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(2,n_2m_2)\)} \\
+%         \(u\) & \vdots & \vdots & \(\ddots\) & \vdots & \vdots \\
+%         & {\footnotesize \(\mathcal{L}(n_1m_1-2,0)\)} & {\footnotesize \(\mathcal{L}(n_1m_1-2,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(n_1m_1-2,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(n_1m_1-,n_2m_2)\)} \\
+%         & {\footnotesize \(\mathcal{L}(n_1m_1-1,0)\)} & {\footnotesize \(\mathcal{L}(n_1m_1-1,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(n_1m_1-1,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(n_1m_1-1,n_2m_2)\)} \\
+%         & {\footnotesize \(\mathcal{L}(n_1m_1,0)\)} & {\footnotesize \(\mathcal{L}(n_1m_1,1)\)} & \(\hdots \) & {\footnotesize \(\mathcal{L}(n_1m_1,n_2m_2-1)\)} & {\footnotesize \(\mathcal{L}(n_1m_1,n_2m_2)\)} \\
+%     \end{tabular}
+% \caption{\(n_1m_1 \times n_2m_2\) table of all possible values of \(\mathcal{L}(u,v)\)}\label{fig.rejectionregion}
+% \end{table}
+
+Instead of using a rejection region, it is customary to compute the p-value of a test instead and let the user decide if the null hypothesis is acceptable or not. 
+the computation of the p-value would be done by seleting all \(u,v\) pair that have a similar or larger log-likelihood value and compute the sum of the probabilities 
+for all these cases. But the probability of observing \(u,v\) depends on the true, but unknown, value of \(\lambda \) and \(\eta \).
+
+In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u,v\) that the couple of 
+random variable \(U_1\) and \(U_2\) can take. We also need to compute the probability of the couple \(u,v\) under the null hypothesis of a common: \(\lambda, \eta \). 
+Then we pick all couples \(u,v\) with the largest log-likelihood ratio so that the sum of their probabilities is less or equal 
 to \(\alpha \) (ususally 10\% or 5\%). This will be our rejection region.
+
+Unfortunately, even under the hypothesis of same values for the parameters, the probability of the log-likelihood ration statistic will depend on the unknown 
+value of these parameters. One solution is to be either conservative and minimise the rejection region by finding the value of \(\lambda, \eta \) minimizing the 
+region. Another option is to be liberal and maximize the rejection region over \(\lambda, \eta \). 
 
 In detail the steps are as follow:
 \begin{enumerate}
-    \item From \(n_1,m_1, n_2,m_2\) build a \(n_1m_1 \times n_2m_2\) tables for each possible values of \(u\) and \(l\). Each entry in the table is computed using equation~\ref{eq.likelihoodratio}. 
-        The combined parameter estimate \(\hat{\lambda}_{c}\) and the individual estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
+    \item From \(n_1,m_1, n_2,m_2\) build a \(n_1m_1 \times n_2m_2\) tables for each possible values of \(u\) and \(v\). 
+    Each entry in the table is computed using equation~\ref{eq.loglikelihoodratio}. 
+        The combined parameter estimate \(\hat{\lambda}\) and the individual maximum likelihood estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
         computed for each table element.
-    \item Build a second table of the same size as the previous one and compute the probability of the couple \(u,l\) using equation~\ref{eq.probH0}
+    \item Build a second table of the same size as the previous one and compute the probability of the couple \(u,v\) using equation~\ref{eq.probH0} 
     \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha \) pick
         another entry in the first table with the second lowest value and add its corresponding probability to the first selected entry. Proceed like
         that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha \). These entries correspond
@@ -711,7 +757,7 @@ Let
 \label{eq.G2x2}
 \end{equation}
 
-\begin{table} [ht!]
+\begin{table} [H]
 \centering
 \begin{tabular}{lccccc}
 \(u \backslash l\) & 0 & 1 & 2 & \(\cdots \) & \(n_2m_2\) \\
