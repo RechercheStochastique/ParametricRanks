@@ -26,6 +26,37 @@ function fwilcoxon(n::Int, m::Int)
 	return(cdf)
 end
 
+function wilcoxonpdf(n::Integer, m::Integer)
+	N = n+m
+	pdf = zeros(Float64, (n*m)+1)
+	for u in 0::(n*m)
+		pdf[u+1] = wilcoxrecur(n, N, u)
+	end
+	somme = float64(binomial(n+m, n))
+	for i in 1:(n*m+1)
+		pdf[i] /= somme
+	end
+	return pdf
+end
+
+function wilcoxrecur(n::Integer, N::Integer, U::Integer)::Integer
+	if n == 1 
+		return 1
+	end
+	if n == N-1
+		return 1
+	end
+	if U > n*(N-n) 
+		U = (n*(N-n)) - U
+	end
+	if U == 0
+		return 1
+	end
+	#println("n=", n, " N=", N, " U=", U)
+	#flush(stdout)
+	return( wilcoxrecur(n-1, N-1, U) + wilcoxrecur(n, N-1, U-n) )
+end
+
 export wilcoxon
 """
 	struct wilcoxon(n::Integer, m::Integer) <: DiscreteUnivariateDistribution
