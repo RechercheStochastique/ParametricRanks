@@ -3,20 +3,12 @@ module AltRanks
 const LIMITE = 1.0 #10.0
 const LIMITETHRESHOLD = 0.9999999
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
-
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, GLM
+using StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
+#=
 function fwilcoxon(n::Int, m::Int)
-	iter_combi = CoolLexCombinations(n+m,n)
-	vect_combi = collect(iter_combi)
-	vect_distance = zeros(Integer, size(vect_combi)[1])
-	min = Integer(n*(n+1)/2)
-	k = 1
-	for item in vect_combi
-		vect_distance[k] = sum(item) - min
-		k += 1
-	end
-	
-	freq_distance = prop(freqtable(vect_distance))
+	frequencies = fwilcoxon2(n, m)
+	freq_distance = prop(frequencies)
 	w = collect(freq_distance)
 	cdf = zeros(Float64, size(w)[1])
 	cdf[1] = w[1]
@@ -26,35 +18,70 @@ function fwilcoxon(n::Int, m::Int)
 	return(cdf)
 end
 
-function wilcoxonpdf(n::Integer, m::Integer)
-	N = n+m
-	pdf = zeros(Float64, (n*m)+1)
-	for u in 0::(n*m)
-		pdf[u+1] = wilcoxrecur(n, N, u)
+function fwilcoxon2(n::Int, m::Int)
+	iter_combi = CoolLexCombinations(n+m,n)
+	vect_combi = collect(iter_combi)
+	vect_distance = zeros(Integer, size(vect_combi)[1])
+	min = Integer(n*(n+1)/2)
+	k = 1
+	for item in vect_combi
+		vect_distance[k] = sum(item) - min
+		k += 1
 	end
-	somme = float64(binomial(n+m, n))
-	for i in 1:(n*m+1)
-		pdf[i] /= somme
+	frequencies = freqtable(vect_distance)
+	return(frequencies)
+end
+=#
+function wilcoxoncdf(n::Integer, m::Integer)
+	frequences = wilcoxonfreq(n, m)
+	cdf = zeros(Float64, size(frequences)[1])
+	K = 1.0 / Float64(binomial(n+m, n))
+	cdf[1] = frequences[1] * K
+	for i in 2:(n*m+1)
+		cdf[i] = cdf[i-1] + (frequences[i] * K)
 	end
-	return pdf
+	return cdf
 end
 
-function wilcoxrecur(n::Integer, N::Integer, U::Integer)::Integer
+function wilcoxonfreq(n::Integer, m::Integer)::Vector{Integer}
+	max = n*m
+	frequences = zeros(Integer, max+1)
+	if isodd(max) == true
+		for u in 0:Integer((max-1)/2)
+			frequences[u+1] = wilcoxrecur(n, m, u)
+			frequences[max-u] = frequences[u+1]
+		end
+	else
+		mid = Integer((max/2)-1)
+		for u in 0:mid
+			frequences[u+1] = wilcoxrecur(n, m, u)
+			frequences[max-u + 1] = frequences[u+1]
+		end
+		frequences[mid + 2] = wilcoxrecur(n, m, mid+1)
+	end
+	return frequences
+end
+
+function wilcoxrecur(n::Integer, m::Integer, U::Integer)::Integer
+	if U == 0 || U == 1 || U == (n*m)-1 || U == n*m
+		return 1
+	end
 	if n == 1 
 		return 1
 	end
-	if n == N-1
+	if m == 1 
 		return 1
 	end
-	if U > n*(N-n) 
-		U = (n*(N-n)) - U
+	if U > (n*m) / 2 
+		U = (n*m) - U
 	end
-	if U == 0
-		return 1
-	end
-	#println("n=", n, " N=", N, " U=", U)
+	#println("n=", n, " m=", m, " U=", U)
 	#flush(stdout)
-	return( wilcoxrecur(n-1, N-1, U) + wilcoxrecur(n, N-1, U-n) )
+	if U >= n
+		return( wilcoxrecur(n-1, m, U) + wilcoxrecur(n, m-1, U-n) )
+	else
+		return( wilcoxrecur(n-1, m, U))
+	end
 end
 
 export wilcoxon
@@ -72,7 +99,7 @@ struct wilcoxon <: DiscreteUnivariateDistribution
 		 if (n < 1 || m < 1)
 			return nothing
 		 end
-		 cdf = fwilcoxon(n, m)
+		 cdf = wilcoxoncdf(n,m) #fwilcoxon(n, m)
 		 new(n, m, cdf)
 	end
 end
@@ -644,6 +671,48 @@ export ranktest2x2
 Performs a rank analysis on a 2 X 2 factorial experiment. The result is displayed in 
 a ranks analysis table
 """
+function ranktest2x2(df::DataFrame, formule::FormulaTerm)
+	#Formule = @formula(Y ~ F1 + F2 + F1*F2)
+	reponse = formule.lhs.sym
+	facteur1 = formule.rhs[1].sym
+	facteur2 = formule.rhs[2].sym
+	# Test quand facteur1=0 versus quand facteur1=1
+	df_f1_0 = subset(df, facteur1 => x-> x .== 0)
+	df_f1_0.R = ordinalrank(df_f1_0[! , reponse])
+	df_f1_0_f2_0 = subset(df_f1_0, facteur2 => x -> x .== 0)
+	n1 = size(df_f1_0_f2_0)[1]
+	m1 = size(df_f1_0)[1] - n1
+	u00_01 = sum(df_f1_0_f2_0.R) - Integer((n1*(n1-1)/2))
+
+	df_f1_1 = subset(df, facteur1 => x-> x .== 1)
+	df_f1_1.R = ordinalrank(df_f1_1[! , reponse])
+	df_f1_1_f2_0 = subset(df_f1_1, facteur2 => x -> x .== 0)
+	n2 = size(df_f1_1_f2_0)[1]
+	m2 = size(df_f1_1)[1] - n2
+	u10_11 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2-1)/2))
+	println("Comparison across factor ", facteur1)
+	println("n1=", n1, " m1=", m1, " u1=", u00_01, " u2=", u10_11)
+	ranktest2x2(n1, m1, u00_01, n2, m2, u10_11)
+	println("")
+	# Test quand factor2=0 versus quanf facteur2=1
+	df_f2_0 = subset(df, facteur2 => x-> x .== 0)
+	df_f2_0.R = ordinalrank(df_f2_0[! , reponse])
+	df_f2_0_f1_1 = subset(df_f2_0, facteur1 => x -> x .== 1)
+	n1 = size(df_f2_0_f1_1)[1]
+	m1 = size(df_f2_0)[1] - n1
+	u00_10 = sum(df_f2_0_f1_1.R) - Integer((n1*(n1-1)/2))
+
+	df_f2_1 = subset(df, facteur2 => x-> x .== 1)
+	df_f2_1.R = ordinalrank(df_f2_1[! , reponse])
+	df_f2_1_f1_0 = subset(df_f2_1, facteur1 => x -> x .== 1)
+	n2 = size(df_f2_1_f1_1)[1]
+	m2 = size(df_f2_1)[1] - n2
+	u01_11 = sum(df_f2_1_f1_1.R) - Integer((n2*(n2-1)/2))
+	println("Comparison across factor ", facteur2)
+	println("n1=", n1, " m1=", m1, " u1=", u00_10, " u2=", u01_11)
+	ranktest2x2(n1, m1, u00_10, n2, m2, u01_11)
+end
+
 function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 	willy1 = wilcoxon(n1, m1)
 	parametres1 = likelihoodestimate(willy1, k1)
@@ -666,12 +735,12 @@ function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 	ANORA[1,2] = parametres1[2]
 	ANORA[1,3] = like1
 	ANORA[1,4] = k1
-	ANORA[1,5] = twosidedwilcoxon(wil1, k1)
+	ANORA[1,5] = twosidedwilcoxon(willy1, k1)
 	ANORA[2,1] = parametres2[1]
 	ANORA[2,2] = parametres2[2]
 	ANORA[2,3] = like2
 	ANORA[1,4] = k1
-	ANORA[1,5] = twosidedwilcoxon(wil2, k2)
+	ANORA[1,5] = twosidedwilcoxon(willy2, k2)
 	ANORA[3,1] = parametresc[1]
 	ANORA[3,2] = parametresc[2]
 	ANORA[3,3] = like1c*like2c
@@ -691,13 +760,13 @@ export twosidedwilcoxon
 
 Performs a two-sided Wilcoxon-Mann-Whitney test of ranks
 """
-function twosidedwilcoxon(wil::wilcoxon, k::Int)::Float64
-	if k > mean(wil)
-		pvalue = cdf(wil, maximum(wil)-k)
-		pvalue + 1 - cdf(will, k)
+function twosidedwilcoxon(will::wilcoxon, u::Int)::Float64
+	if u > mean(will)
+		pvalue = cdf(will, maximum(will)-u)
+		pvalue + 1 - cdf(will, u)
 	else
-		pvalue = cdf(wil, k)
-		pvalue + 1 - cdf(will, maximum(wil)-k)
+		pvalue = cdf(will, u)
+		pvalue + 1 - cdf(will, maximum(will)-u)
 	end
 	return pvalue
 end

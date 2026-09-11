@@ -1,18 +1,19 @@
 using AltRanks
 
 using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables, Revise
+using DataFrames, GLM, StatsBase
 
-N11 = 6
-N12 = 7
+n = 6
+m = 7
 N21 = 12
 N22 = 14
-willy1 = wilcoxon(N11,N12)
+willy1 = wilcoxon(n,m)
 willy2 = wilcoxon(N21,N22)
 
-swilly1 = shiftedwilcoxon(N11, N12, [0.1, 0.0])
-swilly2 = shiftedwilcoxon(N11, N12, [0.2, 0.0])
-swilly3 = shiftedwilcoxon(N11, N12, [0.3, 0.0])
-swilly4 = shiftedwilcoxon(N11, N12, [0.5, 0.0])
+swilly1 = shiftedwilcoxon(n, m, [0.1, 0.0])
+swilly2 = shiftedwilcoxon(n, m, [0.2, 0.0])
+swilly3 = shiftedwilcoxon(n, m, [0.3, 0.0])
+swilly4 = shiftedwilcoxon(n, m, [0.5, 0.0])
 
 mann1 = range(minimum(swilly1), step=1, stop=maximum(swilly1))
 mann2 = range(minimum(swilly2), step=1, stop=maximum(swilly2))
@@ -29,9 +30,9 @@ bar(mann4, pdf(swilly4), label="", xlim=[minimum(swilly4), maximum(swilly4)], co
 savefig("docs\\src\\images\\Shiftedwilcoxon50.png")
 
 # graphique pour lambda
-N11 = 6
-N12 = 7
-willy1 = wilcoxon(N11,N12)
+n = 25
+m = 27
+willy1 = wilcoxon(n,m)
 nb_step = 500
 M = 1
 lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
@@ -119,7 +120,7 @@ minuslogratio = (log(like1)+log(like2))-(log(like1c)+log(like2c))
 ranktest2x2(n1, m1, k1, n2, m2, k2)
 
 lambda = 0.2
-M1 = Integer(trunc(lambda*N11*N12))-10
+M1 = Integer(trunc(lambda*n*m))-10
 M2 = Integer(trunc(lambda*N21*N22))+30
 low = true
 lambdas, likelihoods = jointshiftedwilcoxon(freq_relW1, freq_relW2, M1, M2, nb_step, low)
@@ -258,22 +259,22 @@ scatter!(mus,(lambdas .+ (1.96*stdvarlambda)), xlim=[minimum(R), maximum(R)], yl
 mu2 = -1.0
 sigma2 = 1.0
 distribution2 = Normal(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+resultatsim = simulranks(distribution1, distribution2, n, m, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
-bar!(Ms, collect(distributionsim), label=L"N(0,1) vs N(-1.0,1))", xlims=[0, N11*N12])
+bar!(Ms, collect(distributionsim), label=L"N(0,1) vs N(-1.0,1))", xlims=[0, n*m])
 
 mu2 = -0.5
 sigma2 = 1.0
 distribution2 = Normal(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+resultatsim = simulranks(distribution1, distribution2, n, m, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
-bar!(Ms, collect(distributionsim), label=L"N(0,1) vs N(-0.5,1))", xlims=[0, N11*N12])
+bar!(Ms, collect(distributionsim), label=L"N(0,1) vs N(-0.5,1))", xlims=[0, n*m])
 
 # Distribution Cauchy
-N11 = 11
-N12 = 13
+n = 11
+m = 13
 N21 = 12
 N22 = 14
 mu1 = 0.0
@@ -283,26 +284,26 @@ sigma2 = 1.0
 Taillesimul = 1000000
 distribution1 = Cauchy(mu1,sigma1)
 distribution2 = Cauchy(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+resultatsim = simulranks(distribution1, distribution2, n, m, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
-bar(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-3.5,1))", xlims=[0, N11*N12])
+bar(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-3.5,1))", xlims=[0, n*m])
 
 mu2 = -2.0
 sigma2 = 1.0
 distribution2 = Cauchy(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+resultatsim = simulranks(distribution1, distribution2, n, m, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
-bar!(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-2.0,1))", xlims=[0, N11*N12])
+bar!(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-2.0,1))", xlims=[0, n*m])
 
 mu2 = -1.0
 sigma2 = 1.0
 distribution2 = Cauchy(mu2,sigma2)
-resultatsim = simulranks(distribution1, distribution2, N11, N12, Taillesimul)
+resultatsim = simulranks(distribution1, distribution2, n, m, Taillesimul)
 distributionsim = prop(freqtable(resultatsim))
 Ms = names(distributionsim)[1]
-bar!(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-1.0,1))", xlims=[0, N11*N12])
+bar!(Ms, collect(distributionsim), label=L"Cauchy(0,1) vs Cauchy(-1.0,1))", xlims=[0, n*m])
 
 n = 6
 m = 7
@@ -365,11 +366,11 @@ scatter(lambdas, d1logPs, label="dlog(Pλ(k)))")
 plscatterot!(lambdas, d2logPs, label="d2log(Pλ(k)))")
 scatter(lambdas, delta2logPs, label="Δ2log(Pλ(k)))")
 
-using DataFrames, GLM
+
 dataA1 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = [28,25,27,36,32,32,18,19,23,31,30,29])
-dataB1 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
-    C = [18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])
-using StatsBase
+dataB1 = DataFrame(F1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], F2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+    Y = [18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])
+
 dataA2 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = ordinalrank([28,25,27,36,32,32,18,19,23,31,30,29]))
 dataB2 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
     C = ordinalrank([18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9]))
@@ -389,3 +390,16 @@ dataB3 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1
     C = [ordinalrank([18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5]) ; ordinalrank([15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])] )
 U1 = sum(dataB3[1:4, "C"])
 U2 = sum(dataB3[5:8 "C"])
+
+Formule = @formula(Y ~ F1 + F2 + F1*F2)
+reponse = Formule.lhs.sym
+facteur1 = Formule.rhs[1].sym
+facteur2 = Formule.rhs[2].sym
+dataR10 = subset(dataB1, facteur1 => x-> x .== 0)
+dataR10.R = ordinalrank(dataR10[! , reponse])
+dataR100 = subset(dataR10, facteur2 => x -> x .== 0)
+U00 = sum(dataR100.R) - Integer((size(dataR100)[1]*(size(dataR100)[1]-1)/2))
+dataR11 = subset(dataB1, :F1 => x-> x .== 1)
+dataR11.R = ordinalrank(dataR11.Y)
+dataR110 = subset(dataR11, :F2 => x -> x .== 0)
+U10 = sum(dataR100.R) - Integer((size(dataR110)[1]*(size(dataR110)[1]-1)/2))

@@ -7,7 +7,9 @@ John~J. Borkowski.
 
 \bibitem{conover}
 W.~J. Conover.
-\newblock The rank transformation—an easy and intuitive way to connect many nonparametric methods to their parametric counterparts for seamless teaching introductory statistics courses.
+\newblock The rank transformation—an easy and intuitive way to connect many
+  nonparametric methods to their parametric counterparts for seamless teaching
+  introductory statistics courses.
 \newblock {\em WIREs comput Stat}, 4:432--438, 2012.
 
 \bibitem{altranks}
@@ -37,13 +39,16 @@ E.~L. Lehmann.
 
 \bibitem{mann}
 H.~B. Mann and D.~R. Whitney.
-\newblock On a test of wether one of two random variables is stochastically larger than the other.
+\newblock On a test of wether one of two random variables is stochastically
+  larger than the other.
 \newblock {\em Ann. Math. Statist}, 18(1):50--60, 1947.
 
 \bibitem{mansouri}
 H.~Mansouri and F.~Zhang.
-\newblock Simultaneous aligned rank transform tests in analysis of covariance based on pairwise ranking.
-\newblock {\em Communications in Statistics - Theory and Methods}, 55(2):372--395, 2026.
+\newblock Simultaneous aligned rank transform tests in analysis of covariance
+  based on pairwise ranking.
+\newblock {\em Communications in Statistics - Theory and Methods},
+  55(2):372--395, 2026.
 
 \bibitem{montgomery}
 D.~C. Montgomery.
