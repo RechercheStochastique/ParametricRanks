@@ -32,6 +32,23 @@ function fwilcoxon2(n::Int, m::Int)
 	return(frequencies)
 end
 =#
+
+function asymptoticcdf(n::Integer, m::Integer)
+	moyenne = m*n/2.0
+	ecarttype = sqrt(m*n*(m+n+1)/12.0)
+	normale = Normal(0,1)
+	cdf = zeros(Float64, n*m+1)
+	cdf[1] = cdf(normale, - moyenne / ecarttype)
+	for k in 1:((m*n)-1)
+		x1 = (k - 1 - moyenne)/ ecarttype
+		x2 = (k - moyenne)/ ecarttype
+		probability = cdf(normale, x2) - cdf(normale, x1)
+		cfd[k+1] = cfd[k] + probability
+	end
+	cdf[m*n+1] = 1.0
+	return cdf
+end
+
 function wilcoxoncdf(n::Integer, m::Integer)
 	frequences = wilcoxonfreq(n, m)
 	cdf = zeros(Float64, size(frequences)[1])
@@ -75,8 +92,6 @@ function wilcoxrecur(n::Integer, m::Integer, U::Integer)::Integer
 	if U > (n*m) / 2 
 		U = (n*m) - U
 	end
-	#println("n=", n, " m=", m, " U=", U)
-	#flush(stdout)
 	if U >= n
 		return( wilcoxrecur(n-1, m, U) + wilcoxrecur(n, m-1, U-n) )
 	else
@@ -92,20 +107,26 @@ This is the Wilcoxon-Mann-Whitney distribution. It starts at 0, so it is the Wil
 inherits all the methods of a DiscreteUnivariateDistribution except for the moment generating function and the characteristic function.
 """
 struct wilcoxon <: DiscreteUnivariateDistribution
-    n::Int
+	n::Int
     m::Int
 	cdf::Vector{Float64}
+    exact::Bool
 	function wilcoxon(n::Int, m::Int)
 		 if (n < 1 || m < 1)
 			return nothing
 		 end
-		 cdf = wilcoxoncdf(n,m) #fwilcoxon(n, m)
-		 new(n, m, cdf)
+		 if exact = true
+			cdf = wilcoxoncdf(n,m) #fwilcoxon(n, m)
+		 	new(n, m, cdf, true)
+		 else
+			cdf = asymptoticcdf(n, m)
+		 	new(n, m, cdf, false)
+		 end
 	end
 end
 
 function prtwilcoxon(io::IO, wil::wilcoxon)
-	print(io, "Wilcoxon(n=", wil.n, ", m=", wil.m, ")")
+	print(io, "Wilcoxon(n=", wil.n, ", m=", wil.m, ") exact=", wil.exact)
 end
 
 Base.show(io::IO, wil::wilcoxon) = prtwilcoxon(io, wil)
@@ -153,14 +174,12 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 		if param[1] != 0.0
 			for k in minimum(wil):maximum(wil)
 				swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
-				#swilw[k+1] = pdf(wil, k) * exp(-param[1]* k)
 				K += swilw[k+1]
 			end
 		end
 		if param[2] != 0.0
 			for k in minimum(wil):maximum(wil)
 				swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
-				#swilw[k+1] = pdf(wil, k) * exp(-param[2]* (max-k))
 				K += swilw[k+1]
 			end
 		end
@@ -186,13 +205,14 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 	param::Vector{Float64}
 	cdf::Vector{Float64}
     K::Float64
-	function shiftedwilcoxon(n::Int, m::Int, param::Vector{Float64}) 
+	exact::Bool
+	function shiftedwilcoxon(n::Int, m::Int, param::Vector{Float64}, exact::Bool) 
 		if (n < 1 || m < 1 || (param[1]*param[2]) != 0.0)
 			return nothing
 		end
-		wil = wilcoxon(n, m); 
-		csw, K = shiftwil(wil, param)
-		new(n, m, param, csw, K)
+		wil = wilcoxon(n, m, exact); 
+		cdf, K = shiftwil(wil, param)
+		new(n, m, param, cdf, K, exact)
 	end
 	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n, m, [lambda, eta])
 	shiftedwilcoxon(n::Int, m::Int) = (n < 1 || m < 1) ? nothing : new(n, m, [0.0, 0.0])
@@ -200,8 +220,8 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 		if (param[1]*param[2] != 0.0) || (param[1]  < 0.0) || (param[2] < 0.0)
 			return nothing
 		end
-		csw, K = shiftwil(wil, [param[1], param[2]]) 
-		new(wil.n, wil.m, [param[1], param[2]], csw, K)
+		cdf, K = shiftwil(wil, [param[1], param[2]])
+		new(wil.n, wil.m, [param[1], param[2]], cdf, K, wil.exact)
 	end
 end
 
