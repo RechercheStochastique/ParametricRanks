@@ -37,16 +37,20 @@ function asymptoticcdf(n::Integer, m::Integer)
 	moyenne = m*n/2.0
 	ecarttype = sqrt(m*n*(m+n+1)/12.0)
 	normale = Normal(0,1)
-	cdf = zeros(Float64, n*m+1)
-	cdf[1] = cdf(normale, - moyenne / ecarttype)
+	mycdf = zeros(Float64, n*m+1)
+	#mycdf[1] = 1.0 / binomial(n+m, n)
+	#mycdf[2] = 2.0 * mycdf[1]
+	mycdf[1] = Distributions.cdf(normale, - moyenne + 0.5 / ecarttype)
 	for k in 1:((m*n)-1)
-		x1 = (k - 1 - moyenne)/ ecarttype
-		x2 = (k - moyenne)/ ecarttype
-		probability = cdf(normale, x2) - cdf(normale, x1)
-		cfd[k+1] = cfd[k] + probability
+		#x1 = (k - 1 - moyenne)/ ecarttype
+		x2 = (k - moyenne + 0.5)/ ecarttype
+		#probability = Distributions.cdf(normale, x2) - Distributions.cdf(normale, x1)
+		mycdf[k+1] = Distributions.cdf(normale, x2)
+		#mycdf[k+1] = mycdf[k] + probability
 	end
-	cdf[m*n+1] = 1.0
-	return cdf
+	#mycdf[m*n] = 1.0 - mycdf[1]
+	mycdf[m*n+1] = 1.0
+	return mycdf
 end
 
 function wilcoxoncdf(n::Integer, m::Integer)
@@ -111,11 +115,11 @@ struct wilcoxon <: DiscreteUnivariateDistribution
     m::Int
 	cdf::Vector{Float64}
     exact::Bool
-	function wilcoxon(n::Int, m::Int)
+	function wilcoxon(n::Int, m::Int, exact::Bool)
 		 if (n < 1 || m < 1)
 			return nothing
 		 end
-		 if exact = true
+		 if exact == true
 			cdf = wilcoxoncdf(n,m) #fwilcoxon(n, m)
 		 	new(n, m, cdf, true)
 		 else
@@ -214,8 +218,8 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 		cdf, K = shiftwil(wil, param)
 		new(n, m, param, cdf, K, exact)
 	end
-	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n, m, [lambda, eta])
-	shiftedwilcoxon(n::Int, m::Int) = (n < 1 || m < 1) ? nothing : new(n, m, [0.0, 0.0])
+	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64, exact) = shiftedwilcoxon(n, m, [lambda, eta], exact)
+	#shiftedwilcoxon(n::Int, m::Int) = (n < 1 || m < 1) ? nothing : new(n, m, [0.0, 0.0], exact)
 	function shiftedwilcoxon(wil::wilcoxon, param::Vector{Float64})
 		if (param[1]*param[2] != 0.0) || (param[1]  < 0.0) || (param[2] < 0.0)
 			return nothing

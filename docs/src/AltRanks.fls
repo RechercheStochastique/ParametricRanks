@@ -270,12 +270,17 @@ INPUT .\images\histogram_Normal0.0_vs_Normal-1.5_unbiaised.png
 INPUT .\images\histogram_Normal0.0_vs_Normal-1.5_unbiaised.png
 INPUT .\images\histogram_Normal0.0_vs_Normal-1.5_unbiaised.png
 INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\dutchcal\dutchcal-r.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx8.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx6.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx10.tfm
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx7.tfm
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0.png
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx5.tfm
 INPUT .\images\histogram_Logist0.0_vs_Logist-0.5.png
 INPUT .\images\histogram_Logist0.0_vs_Logist-0.5.png
 INPUT .\images\histogram_Logist0.0_vs_Logist-0.5.png
@@ -294,6 +299,7 @@ INPUT .\images\histogram_Logist0.0_vs_Logist-1.5.png
 INPUT .\images\histogram_Logist0.0_vs_Logist-1.5.png
 INPUT .\images\histogram_Logist0.0_vs_Logist-1.5.png
 INPUT .\images\histogram_Logist0.0_vs_Logist-1.5.png
+INPUT C:\Users\denys\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0_unbiaised.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0_unbiaised.png
 INPUT .\images\histogram_Logist0.0_vs_Logist0.0_unbiaised.png

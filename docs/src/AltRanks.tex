@@ -143,11 +143,28 @@ The index 0 for the probability symbol will become clear in Section~\ref{sect.lo
 We have the following property for \(P_0\):
 \[
 \begin{aligned}
-	w_0 =& w_{nm} = {\binom{n+m}{n}}^{-1} \\
+	w_0 =& w_1 = w_{nm-1} = w_{nm} = {\binom{n+m}{n}}^{-1} \\
 	E_0\left[ U \right] =& \sum_{u=0}^{nm} u\,w_u = \frac{nm}{2} \\
 	V_0 \left[ U \right] =& \sum_{u=0}^{nm} {\left(u- \frac{nm}{2}\right)}^2 \,w_u = \frac{nm(n+m+1)}{12}
 \end{aligned}
 \]
+
+The values of the probabilities \(\{w_0,\ldots,w_{nm} \}\) can be computed resursively~\cite{lehmannranks}, \cite{brus} using the following formula:
+\[
+f_n^m (u) = f_{n-1}^m (u) + f_n^{m-1} (u-n)
+\]
+where \(f_n^m (w)\) is the total number of rank arrangment such that the Mann-Whitney \(U\) statistic equals \(u\) for two population of size \(n\) 
+and \(m\), i.e. \(w_u = f_n^m (u)/ \binom{n+m}{n}\). however, computation of the values \(\{w_0,\ldots,w_{nm} \}\) becomes rapidly computer intensive 
+given the factorial growth of the different arrangements. A useful workaroud is to use the normal asymptotic distribution of \( U \):
+\[
+\lim_{n,m\to\infty} P\left( \frac{U - nm/2}{\sqrt{nm(n+m+1)/12}} < x \right) = \Phi(x)
+\]
+allowing us to write: 
+\[
+w_u \approx \Phi\left( \frac{u - nm/2 + 1/2}{\sqrt{nm(n+m+1)/12}} \right) - 
+            \Phi\left( \frac{u - nm/2 - 1/2}{\sqrt{nm(n+m+1)/12}} \right)
+\]
+when \(n\) and \(m\) are large. Refinements on this approximation is given by~\cite{iman}. When \(n\) is fixed and \(m\) becomes large~\cite{buckle} provide also an alternative approximation.
 
 \subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
 We now assume that the distribution of \(U\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
@@ -459,9 +476,7 @@ and compute the Uann-Whitney statistic \(U\). To simplify matters, we shal only 
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
-distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
-A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.problowdhift} would math the observed 
-distribution observed with the simulation.
+distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram.
 
 \subsection{Comparing the model with simulations}\label{simulations}
 Now having a method to estimate the true parameter \(\lambda \) we can roughly asses if the model presented above does come close to situations when 
@@ -821,33 +836,68 @@ The second data set is presented in table~\ref{tabl.borkowski}.
 \end{table} 
 
 \subsection{The \(2 \times J\) experiment}\label{sect.2xJ}
-Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment. 
-There are two ways to look at the problem. The first on is rather simple. We can compute, for all \(J\) different values of 
-the second factor the Mann-Whitney statistic and perform the same trick as we did in Section~\ref{sect.2x2} and simply multiply 
-the likelihoods for each case. Under \(\mathcal{H}_0\) we compute a global estimate of \(\lambda \), which we could write as 
-\(\hat{\lambda}(u_1,u_2,\ldots,u_J)\) and all individual estimates under \(\mathcal{H}_A\): 
-\(\hat{\lambda}(u_1),\hat{\lambda}(u_2),\ldots,\hat{\lambda}(u_J)\)
-In this case, the statistic \(G\) would take the form:
-\begin{equation}
-	\begin{aligned}
-		G(u_1,u_2,\ldots,u_J) = &\sum_{j=1}^J u_j \left[ \log \left( 1- \hat{\lambda}(u_1,u_2,\ldots,u_J) \right) - 
-		\log \left( 1- \hat{\lambda}(u_j) \right) \right] \\
-		&+ \sum_{j=1}^J
-		\log \left( K_{\hat{\lambda}(u_j)} \right) - \log \left( K_{\hat{\lambda}(u_1,u_2,\ldots,u_J)} \right)
-	\end{aligned}
-\label{eq.G2xJ}
-\end{equation}
-This would, of course, need to generate the \(n_1m_1 \times n_2m_2 \times \cdot \times n_j m_j\) table 
-for all possible configurations.
+Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment where 
+the first factor takes only two possible values while the second has \(J > 2\) cases. For each \(J\) cases we have 
+\(n_j\) and \(m_j\) observations \(X_{ijk}\) where \(i=1,2\), \(j=1,\ldots,J\) and \(k=1,\ldots,n_{ij}\). 
 
-Unfortunately, the statistic given by equation~\ref{eq.G2xJ} is not useful to treat the \(I \times J\) experiment.
-Another way of looking at the \(2 \times J\) experiment is too look at a fixed 
-value of the first factor and consider the ranking of \(J\) populations.
-Under the null hypothesis, each population has the same distribution \(f\) so that any 
-distribution of the ranks among the populations is equaly likely. The Kruskal-Wallis 
-statistic~\cite{kruskal} was designed to take this into account.
+There are two ways to look at the problem. The first one is rather simple. We can divide the experiment into \(J\) experiments 
+with two possible outcome. In this case we have \(J\) parameters \(\lambda_1,\ldots,\lambda_J\) which, under the null hypothesis, 
+are the same. Since they are independant, we can add the log-likelihood ratios of equation~\ref{eq.loglikelihoodratio} for each of the \(J\) cases and reject 
+the null hypothesis when this is too large. The distribution of this new statistic is the product of the individual probabilities and an 
+rejection region can easily be found in a now \(n_1\times m_1 \times \dots, n_J \times m_J\) dimentional table.
+
+So, we will, firstly, devine a distribution for the \(U\) statistic in the \(J\) groups case, as we did for only two groups. We will 
+then parametrize the distribution in a similar fashion with a low and a high shift parameter for the \(U\) statistic of \(J-1\) of 
+the groups.
+
+Under the null hypothesis that observations of all \(J\) goups have the same distribution, the resulting distribution of the sum of 
+ranks is similar to the Wilcoxon distribution and has been used for the Kruskal-Wallis statistic. So, we ranks all observations in 
+the \(J\) groups and compute the sum of the ranks minus \(n_j(n_j-1)\), yielding to \(J\) Mann-Whitney statistics
+\(\mathbf{U} = [U_1,U_2,\ldots,U_{K}]\). The observed values of \(\mathbf{U}\) will be noted \(\mathbf{u} = [u_1,\ldots,u_{K}]\). 
+
+Under the null hypothesis:
+\[
+P(\mathbf{U} = \mathbf{u}) = w(\mathbf{u}) = w([u_1,\ldots,u_{K}])
+\]
+where the probabilities \(w(\mathbf{u})\) can be computed using recursive formula such as those provided by~\cite{vandeWiel} 
+\[
+H_{\bar{S}_{\bar{u}}}(\bar{x}) = \sum_{j \in D:u_j>0} H_{\bar{S}_{\epsilon(\bar{u},j)}}(\bar{x}) x_j^{a(u_1+u_j)}
+\]
+or by~\cite{mayer}, as a special case with \(J=3\):
+\[
+\begin{aligned}
+(r_1,r_2,r_3)W(n_1,n_2,n_3) =& (r_1-N,r_2,r_3)W(n_1-1,n_2,n_3) \\
+& + (r_1,r_2-N,r_3)W(n_1,n_2-1,n_3) + (r_1,r_2,r_3-N)W(n_1,n_2,n_3-1)
+\end{aligned}
+\]
+
+Again, we assume that the distribution of \(\mathbf{U}\) is given by:
+\begin{equation}
+P\left( \mathbf{U} = \mathbf{u} \right) = w(\mathbf{u}) \prod_{j=1}^{J-1} 
+\frac{(1-\lambda_j)^{u_j}(1-\eta_j)^{n_j m_j - u_j}}{K(\lambda_j)K(\eta_j)}
+\label{eq.prob1XJ}
+\end{equation}
+The last group is simply ignored in equation~\ref{eq.prob1XJ} as in the \(2 \times 2 \) case because it provide no additional information.
+
+We seek the maximum likelihood estimator for \([\mathbf{\lambda, \eta}] = [[\lambda_1, eta_1], \ldots,[\lambda_{J-1}, eta_{J-1}]]\).
+The logarithm of the probability given by~\ref{eq.prob2XJ} is the sum of the logarithms for each of the 
+\(J-1\) and hence has the same properties with regard to existance and uniqueness of the 
+solution.
+
+Testing the hypothesis of no interactions between two factors in a \(2 \times J\) experiment is then similar to the simpler case. In 
+this case we have two values for the first factor and \(J\) for the second. For each value of the first factor we can compute an 
+independant estimation of the parameters, corresponding to \(\mathcal{H}_A\). Then a joined estimation for both case simultineously 
+for \(\mathcal{H}_0\).
+and the logarithm of the maximum likelihood is given by:
+\[
+\log \left( \left( \mathbf{U}_1 = \mathbf{u}_1 \right) \right) = \log (w(\mathbf{u})) +
+    \sum_{j=1}^{J-1} {u_j}\log(1-\lambda_j) + ({n_j m_j - u_j})\log(1-\eta_j)
+\]
+
+
 
 \subsection{The \(I \times J\) experiment}\label{sect.IxJ}
+
 
 \section{Examples of use and comparison with other methods}\label{sect.examples}
 

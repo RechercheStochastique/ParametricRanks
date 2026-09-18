@@ -5,6 +5,18 @@ John~J. Borkowski.
 \newblock Response surface methodology (stat 578), section 4a, 2014.
 \newblock URL: \url{https://www.math.montana.edu/jobo/st578/sec4a.pdf}.
 
+\bibitem{brus}
+T.~Brus.
+\newblock A recurrence formula for the distribution of the wilcoxon rank sum
+  statistics.
+\newblock {\em Statistics \& Probability Letters}, 7:161--165, 1989.
+
+\bibitem{buckle}
+N.~Buckle, C.~Krafta, and C.~Van Eeden.
+\newblock An approximation to the wilcoxon-mann-whitney distribution.
+\newblock {\em Journal of the American Statistical Association},
+  v64(326):591--599, June 1969.
+
 \bibitem{conover}
 W.~J. Conover.
 \newblock The rank transformation—an easy and intuitive way to connect many
@@ -22,15 +34,17 @@ F.~R. Hampel, E.~M. Ronchetti, P.~J. Rousseeuw, and W.~A. Stahel.
 \newblock {\em Robust Statistics, the Approach Based on Influence Functions}.
 \newblock John Wiley and sons, 1986.
 
+\bibitem{iman}
+R.~L. Iman.
+\newblock An approximation to the exact distribution of the
+  wilcoxon-mann-whitney rank sum test statistic.
+\newblock {\em Communications in Statistics - Theory and Methods},
+  5(7):587--598, 1976.
+
 \bibitem{kolassa}
 J.~E. Kolassa.
 \newblock {\em An Introduction to Nonparametric Statistics}.
 \newblock Chapman and Hall/CRC, 2021.
-
-\bibitem{kruskal}
-W.~H. Kruskal and W.~A. Wallis.
-\newblock Use of ranks in one-criterion variance analysis.
-\newblock {\em JASA}, 47(260), 1952.
 
 \bibitem{lehmannranks}
 E.~L. Lehmann.
@@ -50,10 +64,21 @@ H.~Mansouri and F.~Zhang.
 \newblock {\em Communications in Statistics - Theory and Methods},
   55(2):372--395, 2026.
 
+\bibitem{mayer}
+A.~Mayer and P.~L.~H. Yu.
+\newblock {\em A Parametric Approach to Nonparametric Statistics}.
+\newblock Springer, 2018.
+
 \bibitem{montgomery}
 D.~C. Montgomery.
 \newblock {\em Design and Analysis of Experients}.
 \newblock John Wiley and sons, 1976.
+
+\bibitem{vandeWiel}
+Mark~A van~de Wiel.
+\newblock Exact distributions of multiple comparisons rank statistics.
+\newblock {\em Journal of the American Statistical Association},
+  97(460):1081--1089, 2002.
 
 \bibitem{wilcoxon}
 F.~Wilcoxon.
