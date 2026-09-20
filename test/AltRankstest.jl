@@ -5,8 +5,10 @@ using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrin
 n = 6
 m = 7
 
-willy = wilcoxon(n,m)
+willy = wilcoxon(n,m, true)
+willy2 = wilcoxon(n,m,false)
 @test typeof(willy) == wilcoxon
+@test typeof(willy2) == wilcoxon
 @test pdf(willy, 4) == 0.002913752913752914
 @test pdf(willy, 4.5) == 0.0
 @test cdf(willy, 5.5) == willy[0]+willy[1]+willy[2]+willy[3]+willy[4]+willy[5]
@@ -36,8 +38,10 @@ rng = Xoshiro()
 @test typeof(rand(rng, willy)) == Int
 @test size(rand(rng, willy, 10))[1] == 10
 
-swilly = shiftedwilcoxon(n, m, [0.3, 0.0])
+swilly = shiftedwilcoxon(n, m, [0.3, 0.0], true)
+swilly2 = shiftedwilcoxon(n, m, [0.3, 0.0], false)
 @test typeof(swilly) == shiftedwilcoxon
+@test typeof(swilly2) == shiftedwilcoxon
 @test pdf(swilly, 4) == 0.08001631177959795
 @test pdf(swilly, 4.5) == 0.0
 @test cdf(swilly, 5.5) == swilly[0]+swilly[1]+swilly[2]+swilly[3]+swilly[4]+swilly[5]

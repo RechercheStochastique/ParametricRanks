@@ -5,6 +5,7 @@ const LIMITETHRESHOLD = 0.9999999
 
 using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, GLM
 using StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
+
 #=
 function fwilcoxon(n::Int, m::Int)
 	frequencies = fwilcoxon2(n, m)
@@ -70,7 +71,7 @@ function wilcoxonfreq(n::Integer, m::Integer)::Vector{Integer}
 	if isodd(max) == true
 		for u in 0:Integer((max-1)/2)
 			frequences[u+1] = wilcoxrecur(n, m, u)
-			frequences[max-u] = frequences[u+1]
+			frequences[max-u + 1] = frequences[u+1]
 		end
 	else
 		mid = Integer((max/2)-1)
@@ -264,7 +265,7 @@ function eta(swil::shiftedwilcoxon)::Float64
 end
 
 function prtshiftedwilcoxon(io::IO, swil::shiftedwilcoxon)
-	print(io, "ShftWilcoxon(n=", swil.n, ", m=", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "])")
+	print(io, "ShftWilcoxon(n=", swil.n, ", m=", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "]) exact=", swil.exact)
 end
 
 
