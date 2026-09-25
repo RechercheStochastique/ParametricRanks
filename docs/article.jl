@@ -30,26 +30,34 @@ bar(mann4, pdf(swilly4), label="", xlim=[minimum(swilly4), maximum(swilly4)], co
 savefig("docs\\src\\images\\Shiftedwilcoxon50.png")
 
 # graphique pour lambda
-n = 25
-m = 27
-willy1 = wilcoxon(n,m)
+n = 45
+m = 50
+willy1 = wilcoxon(n,m, false)
 nb_step = 500
-M = 1
-lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "U = " * string(M)
-plot(lambdas, likelihoods, label=likelilabel, ylim=[0.0,0.2], xlim=[0.0, 1.0], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(U)", linestyle = [:dot])
-M = 5
-lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "U = " * string(M)
+moyenne = n*m/2.0
+ratio = 0.8
+u = Integer(trunc(ratio*n*m))
+#u = Integer(trunc(moyenne - (ratio*sqrt(moyenne) ) ) )
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, u, nb_step)
+likelilabel = "U = " * string(ratio) * " * nm/2"
+plot(lambdas, likelihoods, label=likelilabel, xlim=[0.0, 0.15], color= :black, xlabel=L"\lambda", ylabel=L"P_\lambda(U)", linestyle = [:dot])
+
+ratio = 0.6
+u = Integer(trunc(ratio*n*m))
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, u, nb_step)
+likelilabel = "U = " * string(ratio) * " * nm/2"
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dashdot])
-M = 10
-lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "U = " * string(M)
+ratio = 0.4
+u = Integer(trunc(ratio*n*m))
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, u, nb_step)
+likelilabel = "U = " * string(ratio) * " * nm/2"
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:dash])
-M = 21
-lambdas, likelihoods = AltRanks.someslikelihood(willy1, M, nb_step)
-likelilabel = "U = " * string(M)
+ratio = 0.01
+u = Integer(trunc(ratio*n*m))
+lambdas, likelihoods = AltRanks.someslikelihood(willy1, u, nb_step)
+likelilabel = "U = " * string(ratio) * " * nm/2"
 plot!(lambdas, likelihoods, label=likelilabel, color= :black, linestyle = [:solid])
+
 savefig("docs\\src\\images\\likelihoodlambdabyU.png")
 
 # Tableau d'estimation des paramêtres et graphiques biais/variance

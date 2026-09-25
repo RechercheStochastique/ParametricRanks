@@ -34,22 +34,22 @@ function fwilcoxon2(n::Int, m::Int)
 end
 =#
 
+function asymptoticK(n::Integer, m::Integer, lambda::Float64)
+	mu = n*m/2.0
+	sigma2 = n*m*(n+m+1)/12.0
+	K = (1.0 - lambda)^mu * exp((log(1.0-lambda)*sigma2)^2.0)
+	return(K)
+end
+
 function asymptoticcdf(n::Integer, m::Integer)
 	moyenne = m*n/2.0
 	ecarttype = sqrt(m*n*(m+n+1)/12.0)
 	normale = Normal(0,1)
 	mycdf = zeros(Float64, n*m+1)
-	#mycdf[1] = 1.0 / binomial(n+m, n)
-	#mycdf[2] = 2.0 * mycdf[1]
-	mycdf[1] = Distributions.cdf(normale, - moyenne + 0.5 / ecarttype)
-	for k in 1:((m*n)-1)
-		#x1 = (k - 1 - moyenne)/ ecarttype
+	for k in 0:((m*n)-1)
 		x2 = (k - moyenne + 0.5)/ ecarttype
-		#probability = Distributions.cdf(normale, x2) - Distributions.cdf(normale, x1)
 		mycdf[k+1] = Distributions.cdf(normale, x2)
-		#mycdf[k+1] = mycdf[k] + probability
 	end
-	#mycdf[m*n] = 1.0 - mycdf[1]
 	mycdf[m*n+1] = 1.0
 	return mycdf
 end
@@ -59,9 +59,10 @@ function wilcoxoncdf(n::Integer, m::Integer)
 	cdf = zeros(Float64, size(frequences)[1])
 	K = 1.0 / Float64(binomial(n+m, n))
 	cdf[1] = frequences[1] * K
-	for i in 2:(n*m+1)
+	for i in 2:(n*m)
 		cdf[i] = cdf[i-1] + (frequences[i] * K)
 	end
+	cdf[n*m+1] = 1.0
 	return cdf
 end
 
@@ -168,30 +169,44 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 	if param[1] < 0.0  || param[2] < 0.0 
 		return nothing, nothing
 	end
+	if param[1] > 1.0  || param[2] > 1.0 
+		return nothing, nothing
+	end
 	cswil = zeros(Float64, size(wil.cdf)[1])
 	if param[1] == 0.0 && param[2] == 0.0
 		copy!(cswil, wil.cdf)
 		K = 1.0
 	else
-		swilw = zeros(Float64, size(cswil)[1])
-		max = wil.n * wil.m
-		K = 0.0
-		if param[1] != 0.0
-			for k in minimum(wil):maximum(wil)
-				swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
-				K += swilw[k+1]
+		if param[1] == 1.0 # degeneree à 0
+			cswil .= 1.0
+			K = 1.0
+		else
+			if param[2] == 1.0 # degeneree a nm
+				cwil[size(wil.cdf)[1]] = 1.0
+				K = 1.0
+			else
+				swilw = zeros(Float64, size(cswil)[1])
+				max = wil.n * wil.m
+				K = 0.0
+				if param[1] != 0.0
+					for k in minimum(wil):maximum(wil)
+						swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
+						K += swilw[k+1]
+					end
+				end
+				if param[2] != 0.0
+					for k in minimum(wil):maximum(wil)
+						swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
+						K += swilw[k+1]
+					end
+				end
+				swilw = swilw ./ K
+				cswil[1] = swilw[1]
+				for k in 2:(size(swilw)[1]-1)
+					cswil[k] = cswil[k-1] + swilw[k]
+				end
+				cswil[size(swilw)[1]] = 1.0
 			end
-		end
-		if param[2] != 0.0
-			for k in minimum(wil):maximum(wil)
-				swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
-				K += swilw[k+1]
-			end
-		end
-		swilw = swilw ./ K
-		cswil[1] = swilw[1]
-		for k in 2:size(swilw)[1]
-			cswil[k] = cswil[k-1] + swilw[k]
 		end
 	end
 	return cswil, K
@@ -498,9 +513,11 @@ end
 
 function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 	increment = 10.0/Float64(nb_step-1)
-	likelihoods = zeros(Float64, nb_step)
-	lambdas = zeros(Float64, nb_step)
-	i = 1
+	likelihoods = zeros(Float64, nb_step+1)
+	lambdas = zeros(Float64, nb_step+1)
+	lambdas[1] = 0.0
+	likelihoods[1] = Distributions.pdf(wil, k)
+	i = 2
 	for step in -10:increment:0
 		lambdas[i] = exp(step)
 		swil = shiftedwilcoxon(wil, [lambdas[i], 0.0])
@@ -640,6 +657,18 @@ function likelihoodestimate(wil1::wilcoxon, U1::Int, wil2::wilcoxon, U2::Int)
 		end
 	end
 	return(param)
+end
+
+export approxlikelihoodestimate
+function approxlikelihoodestimate(n::Int, m::Int, U::Int)
+	numerator = 6.0*(U- (n*m/2.0))
+	denominator = n*m*(n+m+1)
+	lambda = 1.0 - exp(numerator/denominator)
+	return lambda
+end
+
+function approxlikelihoodestimate(wil::wilcoxon, U::Int)
+	return approxlikelihoodestimate(wil.n, wil.m, U)
 end
 
 export alllikelihoodestimate
