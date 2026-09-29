@@ -150,12 +150,12 @@ We have the following property for \(P_0\):
 \label{eq.paramwilcoxon}
 \end{equation}
 
-The values of the probabilities \(\{w_0,\ldots,w_{nm} \}\) can be computed resursively~\cite{lehmannranks}, \cite{brus} using the following formula:
+The values of the probabilities \(\{w_0,\ldots,w_{nm} \}\) can be computed resursively~\cite{lehmannranks},~\cite{brus} using the following formula:
 \[
 f_n^m (u) = f_{n-1}^m (u) + f_n^{m-1} (u-n)
 \]
 where \(f_n^m (w)\) is the total number of rank arrangment such that the Mann-Whitney \(U\) statistic equals \(u\) for two population of size \(n\) 
-and \(m\), i.e. \(w_u = f_n^m (u)/ \binom{n+m}{n}\). however, computation of the values \(\{w_0,\ldots,w_{nm} \}\) becomes rapidly computer intensive 
+and \(m\), i.e.~\(w_u = f_n^m (u)/ \binom{n+m}{n}\). However, computation of the values \(\{w_0,\ldots,w_{nm} \}\) becomes rapidly computer intensive 
 given the factorial growth of the different arrangements. A useful workaroud is to use the normal asymptotic distribution of \( U \):
 \[
 \lim_{n,m\to\infty} P\left( \frac{U - nm/2}{\sqrt{nm(n+m+1)/12}} < x \right) = \Phi(x)
@@ -262,9 +262,10 @@ We see that the first derivative equals \(nm/2-u\) when \(\lambda=0\) and that \
 Further, it is obvious that the second derivative is always negative. The root of the first derivative is therefore unique.
 
 Setting \( d \log P_\lambda (u)/d \lambda = 0\) at \(\hat{\lambda}\), we have:
-\[
-u = \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_\lambda \left[ U \right]
-\]
+\begin{equation}
+u = \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_{\hat{\lambda}} \left[ U \right]
+\label{eq.esperance}
+\end{equation}
 The maximum likelihood estimator \(\hat{\lambda}\) is therefore the value of \(\lambda \) that equates the expected 
 value of \(U\) with the observed value \(u\).
 
@@ -312,34 +313,35 @@ a \(N(0,1)\) distribution and \(\mu_{nm}\), \(\sigma_{nm}\) are from equation~\r
 \begin{aligned}
 K(\lambda) =& \sum_{u=0}^{nm} w_u {(1-\lambda)}^u = E_0 \left[ {(1-\lambda)}^U \right] \\
 \approx &
-E_0 \left[ {(1-\lambda)}^{\sigma_{nm}Z + \mu_{nm}} \right] = {(1-\lambda)}^{\mu_{nm}} E_0 \left[ { e^{\log(1-\lambda)\sigma_{nm}Z } } \right] \\
-= &{(1-\lambda)}^{\mu_{nm}} \exp \left( {(\log(1-\lambda)\sigma_{nm})}^2 \right)
+E \left[ {(1-\lambda)}^{\mu_{nm} + \sigma_{nm}Z } \right] = {(1-\lambda)}^{\mu_{nm}} E \left[ { e^{\log(1-\lambda)\sigma_{nm}Z } } \right] \\
+= &{(1-\lambda)}^{\mu_{nm}} \exp \left( {(\sigma_{nm}\log(1-\lambda))}^2 / 2 \right)
 \end{aligned}
 \]
 
-Using this approximation for \(K(\lambda)\) in the definition of \(P_\lambda (u)\) we 
-can seek the approximate likelihood estimator of \(\lambda\). Simple algebra on the derivative of 
-the logarithm of the approximate likelihood yields:
+Similarly, we can also approximate the expacted value of \(U\) for a low shift Wilcoxon distribution:
+\[
+\begin{aligned}
+E_\lambda \left[ U  \right] = & \frac{\sum_{u=0}^{nm} u w_u {(1-\lambda)}^u }{K(\lambda)}
+=\frac{E_0 \left[ U {(1-\lambda)}^U \right]}{ E_0 \left[ {(1-\lambda)}^U \right] } \\
+\approx & \frac{E \left[ (\mu_{nm} + \sigma_{nm} Z) {(1-\lambda)}^{\mu_{nm} + \sigma_{nm} Z} \right]}{E \left[ {(1-\lambda)}^{\mu_{nm} + \sigma_{nm}Z } \right]} \\
+= & \frac{\mu_{nm} {(1-\lambda)}^{\mu_{nm}} E\left[ {(1-\lambda)}^{\sigma_{nm} Z} \right]}{ {(1-\lambda)}^{\mu_{nm}} E \left[ {(1-\lambda)}^{\sigma_{nm}Z } \right] } +
+\frac{\sigma_{nm} {(1-\lambda)}^{\mu_{nm}} E \left[ z {(1-\lambda)}^{\sigma_{nm} Z} \right] }{ {(1-\lambda)}^{\mu_{nm}} E \left[ {(1-\lambda)}^{\sigma_{nm}Z } \right] } \\
+= & \mu_{nm} +\frac{ \sigma_{nm} E \left[ z e^{\sigma_{nm} \log(1-\lambda) z} \right] }{ E \left[ e^{\sigma_{nm} \log(1-\lambda) Z } \right] }
+= \mu_{nm} + \sigma_{nm}^2 \log(1-\lambda) \\
+= & \frac{nm}{2} + \frac{nm(n+m+1) \log(1-\lambda)}{12}
+\end{aligned}
+\]
+
+Using the approximation for \(E_\lambda \left[ U  \right]\) in equation~\ref{eq.esperance} we 
+have the approximate likelihood estimator of \(\lambda\):
 \begin{equation}
-\hat{\lambda} \approx 1 - \exp \left( \frac{ u - \mu_{nm} }{2\sigma_{nm}^2} \right) = 1 - \exp \left( \frac{6( u - nm/2 )}{nm(n+m+1)} \right)
+\hat{\lambda} \approx 1 - \exp \left( \frac{ u - \mu_{nm} }{\sigma_{nm}^2} \right) = 1 - \exp \left( \frac{12( u - nm/2 )}{nm(n+m+1)} \right)
 \label{eq.approxlambdahat}
 \end{equation}
 
-The distribution of \(\hat{\lambda}\) as defined by~\ref{eq.approxlambdahat} is 
+The distribution of \(\hat{\lambda}\) as defined by equation~\ref{eq.approxlambdahat} is 
 related to a log-normal distribution. Remembering that we set \(\hat{\lambda}=0\) whenever 
-\(u>nmn/2\), we will not have a negative value for our approximate estimator as well. on the other hand, 
-the largest possible value for the approximate estimator is given by \(1-\exp (-6/(n+m+1))\).
-
-The expected value and variance of \(\hat{\lambda}\) can also be approximated:
-\[
-\begin{aligned}
-    E_\lambda \left[ \hat{\lambda} \right] =& {K(\lambda)}^{-1} \sum_{u=0}^{nm/2-1} \hat{\lambda} w_u {(1-\lambda)}^u \\
-    \approx & \frac{\int_{-\infty}^0 \left( 1 - e^{x/\sigma_{nm}} \right) {(1 - \lambda)}^x \phi(x) dx}{{(1-\lambda)}^{\mu_{nm}} \exp \left( {(\log(1-\lambda)\sigma_{nm})}^2 \right)}
-\end{aligned}\]
-and
-\[
-E_\lambda \left[ \hat{\lambda}^2 \right] \approx \frac{\int_{-\infty}^0 \left( 1 - e^{x/\sigma_{nm}} \right)^2 {(1 - \lambda)}^x \phi(x) dx}{{(1-\lambda)}^{\mu_{nm}} \exp \left( {(\log(1-\lambda)\sigma_{nm})}^2 \right)}
-\]
+\(u>nm/2\), we will not have a negative value for our approximate estimator.
 
 \subsection{High shifted Wilcoxon distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
@@ -913,7 +915,7 @@ or by~\cite{mayer}, as a special case with \(J=3\):
 Again, we assume that the distribution of \(\mathbf{U}\) is given by:
 \begin{equation}
 P\left( \mathbf{U} = \mathbf{u} \right) = w(\mathbf{u}) \prod_{j=1}^{J-1} 
-\frac{(1-\lambda_j)^{u_j}(1-\eta_j)^{n_j m_j - u_j}}{K(\lambda_j)K(\eta_j)}
+\frac{{(1-\lambda_j)}^{u_j} {(1-\eta_j)}^{n_j m_j - u_j}}{K(\lambda_j)K(\eta_j)}
 \label{eq.prob1XJ}
 \end{equation}
 The last group is simply ignored in equation~\ref{eq.prob1XJ} as in the \(2 \times 2 \) case because it provide no additional information.

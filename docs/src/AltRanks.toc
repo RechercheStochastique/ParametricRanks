@@ -3,8 +3,8 @@
 \contentsline {subsection}{\numberline {2.1}Low shifted Wilcoxon distributions}{4}{}%
 \contentsline {subsection}{\numberline {2.2}Asumptotic approximation}{7}{}%
 \contentsline {subsection}{\numberline {2.3}High shifted Wilcoxon distributions and combining}{8}{}%
-\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{10}{}%
-\contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{10}{}%
+\contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{9}{}%
+\contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{11}{}%
 \contentsline {section}{\numberline {4}Experiment with two factors}{12}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{13}{}%
 \contentsline {subsection}{\numberline {4.2}Two examples}{16}{}%
