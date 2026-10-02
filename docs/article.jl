@@ -63,18 +63,22 @@ savefig("docs\\src\\images\\likelihoodlambdabyU.png")
 # Tableau d'estimation des paramêtres et graphiques biais/variance
 n = 6
 m = 7
-willy = wilcoxon(n, m)
-lambdahats = zeros(Float64, maximum(willy)+1, 4)
+willy = wilcoxon(n, m, true)
+lambdahats = zeros(Float64, maximum(willy)+1, 6)
 for k in minimum(willy):maximum(willy)
     parametres = likelihoodestimate(willy, k)
     parametres[1] = round(parametres[1], sigdigits=5)
     parametres[2] = round(parametres[2], sigdigits=5)
-    lambdahats[k+1,1] = Float64(k)
-    lambdahats[k+1,2] = parametres[1]
-    lambdahats[k+1,3] = parametres[2]
-    println(parametres)
+    lambdahats[k+1, 1] = Float64(k)
+    lambdahats[k+1, 2] = parametres[1]
+    lambdahats[k+1, 3] = parametres[2]
     swil = shiftedwilcoxon(willy, parametres)
-    lambdahats[k+1,4] = round(pdf(swil, k), sigdigits=5)
+    lambdahats[k+1, 4] = round(pdf(swil, k), sigdigits=5)
+    parametres = approxlikelihoodestimate(n, m, k)
+    parametres[1] = round(parametres[1], sigdigits=5)
+    parametres[2] = round(parametres[2], sigdigits=5)
+    lambdahats[k+1, 5] = parametres[1]
+    lambdahats[k+1, 6] = parametres[2]
 end
 tableau = latexify(lambdahats, env=:raw);
 show(IOContext(stdout, :limit => false), "text/plain", tableau)

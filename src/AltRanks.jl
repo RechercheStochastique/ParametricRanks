@@ -182,7 +182,7 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 			K = 1.0
 		else
 			if param[2] == 1.0 # degeneree a nm
-				cwil[size(wil.cdf)[1]] = 1.0
+				cswil[size(wil.cdf)[1]] = 1.0
 				K = 1.0
 			else
 				swilw = zeros(Float64, size(cswil)[1])
@@ -661,10 +661,18 @@ end
 
 export approxlikelihoodestimate
 function approxlikelihoodestimate(n::Int, m::Int, U::Int)
-	numerator = 6.0*(U- (n*m/2.0))
+	param = [0.0, 0.0]
 	denominator = n*m*(n+m+1)
-	lambda = 1.0 - exp(numerator/denominator)
-	return lambda
+	if U < n*m/2.0
+		numerator = 12.0*(U - (n*m/2.0))
+		param[1] = 1.0 - exp(numerator/denominator)
+	else
+		if U > n*m/2.0
+			numerator = 12.0*((n*m/2.0) - U)
+			param[2] = 1.0 - exp(numerator/denominator)
+		end
+	end
+	return param
 end
 
 function approxlikelihoodestimate(wil::wilcoxon, U::Int)
