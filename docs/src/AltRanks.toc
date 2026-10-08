@@ -1,10 +1,9 @@
-\contentsline {section}{\numberline {1}Introduction}{2}{}%
+\contentsline {section}{\numberline {1}Introduction}{1}{}%
 \contentsline {section}{\numberline {2}Comparing two populations with ranks}{3}{}%
 \contentsline {subsection}{\numberline {2.1}Low shifted Wilcoxon distributions}{4}{}%
-\contentsline {subsection}{\numberline {2.2}Asymptotic approximation}{7}{}%
+\contentsline {subsection}{\numberline {2.2}Asymptotic approximation}{8}{}%
 \contentsline {subsection}{\numberline {2.3}High shifted Wilcoxon distributions and combining}{8}{}%
 \contentsline {section}{\numberline {3}Fitting the model with distributions simulations}{9}{}%
-\contentsline {subsection}{\numberline {3.1}Comparing the model with simulations}{9}{}%
 \contentsline {section}{\numberline {4}Experiment with two factors}{12}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{13}{}%
 \contentsline {subsection}{\numberline {4.2}Two examples}{16}{}%
