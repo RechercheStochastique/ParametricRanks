@@ -89,7 +89,7 @@ and p-values.
 
 In Section~\ref{sect.twopopulations} we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
 an estimation of the unique parameter characterizing this distribution. In Section~\ref{sect.simulations} we look, via Monte-Carlo simulations, at 
-how well ourm model fits the result of ranking two populations with probability distribution functions differing by a shif in mean.
+how well our model fits the result of ranking two populations with probability distribution functions differing by a shif in mean.
 In Section~\ref{sect.2x2} we then use this model to provide the estimation of the joint 
 distribution of four populations of a \(I \times J\) factorial model. Starting with the simpler \(2 \times 2\) case we generalize it to an arbitrary
 number of cases for each treatment. Some examples of use are provided with the equivalent ANOVA analysis and rank transform method in 
@@ -129,7 +129,7 @@ probability than \(U\) has a given value \(u\) is therefore equal to the number 
 for that finite probability distribution, but tables, for different values of \(n\) and \(m\), are availables and most statistical packages
 will also provide them. So, let
 \begin{equation}
-P_0\left( U = u \right) = P_0\big(u) = w_u(n,m)  \; \; u=0,\ldots,nm
+P_0\left( U = u \right) = P_0\big(u) = w_{n,m}(u) \; \; u=0,\ldots,nm
 \label{eq.prowilcoxon}
 \end{equation}
 We call equation~\ref{eq.prowilcoxon} the Wilcoxon distribution.
@@ -137,9 +137,9 @@ The index 0 for the probability symbol will become clear in Section~\ref{sect.lo
 We have the following property for \(P_0\):
 \begin{equation}
 \begin{aligned}
-	w_0(n,m) =& w_1(n,m) = w_{nm-1}(n,m) = w_{nm}(n,m) = {\binom{n+m}{n}}^{-1} \\
-	E_0\left[ U \right] =& \sum_{u=0}^{nm} u\,w_u(n,m) = \frac{nm}{2} = \mu_{nm}\\
-	V_0 \left[ U \right] =& \sum_{u=0}^{nm} {\left(u- \frac{nm}{2}\right)}^2 \,w_u(n,m) = \frac{nm(n+m+1)}{12} = \sigma_{nm}^2
+	w_{n,m}(0) = & w_{n,m}(1) = w_{n,m}(nm-1) = w_{n,m}(nm) = {\binom{n+m}{n}}^{-1} \\
+	E_0\left[ U \right] =& \sum_{u=0}^{nm} u\,w_{n,m}(u) = \frac{nm}{2} = \mu_{nm}\\
+	V_0 \left[ U \right] =& \sum_{u=0}^{nm} {\left(u- \frac{nm}{2}\right)}^2 \,w_{n,m}(u) = \frac{nm(n+m+1)}{12} = \sigma_{nm}^2
 \end{aligned}
 \label{eq.paramwilcoxon}
 \end{equation}
@@ -149,14 +149,14 @@ The values of the probabilities \(\{w_0(n,m),\ldots,w_{nm}(n,m) \}\) can be comp
 f_n^m (u) = f_{n-1}^m (u) + f_n^{m-1} (u-n)
 \]
 where \(f_n^m (w)\) is the total number of rank arrangment such that the Mann-Whitney \(U\) statistic equals \(u\) for two population of size \(n\) 
-and \(m\), i.e.~\(w_u(n,m) = f_n^m (u)/ \binom{n+m}{n}\). However, computation of the values \(\{w_0(n,m),\ldots,w_{nm}(n,m) \}\) becomes rapidly computer intensive 
+and \(m\), i.e.~\(w_{n,m}(u) = f_n^m (u)/ \binom{n+m}{n}\). However, computation of the values \(\{w_{n,m}(0),\ldots,w_{n,m}(nm) \}\) becomes rapidly computer intensive 
 given the factorial growth of the different arrangements. A useful workaroud is to use the normal asymptotic distribution of \( U \):
 \[
 \lim_{n,m\to\infty} P\left( \frac{U - nm/2}{\sqrt{nm(n+m+1)/12}} < x \right) = \Phi(x)
 \]
 allowing us to write: 
 \[
-w_u(n,m) \approx \Phi\left( \frac{u - nm/2 + 1/2}{\sqrt{nm(n+m+1)/12}} \right) - 
+w_{n,m}(u) \approx \Phi\left( \frac{u - nm/2 + 1/2}{\sqrt{nm(n+m+1)/12}} \right) - 
             \Phi\left( \frac{u - nm/2 - 1/2}{\sqrt{nm(n+m+1)/12}} \right)
 \]
 when \(n\) and \(m\) are large. Refinements on this approximation is given by~\cite{iman}. When \(n\) is fixed and \(m\) becomes large~\cite{buckle} 
@@ -165,16 +165,16 @@ provide also an alternative approximation.
 \subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
 We now assume that the distribution of \(U\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
  \begin{equation}
- P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_u(n,m) {(1 - \lambda)}^u}{K(\lambda)}  \; \; \lambda \in[0,1]
+ P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_{n,m}(u) {(1 - \lambda)}^u}{K(\lambda)}  \; \; \lambda \in[0,1]
 \label{eq.problowdhift}
 \end{equation}
 where
  \[
- K(\lambda) = \sum_{u=0}^{nm} w_u(n,m) {(1 - \lambda)}^u
+ K(\lambda) = \sum_{u=0}^{nm} w_{n,m}(u) {(1 - \lambda)}^u
  \]
 is the normalizing constant for equation~\ref{eq.problowdhift}. We call distribution \(P_\lambda \) 
 the low-shifted Wilcoxon distribution with parameter \(\lambda \) because it favour lower ranks for the \(n\) observations from population~1. 
-Note that \(K(\lambda) > 0\), \(K(0) = 1\) and \(\lim_{\lambda \to 1} K(\lambda) = w_0(n,m)\). 
+Note that \(K(\lambda) > 0\), \(K(0) = 1\) and \(\lim_{\lambda \to 1} K(\lambda) = w_{n,m}(0)\). 
 
 Histograms of this distribution
 for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is progressively shifted to lower 
@@ -223,7 +223,7 @@ If we seek the maximum likelihood estimator of \(\lambda \) when we observe that
 Case 1: \(u=0\). The probability of this event is equal to \(w_0(n,m)/K(\lambda)\). So to maximise, we need to minimize \(K(\lambda)\) and this is reached at 
 \(\lambda = 1\) since the derivative with respect to \(\lambda \) is equal to:
 \begin{equation}
-\frac{d \,K(\lambda)}{d \lambda} = - \sum_{i=0}^{nm} i\, w_u(n,m) \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
+\frac{d \,K(\lambda)}{d \lambda} = - \sum_{i=0}^{nm} i\, w_{n,m}(u) \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
 \label{eq.derivK}
 \end{equation}
 
@@ -231,25 +231,25 @@ Case 2: \(0 < u < nm/2\). We observe that
 \(P_\lambda \left(0 \right) = w_0(n,m) > 0\), \(\lim_{\lambda \to 1} P_\lambda \left(u \right) = 0\) and that 
 
 \[
-\frac{dP_\lambda \left(u \right)}{d \lambda} = w_u(n,m) \left( \frac{{-u\,{(1 - \lambda)}^{u-1} \,K(\lambda)
-+ {(1-\lambda)}^u} \, \sum_{i=1}^{nm} i \, w_i(n,m) \, {(1 - \lambda)}^{i-1} \, }{{K(\lambda)}^2}  \right)
+\frac{dP_\lambda \left(u \right)}{d \lambda} = w_{n,m}(u) \left( \frac{{-u\,{(1 - \lambda)}^{u-1} \,K(\lambda)
++ {(1-\lambda)}^u} \, \sum_{i=1}^{nm} i \, w_{n,m}(i) \, {(1 - \lambda)}^{i-1} \, }{{K(\lambda)}^2}  \right)
 \]
-When evaluated at \(\lambda=0\), the derivative equals \((nm/2-u) w_u(n,m)\), which is positive since 
+When evaluated at \(\lambda=0\), the derivative equals \((nm/2-u) w_{n,m}(u)\), which is positive since 
 \(u < nm/2\). This proves that there exist at least one maximum to the probability when considered 
 as a function of \(\lambda \). To prove uniqueness of the maximum we shall analyse the derivative of the logaritm of \(P_\lambda \left(u \right)\). We have:
 \[
-\log P_\lambda \left(u \right) = \log w_u(n,m) + u \log (1 - \lambda) - \log K(\lambda)
+\log P_\lambda \left(u \right) = \log w_{n,m}(u) + u \log (1 - \lambda) - \log K(\lambda)
 \]
 so,
 \[
-\frac{d \log P_\lambda \left(u \right)}{d \lambda} = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i(n,m) \, {(1 - \lambda)}^{i-1}}{K(\lambda)}
- = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i(n,m) \, {(1 - \lambda)}^{i}}{(1 - \lambda)K(\lambda)}
+\frac{d \log P_\lambda \left(u \right)}{d \lambda} = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_{n,m}(i) \, {(1 - \lambda)}^{i-1}}{K(\lambda)}
+ = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_{n,m}(i) \, {(1 - \lambda)}^{i}}{(1 - \lambda)K(\lambda)}
 \]
 and
 \[
 \frac{d^2 \log P_\lambda \left(u \right)}{d \lambda^2} = \frac{-u}{{(1- \lambda)}^2} + \left[  
-    \frac{- \sum_{i=2}^{nm} i(i-1) \, w_i(n,m) \, {(1 - \lambda)}^{i-2} \, K(\lambda) - 
-    {\left( \sum_{i=1}^{nm} i \, w_i(n,m) \, {(1 - \lambda)}^{i-1} \right)}^2}{{K(\lambda)}^2}    
+    \frac{- \sum_{i=2}^{nm} i(i-1) \, w_{n,m}(i) \, {(1 - \lambda)}^{i-2} \, K(\lambda) - 
+    {\left( \sum_{i=1}^{nm} i \, w_{n,m}(i) \, {(1 - \lambda)}^{i-1} \right)}^2}{{K(\lambda)}^2}    
 \right]
 \]
 
@@ -258,7 +258,7 @@ Further, it is obvious that the second derivative is always negative. The root o
 
 Setting \( d \log P_\lambda (u)/d \lambda = 0\) at \(\hat{\lambda}\), we have:
 \begin{equation}
-u = \frac{\sum_{i=1}^{nm} i \, w_i(n,m) \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_{\hat{\lambda}} \left[ U \right]
+u = \frac{\sum_{i=1}^{nm} i \, w_{n,m}(i) \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_{\hat{\lambda}} \left[ U \right]
 \label{eq.esperance}
 \end{equation}
 The maximum likelihood estimator \(\hat{\lambda}(U)\) is therefore the value of \(\lambda \) that equates the expected 
@@ -272,7 +272,7 @@ number of possible values for \(\hat{\lambda}(U)\). These can be calculated for 
 If \(\hat{\lambda}(u)\) to be the estimated value of \(\lambda \) when we observe \(U=u\), then 
 it is possible to compute the expected value of our estimator by:
 \begin{equation}
-	E_\lambda \left[\hat{\lambda}(U) \right] = \sum_{u=0}^{nm} \hat{\lambda}(u) \frac{w_u(n,m) {(1 - \lambda)}^u}{K(\lambda)}
+	E_\lambda \left[\hat{\lambda}(U) \right] = \sum_{u=0}^{nm} \hat{\lambda}(u) \frac{w_{n,m}(u) {(1 - \lambda)}^u}{K(\lambda)}
 \label{eq.expected}
 \end{equation}
 
@@ -304,12 +304,12 @@ While it is not possible to give a closed form for the biais, it is nevertheless
 using a Talor series.
 From equation~\ref{eq.expected} we have 
 \[
-E_0 \left[ \hat{\lambda}(U) \right] = \sum_{u-0}^{nm} \hat{\lambda}(u) w_u(n,m) 
+E_0 \left[ \hat{\lambda}(U) \right] = \sum_{u-0}^{nm} \hat{\lambda}(u) w_{n,m}(u) 
 \]
 and
 \[
-\frac{d E_\lambda \left[ \hat{\lambda}(U) \right]}{d\lambda} = \frac{-\sum_{u=0}^{nm} u \hat{\lambda}(u) w_u(n,m) {(1-\lambda)}^{u-1} K(\lambda) -
- \sum_{u=0}^{nm} \hat{\lambda}(u) w_u(n,m) 
+\frac{d E_\lambda \left[ \hat{\lambda}(U) \right]}{d\lambda} = \frac{-\sum_{u=0}^{nm} u \hat{\lambda}(u) w_{n,m}(u) {(1-\lambda)}^{u-1} K(\lambda) -
+ \sum_{u=0}^{nm} \hat{\lambda}(u) w_{n,m}(u) 
  {(1-\lambda)}^{u} dK(\lambda)/d\lambda }{
     {K(\lambda)}^2}
 \]
@@ -320,31 +320,30 @@ From equation~\ref{eq.derivK} we have:
 So,
 \[
 \frac{d E_\lambda \left[ \hat{\lambda}(U) \right]}{d\lambda} \biggm|_{\lambda=0} = 
--\sum_{u=0}^{nm} u \hat{\lambda}(u) w_u(n,m) - \frac{nm}{2} \sum_{u=0}^{nm} \hat{\lambda}(u) w_u(n,m)  
+-\sum_{u=0}^{nm} u \hat{\lambda}(u) w_{n,m}(u) - \frac{nm}{2} \sum_{u=0}^{nm} \hat{\lambda}(u) w_{n,m}(u)  
 \]
 Which leads to the following approximation:
 \[
-E_\lambda \left[ \hat{\lambda}(U) \right] \approx  E_0 \left[ \hat{\lambda}(U) \right] - \lambda \left( \sum_{u=0}^{nm} u \hat{\lambda}(u) w_u(n,m) 
+E_\lambda \left[ \hat{\lambda}(U) \right] \approx  E_0 \left[ \hat{\lambda}(U) \right] - \lambda \left( \sum_{u=0}^{nm} u \hat{\lambda}(u) w_{n,m}(u) 
 + \frac{nm}{2} E_0 \left[ \hat{\lambda}(U) \right] \right)
 \]
 This approximation should be good for small values of \(\lambda\).
 
 The likelihood measured for the value of \(\hat{\lambda}(u)\) is given by 
 \begin{equation}
-P_{\hat{\lambda}(u)} \left( u \right)= \frac{w_u(n,m) {(1 - \hat{\lambda}(u))}^u}{K\left(\hat{\lambda}(u) \right)} 
+P_{\hat{\lambda}(u)} \left( u \right)= \frac{w_{n,m}(u) {(1 - \hat{\lambda}(u))}^u}{K\left(\hat{\lambda}(u) \right)} 
 \label{eq.estimlambda}
 \end{equation}
 Equation~\ref{eq.estimlambda} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
 \subsection{Asymptotic approximation}
-It is well known that as \(n\) and \(m\) are large, the distribution of \( (U-\mu_{nm}) /\sigma_{nm}\),  (\(\mu_{nm}\), and \(\sigma_{nm}\) 
-are ddefined in equation~\ref{eq.paramwilcoxon}), is approximately equal to 
+It is well known that as \(n\) and \(m\) are large, the distribution of \( (U-\mu_{nm}) /\sigma_{nm}\), is approximately equal to 
 a normal distribution with mean 0 and unit variance. It is therefore possible to approximate the value of the normalizing 
 constant by the Laplace transform of a normal distribution. Namely, setting \(U \approx \mu_{nm} + \sigma_{nm}Z  \), where \(Z\) has 
 a \(N(0,1)\) distribution, we have:
 \begin{equation}
 \begin{aligned}
-K(\lambda) =& \sum_{u=0}^{nm} w_u(n,m) {(1-\lambda)}^u = E_0 \left[ {(1-\lambda)}^U \right] \\
+K(\lambda) =& \sum_{u=0}^{nm} w_{n,m}(u) {(1-\lambda)}^u = E_0 \left[ {(1-\lambda)}^U \right] \\
 \approx &
 E \left[ {(1-\lambda)}^{\mu_{nm} + \sigma_{nm}Z } \right] = {(1-\lambda)}^{\mu_{nm}} E \left[ { e^{\sigma_{nm} \log(1-\lambda) Z } } \right] \\
 = &{(1-\lambda)}^{\mu_{nm}} \exp \left( {(\sigma_{nm}\log(1-\lambda))}^2 / 2 \right)
@@ -355,7 +354,7 @@ E \left[ {(1-\lambda)}^{\mu_{nm} + \sigma_{nm}Z } \right] = {(1-\lambda)}^{\mu_{
 Similarly, we can also approximate the expected value of \(U\) for a low shift Wilcoxon distribution:
 \[
 \begin{aligned}
-E_\lambda \left[ U  \right] = & \frac{\sum_{u=0}^{nm} u w_u(n,m) {(1-\lambda)}^u }{K(\lambda)}
+E_\lambda \left[ U  \right] = & \frac{\sum_{u=0}^{nm} u w_{n,m}(u) {(1-\lambda)}^u }{K(\lambda)}
 =\frac{E_0 \left[ U {(1-\lambda)}^U \right]}{ E_0 \left[ {(1-\lambda)}^U \right] } \\
 \approx & \frac{E \left[ (\mu_{nm} + \sigma_{nm} Z) {(1-\lambda)}^{\mu_{nm} + \sigma_{nm} Z} \right]}{E \left[ {(1-\lambda)}^{\mu_{nm} + \sigma_{nm}Z } \right]} \\
 = & \frac{\mu_{nm} {(1-\lambda)}^{\mu_{nm}} E\left[ {(1-\lambda)}^{\sigma_{nm} Z} \right]}{ {(1-\lambda)}^{\mu_{nm}} E \left[ {(1-\lambda)}^{\sigma_{nm}Z } \right] } +
@@ -379,7 +378,7 @@ have the approximate likelihood estimator of \(\lambda\):
 Using equation~\ref{eq.approxlambdahat} in equation~\ref{eq.Kapprox1} we also get:
 
 \begin{equation}
-K\left( \hat{\lambda}(u) \right) = \exp \left( \mu_{nm} \left( \frac{u-\mu_{nm}}{\sigma_{nm}} \right) \right) \exp \left( \frac{ {(u-\mu_{nm})}^2 }{2} \right)
+K\left( \hat{\lambda}(u) \right) \approx \exp \left( \mu_{nm} \left( \frac{u-\mu_{nm}}{\sigma_{nm}} \right) \right) \exp \left( \frac{ {(u-\mu_{nm})}^2 }{2} \right)
 \label{eq.Kapprox2}
 \end{equation}
 
@@ -389,7 +388,7 @@ Instead of reducing the probability of high values of \(U\), the opposit will be
 are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
 values, we will use \(\eta \) instead of \(\lambda \):
 \begin{equation}
-P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_u(n,m) \, {(1- \eta)}^{nm-u}}{K(\eta)}
+P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_{n,m}(u) \, {(1- \eta)}^{nm-u}}{K(\eta)}
 \label{eq.probhighshift}
 \end{equation}
 
@@ -399,7 +398,7 @@ By virtue of the symetry of the Wilcoxon distribution the maximum likelihood est
 satisfying the equation:
 
 \begin{equation}
-\frac{ \sum_{i=0}^{nm} i \, w_i(n,m) \, {(1-\hat{\eta})}^{(nm-i)}}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
+\frac{ \sum_{i=0}^{nm} i \, w_{n,m}(i) \, {(1-\hat{\eta})}^{(nm-i)}}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
 \label{eq.estimeta}
 \end{equation}
 
@@ -419,7 +418,7 @@ the computation of \(K(\eta)\) is the same as for \(K(\lambda)\) and the asymtot
 
 We can combine the low-shift and the high-shift distribution as follow:
 \begin{equation}
-P_{\lambda,\eta} \big( U = u \big) = \frac{w_u(n,m) \, {(1-\lambda)}^u \, {(1-\eta)}^{(mn-u)}}{K(\lambda)K(\eta)} 
+P_{\lambda,\eta} \big( U = u \big) = \frac{w_{n,m}(u) \, {(1-\lambda)}^u \, {(1-\eta)}^{(mn-u)}}{K(\lambda)K(\eta)} 
 \mbox{ where } 0\leq \lambda , \eta \leq 1
 \mbox{ and }  \lambda \cdot \eta=0
 \label{eq.probbothshift}
@@ -616,7 +615,7 @@ is given by the product of the likelihoods when a separate estimation is perform
 
 The probability distributions of \(U_1\) and \(U_2\) are both 
 shifted Wilcoxon but the population sizes are potentially different. To avoid confusion, we must specify completely the 
-probabilities of the weight \(w_u(n_1,m_1)\) of the distribution of \(U_1\) and the weight \(w_u(n_2,m_2)\) of \(U_2\) which
+probabilities of the weight \(w_{n_1,m_1}(u)\) of the distribution of \(U_1\) and the weight \(w_{n_2,m_2}(u)\) of \(U_2\) which
 may be different if the design is not balanced. Further, \(U_1\) ranges from 0 to \(n_1m_1\), while \(U_2\) goes from 0 to  \(n_2m_2\). 
 The normalizing constant could also different even under \(\mathcal{H}_0\) because the 
 ranges are. We will write \(K_1(\lambda)\), \(K_2(\lambda)\) for these constants under \(\mathcal{H}_0\) and \(K_1(\lambda_1)\), \(K_2(\lambda_2)\) under 
@@ -626,15 +625,15 @@ without index simply means that it does not depend on the factor being analysed.
 Under \(\mathcal{H}_0\), we have:
 \[
 \begin{aligned}
- P_{\lambda \, \eta}(u_1) = & \frac{w_{u_1}(n_1,m_1) {(1-\lambda)}^{u_1}{(1-\eta)}^{n_1m_1-u_1}}{K_1(\lambda)K_1(\eta)} \\
- P_{\lambda \, \eta}(u_2) = & \frac{w_{u_2} {(1-\lambda)}^{u_2}{(1-\eta)}^{n_2m_2-u_2}}{K_2(\lambda)K_2(\eta)}
+ P_{\lambda \, \eta}(u_1) = & \frac{w_{n_1,m_1}(u_1) {(1-\lambda)}^{u_1}{(1-\eta)}^{n_1m_1-u_1}}{K_1(\lambda)K_1(\eta)} \\
+ P_{\lambda \, \eta}(u_2) = & \frac{w_{n_2,m_2}(u_2) {(1-\lambda)}^{u_2}{(1-\eta)}^{n_2m_2-u_2}}{K_2(\lambda)K_2(\eta)}
 \end{aligned}
 \]
 and under \(\mathcal{H}_A\) we have:
 \[
 \begin{aligned}
- P_{\lambda_1 \, \eta_1}(u_1) = & \frac{w_{u_1} {(1-\lambda_1)}^{u_1}{(1-\eta_1)}^{n_1m_1-u_1}}{K_1(\lambda_1)K_1(\eta_1)} \\
- P_{\lambda_2 \, \eta_2}(u_2) = & \frac{w_{u_2} {(1-\lambda_2)}^{u_2}{(1-\eta_2)}^{n_2m_2-u_2}}{K_2(\lambda_2)K_2(\eta_2)}
+ P_{\lambda_1 \, \eta_1}(u_1) = & \frac{w_{n_1,m_1}(u_1) {(1-\lambda_1)}^{u_1}{(1-\eta_1)}^{n_1m_1-u_1}}{K_1(\lambda_1)K_1(\eta_1)} \\
+ P_{\lambda_2 \, \eta_2}(u_2) = & \frac{w_{n_2,m_2}(u_2) {(1-\lambda_2)}^{u_2}{(1-\eta_2)}^{n_2m_2-u_2}}{K_2(\lambda_2)K_2(\eta_2)}
 \end{aligned}
 \]
 
