@@ -111,25 +111,25 @@ n1 = 5
 m1 = 7 # 5*7/2 = 35/2 = 16.5
 n2 = 6
 m2 = 6 # 6*6/2 = 36/2 = 18
-k1 =  4
-k2 = 14
-willy1 = wilcoxon(n1, m1)
-parametres1 = likelihoodestimate(willy1, k1)
+u1 =  4
+u2 = 14
+willy1 = wilcoxon(n1, m1, true)
+parametres1 = likelihoodestimate(willy1, u1)
 swilly1 = shiftedwilcoxon(willy1, parametres1)
-like1 = pdf(swilly1, k1)
-willy2 = wilcoxon(n2, m2)
-parametres2 = likelihoodestimate(willy2, k2)
+like1 = pdf(swilly1, u1)
+willy2 = wilcoxon(n2, m2, true)
+parametres2 = likelihoodestimate(willy2, u2)
 swilly2 = shiftedwilcoxon(willy2, parametres2)
-like2 = pdf(swilly2, k2)
-parametresc = likelihoodestimate(willy1, k1, willy2, k2)
+like2 = pdf(swilly2, u2)
+parametresc = likelihoodestimate(willy1, u1, willy2, u2)
 swilly1c = shiftedwilcoxon(willy1, parametresc)
-like1c = pdf(swilly1c, k1)
+like1c = pdf(swilly1c, u1)
 swilly2c = shiftedwilcoxon(willy2, parametresc)
-like2c = pdf(swilly2c, k2)
+like2c = pdf(swilly2c, u2)
 ratio = (like1c*like2c)/(like1*like2)
 minuslogratio = (log(like1)+log(like2))-(log(like1c)+log(like2c))
 
-ranktest2x2(n1, m1, k1, n2, m2, k2)
+ANORA2x2(n1, m1, u1, n2, m2, u2)
 
 lambda = 0.2
 M1 = Integer(trunc(lambda*n*m))-10

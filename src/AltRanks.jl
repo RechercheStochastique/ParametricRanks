@@ -129,6 +129,9 @@ struct wilcoxon <: DiscreteUnivariateDistribution
 		 	new(n, m, cdf, false)
 		 end
 	end
+	function wilcoxon(n::Int, m::Int)
+		 return wilcoxon(n, m, true)
+	end
 end
 
 function prtwilcoxon(io::IO, wil::wilcoxon)
@@ -234,8 +237,11 @@ struct shiftedwilcoxon <: DiscreteUnivariateDistribution
 		cdf, K = shiftwil(wil, param)
 		new(n, m, param, cdf, K, exact)
 	end
+	function shiftedwilcoxon(n::Int, m::Int, param::Vector{Float64}) 
+		return shiftedwilcoxon(n, m, param, true)
+	end
 	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64, exact) = shiftedwilcoxon(n, m, [lambda, eta], exact)
-	#shiftedwilcoxon(n::Int, m::Int) = (n < 1 || m < 1) ? nothing : new(n, m, [0.0, 0.0], exact)
+	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n, m, [lambda, eta], true)
 	function shiftedwilcoxon(wil::wilcoxon, param::Vector{Float64})
 		if (param[1]*param[2] != 0.0) || (param[1]  < 0.0) || (param[2] < 0.0)
 			return nothing
@@ -726,14 +732,14 @@ end
 #	expected
 #find_zero(paramexpected, (0.0,  1.0))
 
-export ranktest2x2
+export ANORA2x2
 """
-	function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
+	function ANORA2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 
 Performs a rank analysis on a 2 X 2 factorial experiment. The result is displayed in 
 a ranks analysis table
 """
-function ranktest2x2(df::DataFrame, formule::FormulaTerm)
+function ANORA2x2(df::DataFrame, formule::FormulaTerm)
 	#Formule = @formula(Y ~ F1 + F2 + F1*F2)
 	reponse = formule.lhs.sym
 	facteur1 = formule.rhs[1].sym
@@ -754,9 +760,9 @@ function ranktest2x2(df::DataFrame, formule::FormulaTerm)
 	u10_11 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2-1)/2))
 	println("Comparison across factor ", facteur1)
 	println("n1=", n1, " m1=", m1, " u1=", u00_01, " u2=", u10_11)
-	ranktest2x2(n1, m1, u00_01, n2, m2, u10_11)
+	ANORA2x2(n1, m1, u00_01, n2, m2, u10_11)
 	println("")
-	# Test quand factor2=0 versus quanf facteur2=1
+	# Test quand factor2=0 versus quand facteur2=1
 	df_f2_0 = subset(df, facteur2 => x-> x .== 0)
 	df_f2_0.R = ordinalrank(df_f2_0[! , reponse])
 	df_f2_0_f1_1 = subset(df_f2_0, facteur1 => x -> x .== 1)
@@ -767,54 +773,83 @@ function ranktest2x2(df::DataFrame, formule::FormulaTerm)
 	df_f2_1 = subset(df, facteur2 => x-> x .== 1)
 	df_f2_1.R = ordinalrank(df_f2_1[! , reponse])
 	df_f2_1_f1_0 = subset(df_f2_1, facteur1 => x -> x .== 1)
-	n2 = size(df_f2_1_f1_1)[1]
+	n2 = size(df_f2_1_f1_0)[1]
 	m2 = size(df_f2_1)[1] - n2
-	u01_11 = sum(df_f2_1_f1_1.R) - Integer((n2*(n2-1)/2))
+	u01_11 = sum(df_f2_1_f1_0.R) - Integer((n2*(n2-1)/2))
 	println("Comparison across factor ", facteur2)
 	println("n1=", n1, " m1=", m1, " u1=", u00_10, " u2=", u01_11)
-	ranktest2x2(n1, m1, u00_10, n2, m2, u01_11)
+	ANORA2x2(n1, m1, u00_10, n2, m2, u01_11)
 end
 
-function ranktest2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
+function ANORA2x2(n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
 	willy1 = wilcoxon(n1, m1)
-	parametres1 = likelihoodestimate(willy1, k1)
+	parametres1 = likelihoodestimate(willy1, u1)
 	swilly1 = shiftedwilcoxon(willy1, parametres1)
-	like1 = pdf(swilly1, k1)
+	like1 = pdf(swilly1, u1)
 	willy2 = wilcoxon(n2, m2)
-	parametres2 = likelihoodestimate(willy2, k2)
+	parametres2 = likelihoodestimate(willy2, u2)
 	swilly2 = shiftedwilcoxon(willy2, parametres2)
-	like2 = pdf(swilly2, k2)
-	parametresc = likelihoodestimate(willy1, k1, willy2, k2)
-	swilly1c = shiftedwilcoxon(willy1, parametresc)
-	like1c = pdf(swilly1c, k1)
-	swilly2c = shiftedwilcoxon(willy2, parametresc)
-	like2c = pdf(swilly2c, k2)
-	#ratio = (like1c*like2c)/(like1*like2)
-	minuslogratio = (log(like1)+log(like2))-(log(like1c)+log(like2c))
+	like2 = pdf(swilly2, u2)
+	parametresc = likelihoodestimate(willy1, u1, willy2, u2)
+	#swilly1c = shiftedwilcoxon(willy1, parametresc)
+	#like1c = pdf(swilly1c, u1)
+	#swilly2c = shiftedwilcoxon(willy2, parametresc)
+	#like2c = pdf(swilly2c, u2)
+	loglikeli, probloglikeli = ANORA2x2tables(n1, m1, n2, m2, like1, like2, parametresc)
+	minuslogratio = loglikeli[u2+1, u1+1]
+	p_value = 0.0
+	for x1 in 0:(n1*m1)
+		for x2 in 0:(n2*m2)
+			if loglikeli[x2+1, x1+1] <= minuslogratio
+				p_value += probloglikeli[x2+1, x1+1]
+			end
+		end
+	end
 
 	ANORA = zeros(Float64, 3,5)
-	ANORA[1,1] = parametres1[1]
-	ANORA[1,2] = parametres1[2]
-	ANORA[1,3] = like1
-	ANORA[1,4] = k1
-	ANORA[1,5] = twosidedwilcoxon(willy1, k1)
-	ANORA[2,1] = parametres2[1]
-	ANORA[2,2] = parametres2[2]
-	ANORA[2,3] = like2
-	ANORA[1,4] = k1
-	ANORA[1,5] = twosidedwilcoxon(willy2, k2)
-	ANORA[3,1] = parametresc[1]
-	ANORA[3,2] = parametresc[2]
-	ANORA[3,3] = like1c*like2c
+	ANORA[1,1] = u1
+	ANORA[1,2] = parametres1[1]
+	ANORA[1,3] = parametres1[2]
+	ANORA[1,4] = like1
+	ANORA[1,5] = twosidedwilcoxon(willy1, u1)
+	ANORA[2,1] = u2
+	ANORA[2,2] = parametres2[1]
+	ANORA[2,3] = parametres2[2]
+	ANORA[2,4] = like2
+	ANORA[2,5] = twosidedwilcoxon(willy2, u2)
+	ANORA[3,2] = parametresc[1]
+	ANORA[3,3] = parametresc[2]
+	#ANORA[3,3] = probloglikeli[u2+1, u1+2] #like1c*like2c
 	ANORA[3,4] = minuslogratio
-	ANORA[3,5] = 0.1
+	ANORA[3,5] = p_value
 	pretty_table(
 		ANORA;
-		column_labels = ["λ", "η", "P(λ)", "G", "p-value"],
+		column_labels = ["U", "λ", "η", "log(L)", "p-value"],
     	row_labels = ["Factor 1", "Factor 2", "Combined"],
     	title = "2x2 Interaction ANalysis Of RAnks",
     )
 end
+
+function ANORA2x2tables(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, like2::Float64, parametresc::Vector{Float64})
+	loglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
+	probloglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
+	willy1 = wilcoxon(n1, m1)
+	willy2 = wilcoxon(n2, m2)
+	loglike1_2 = log(like1) + log(like2)
+	for u1 in 0:(n1*m1)
+		for u2 in 0:(n2*m2)
+			swilly1c = shiftedwilcoxon(willy1, parametresc)
+			like1c = pdf(swilly1c, u1)
+			swilly2c = shiftedwilcoxon(willy2, parametresc)
+			like2c = pdf(swilly2c, u2)
+			minuslogratio = loglike1_2 - (log(like1c)+log(like2c))
+			loglikeli[u2+1, u1+1] = minuslogratio
+			probloglikeli[u2+1, u1+1] = like1c * like2c
+		end
+	end
+	return (loglikeli, probloglikeli)
+end
+
 
 export twosidedwilcoxon
 """
@@ -823,12 +858,15 @@ export twosidedwilcoxon
 Performs a two-sided Wilcoxon-Mann-Whitney test of ranks
 """
 function twosidedwilcoxon(will::wilcoxon, u::Int)::Float64
+	if u == mean(will) 
+		return 1 
+	end
 	if u > mean(will)
-		pvalue = cdf(will, maximum(will)-u)
-		pvalue + 1 - cdf(will, u)
+		pvalue = 1 - cdf(will, u)
+		pvalue += cdf(will, maximum(will)-u)
 	else
 		pvalue = cdf(will, u)
-		pvalue + 1 - cdf(will, maximum(will)-u)
+		pvalue += 1 - cdf(will, maximum(will)-u)
 	end
 	return pvalue
 end
