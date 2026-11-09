@@ -731,86 +731,90 @@ end
 #function expectedminus(lambda::Float64, wil::wilcoxon)
 #	expected
 #find_zero(paramexpected, (0.0,  1.0))
-
+#
+# On va faire 4 fonctions: 1-ANORA2x2, 2-extractANORA2x2, 3-calculANORA2x2 et 4-presentANORA2x2.
+#
 export ANORA2x2
 """
 	function ANORA2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 
 Performs a rank analysis on a 2 X 2 factorial experiment. The result is displayed in 
 a ranks analysis table
+
+```julia-repl
+julia> df = DataFrame(F1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], F2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+       Y = [18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])
+	   ANORA2x2(df, @formula(Y ~ F1 + F2 + F1*F2))
+```
+
 """
 function ANORA2x2(df::DataFrame, formule::FormulaTerm)
-	#Formule = @formula(Y ~ F1 + F2 + F1*F2)
+	facteur1 = formule.rhs[1].sym
+	facteur2 = formule.rhs[2].sym
+	rankinfo = extractANORA2x2(df, formule, facteur1)
+	rankanalysis = calculANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.u1, rankinfo.n2, rankinfo.m2, rankinfo.u2)
+	presentAnora(rankanalysis)
+	rankinfo = extractANORA2x2(df, formule, facteur2)
+	rankanalysis = calculANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.u1, rankinfo.n2, rankinfo.m2, rankinfo.u2)
+	presentAnora(rankanalysis)
+end
+
+function extractANORA2x2(df::DataFrame, formule::FormulaTerm, acrossfactor::Symbol)
+	#formule = @formula(Y ~ F1 + F2 + F1*F2)
 	reponse = formule.lhs.sym
 	facteur1 = formule.rhs[1].sym
 	facteur2 = formule.rhs[2].sym
-	# Test quand facteur1=0 versus quand facteur1=1
-	df_f1_0 = subset(df, facteur1 => x-> x .== 0)
+	if acrossfactor == facteur1
+		throughfactor = facteur2
+	else
+		throughfactor = facteur1
+	end
+	#df = deepcopy(originaldf)
+	df_f1_0 = subset(df, acrossfactor => x-> x .== 0)
 	df_f1_0.R = ordinalrank(df_f1_0[! , reponse])
-	df_f1_0_f2_0 = subset(df_f1_0, facteur2 => x -> x .== 0)
+	df_f1_0_f2_0 = subset(df_f1_0, throughfactor => x -> x .== 0)
 	n1 = size(df_f1_0_f2_0)[1]
 	m1 = size(df_f1_0)[1] - n1
-	u00_01 = sum(df_f1_0_f2_0.R) - Integer((n1*(n1-1)/2))
+	u1 = sum(df_f1_0_f2_0.R) - Integer((n1*(n1-1)/2))
 
-	df_f1_1 = subset(df, facteur1 => x-> x .== 1)
+	df_f1_1 = subset(df, acrossfactor => x-> x .== 1)
 	df_f1_1.R = ordinalrank(df_f1_1[! , reponse])
-	df_f1_1_f2_0 = subset(df_f1_1, facteur2 => x -> x .== 0)
+	df_f1_1_f2_0 = subset(df_f1_1, throughfactor => x -> x .== 0)
 	n2 = size(df_f1_1_f2_0)[1]
 	m2 = size(df_f1_1)[1] - n2
-	u10_11 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2-1)/2))
-	println("Comparison across factor ", facteur1)
-	println("n1=", n1, " m1=", m1, " u1=", u00_01, " u2=", u10_11)
-	ANORA2x2(n1, m1, u00_01, n2, m2, u10_11)
-	println("")
-	# Test quand factor2=0 versus quand facteur2=1
-	df_f2_0 = subset(df, facteur2 => x-> x .== 0)
-	df_f2_0.R = ordinalrank(df_f2_0[! , reponse])
-	df_f2_0_f1_1 = subset(df_f2_0, facteur1 => x -> x .== 1)
-	n1 = size(df_f2_0_f1_1)[1]
-	m1 = size(df_f2_0)[1] - n1
-	u00_10 = sum(df_f2_0_f1_1.R) - Integer((n1*(n1-1)/2))
-
-	df_f2_1 = subset(df, facteur2 => x-> x .== 1)
-	df_f2_1.R = ordinalrank(df_f2_1[! , reponse])
-	df_f2_1_f1_0 = subset(df_f2_1, facteur1 => x -> x .== 1)
-	n2 = size(df_f2_1_f1_0)[1]
-	m2 = size(df_f2_1)[1] - n2
-	u01_11 = sum(df_f2_1_f1_0.R) - Integer((n2*(n2-1)/2))
-	println("Comparison across factor ", facteur2)
-	println("n1=", n1, " m1=", m1, " u1=", u00_10, " u2=", u01_11)
-	ANORA2x2(n1, m1, u00_10, n2, m2, u01_11)
+	u2 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2-1)/2))
+	return (;n1, m1, u1,  n2, m2, u2)
 end
 
-function ANORA2x2(n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
-	willy1 = wilcoxon(n1, m1)
-	parametres1 = likelihoodestimate(willy1, u1)
+function calculANORA2x2(rankinf::NamedTuple) #n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
+	willy1 = wilcoxon(rankinf.n1, rankinf.m1)
+	parametres1 = likelihoodestimate(willy1, rankinf.u1)
 	swilly1 = shiftedwilcoxon(willy1, parametres1)
-	like1 = pdf(swilly1, u1)
-	willy2 = wilcoxon(n2, m2)
-	parametres2 = likelihoodestimate(willy2, u2)
+	like1 = pdf(swilly1, rankinf.u1)
+	willy2 = wilcoxon(n2, rankinf.m2)
+	parametres2 = likelihoodestimate(willy2, rankinf.u2)
 	swilly2 = shiftedwilcoxon(willy2, parametres2)
-	like2 = pdf(swilly2, u2)
-	parametresc = likelihoodestimate(willy1, u1, willy2, u2)
-	#swilly1c = shiftedwilcoxon(willy1, parametresc)
-	#like1c = pdf(swilly1c, u1)
-	#swilly2c = shiftedwilcoxon(willy2, parametresc)
-	#like2c = pdf(swilly2c, u2)
-	loglikeli, probloglikeli = ANORA2x2tables(n1, m1, n2, m2, like1, like2, parametresc)
+	like2 = pdf(swilly2, rankinf.u2)
+	parametresc = likelihoodestimate(willy1, rankinf.u1, willy2, rankinf.u2)
+	loglikeli, probloglikeli = analyseANORA2x2(rankinf.n1, rankinf.m1, rankinf.n2, rankinf.m2, like1, like2, parametresc)
 	minuslogratio = loglikeli[u2+1, u1+1]
 	p_value = 0.0
-	for x1 in 0:(n1*m1)
-		for x2 in 0:(n2*m2)
+	for x1 in 0:(rankinf.n1*rankinf.m1)
+		for x2 in 0:(rankinf.n2*rankinf.m2)
 			if loglikeli[x2+1, x1+1] <= minuslogratio
 				p_value += probloglikeli[x2+1, x1+1]
 			end
 		end
 	end
+	return (;parametres1, parametres2, parametresc, minuslogratio)
+end
 
+function presentANORA2x2(rankanalysis::NamedTuple)
 	ANORA = zeros(Float64, 3,5)
 	ANORA[1,1] = u1
 	ANORA[1,2] = parametres1[1]
 	ANORA[1,3] = parametres1[2]
-	ANORA[1,4] = like1
+	ANORA[1,4] = like1 # est-ce qu'on ne devrait pas pendre le ratio de la probabilité de U1 sous une wilcoxon divisé par la probabilité sous une shiftée?
 	ANORA[1,5] = twosidedwilcoxon(willy1, u1)
 	ANORA[2,1] = u2
 	ANORA[2,2] = parametres2[1]
@@ -828,9 +832,10 @@ function ANORA2x2(n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
     	row_labels = ["Factor 1", "Factor 2", "Combined"],
     	title = "2x2 Interaction ANalysis Of RAnks",
     )
+	print("\n")
 end
 
-function ANORA2x2tables(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, like2::Float64, parametresc::Vector{Float64})
+function analyseANORA2x2(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, like2::Float64, parametresc::Vector{Float64})
 	loglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
 	probloglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
 	willy1 = wilcoxon(n1, m1)

@@ -18,7 +18,9 @@
 \graphicspath{ {./images/} }
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
-%\usepackage{pgfplots}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
 \usepackage{url}
 \usepackage{csquotes}
 %\usepackage{unicode-math}
@@ -51,7 +53,7 @@ We propose a method, based on ranks to perform hypothesis testing of factorial m
 
 \pagenumbering{arabic}
 
-\section{Introduction}
+\section{Introduction}\label{sect.intro}
 ANalysis Of VAriance (ANOVA) is arguably one of the greatest ahivement in the theory of statistics. Experiments with one or more factors are common practices in applied sciences. If 
 someone want to verify if these factors have a significative effect on the observations, ANOVA provides a simple and elegant way to do so. 
 The theory is well developed and the method is widely used in practice. The model underlying the theory is linear and a statistical test of hypothesis is done on the 
@@ -342,7 +344,7 @@ P_{\hat{\lambda}(u)} \left( u \right)= \frac{w_{n,m}(u) {(1 - \hat{\lambda}(u))}
 Equation~\ref{eq.estimlambda} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
 \subsection{Asymptotic approximation}
-It is well known that as \(n\) and \(m\) are large, the distribution of \( (U-\mu_{nm}) /\sigma_{nm}\), is approximately equal to 
+As mentioned in Section~\ref{sect.intro}, when \(n\) and \(m\) are large, the distribution of \( (U-\mu_{nm}) /\sigma_{nm}\), is approximately equal to 
 a normal distribution with mean 0 and unit variance. It is therefore possible to approximate the value of the normalizing 
 constant by the Laplace transform of a normal distribution. Namely, setting \(U \approx \mu_{nm} + \sigma_{nm}Z  \), where \(Z\) has 
 a \(N(0,1)\) distribution, we have:
@@ -489,6 +491,29 @@ As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelih
 The first noticeable thing in Table~\ref{tbl.lambdahat} is that the asymptotic approximate estimator are getting farther away from the exact values 
 as \(u\) gets close to 0 or \(nm\).
 
+Although our main concern in this paper is to address the \(I \times J \) factorial experiment, we can already use the model presented so far to design a 
+statistical test of hypothesis for two populations similar to the standard Mann-Whitey-Wilcoxom sum of ranks. If the null hypothesis \(\mathcal{H}_0\) 
+is the Mann-Whitney \(U\) staistics has a Wilcoxon distribution, while the alternative \(\mathcal{H}_A\) is the it has a shifted Wilcoxon distribution, 
+we can define the maximum likelihood ratio test. We can compute the probability of \(U\) under a Wilcoxon distribution, divided by the 
+probability under a shifted Wilcoxon, where the shift parameter is the maximum likelihood estimator. Under \(\mathcal{H}_0\), this ratio should be close to 1 
+while under \(\mathcal{H}_A\) it should be much less. To stadardize with the test presented below, we will instead use the negative value of the logaritm of 
+the likelihood ratio:
+\begin{equation}
+%\begin{aligned}
+\mathcal{L} = -\log \left( \frac{P_{0,0}(u)}{P_{\hat{\lambda},\hat{\eta}}(u)} \right) %\\
+%= & \, u\log(1-\hat{\lambda}(u)) + (nm-u) \log(1-\hat{\eta}(u)) -\log(K(\hat{\lambda}(u))) -\log(K(\hat{\eta}(u))) \\
+= 
+\begin{cases}
+ u\log(1-\hat{\lambda}(u)) - \log(K(\hat{\lambda}(u))) & \text{if \(u < nm/2\) }\\
+ (nm-u) \log(1-\hat{\eta}(u)) -\log(K(\hat{\eta}(u))) & \text{otherwise}
+\end{cases}
+%\end{aligned}
+\label{eq.likelihoodwilcoxon}
+\end{equation}
+The test would then reject \(\mathcal{H}_0\) should \(| \mathcal{L} | \) be large. But, looking at equation~\ref{eq.likelihoodwilcoxon}, one can easily see 
+that is is, up to a monotonic transformation, the same test as a standard Wilcoxon or Mann-Whitney two-sided test. Our model of the statistic \(U\) is 
+therefore coherent with standard rank sum analysis.
+
 \section{Fitting the model with distributions simulations}\label{sect.simulations}
 The models presented above has been, so far, assumed to be representative of real situations. If we take a ``pre ranking'' approach, we may ask ourselves what 
 are the distribution functions that would lead to a distribution of ranks that is well approximated by the shifted Wilcoxon distributions.
@@ -594,6 +619,7 @@ Before dealing with the general case of \(I \times J\) experiments, we will firs
 We will then generalize to a \(2 \times J\) before dealing with the general two-factors case.
 
 \subsection{The \(2 \times 2\) experiment}\label{sect.2x2}
+
 In the \(2 \times 2 \) experiment, the null hypothesis of no significant interaction boils down to:
 \[
 X_{ijk}=\mu+\tau_i+\beta_j + \epsilon_{ijk}
@@ -611,6 +637,122 @@ yield the same distribution of ranks. This opens the door for a maximum likeliho
 the alternative hypothesis \(\mathcal{H}_A \) being that the \(\lambda \) (or \(\eta \)) parameter is different in both cases. 
 The maximum likelihood ratio test is a very standard way of building tests of hypothesis.  
 We will do the same with our statistical modeling of the ranks. 
+
+Using the model presented in the previous sections, we propose to compute two Mann-Whitney statistics seperately (\(U_1\) and \(U_2\)) and compare them 
+using a test of hypothesis on the value of \([\lambda, \eta]\).
+
+As can be seen in Figure~\ref{fig.2x2}, there are two ways to compute statistics \(U_1\) and \(U_2\), either ``across factor I'' or ``across factor J''. 
+In the first case we fix the value of \(J\) and we compare the two populations having the same value \(j\). The Mann-Whitney statistic 
+is then computed ``across'' factor I. Firstly, using the \(n_{11}\) observations where \(I=1, J=1\) against the \(n_{21}\) observations where \(I=2, J=1\) to compute 
+\(\lambda\) and \(\eta\). Then, using the \(n_{12}\) observations where \(I=1, J=2\) against the \(n_{22}\) observations where \(I=2, J=2\) to compute 
+alternate values for \(\lambda\) and \(\eta\) to be tested against the first one. In this case the statistics and parameters are computed while fixing factor 
+\(J\), across the values of factor \(I\). 
+
+The second possiblility is to go across the factor \(J\) while fixing factor \(I\).
+
+\begin{figure}[!ht]
+\centering
+    \begin{tikzpicture}[scale=1.0, transform shape]
+        \coordinate (p00) at (0.0,0.0);
+        \coordinate (p10) at (4.0,0.0);
+        \coordinate (p11) at (4.0,4.0);
+        \coordinate (p01) at (0.0,4.0);
+        \draw[line width=0.3mm] (p00) -- (p10);
+        \draw[line width=0.3mm] (p10) -- (p11);
+        \draw[line width=0.3mm] (p11) -- (p01);
+        \draw[line width=0.3mm] (p01) -- (p00);
+        \coordinate (p00) at (0.0,2.0);
+        \coordinate (p10) at (4.0,2.0);
+        \coordinate (p11) at (2.0,0.0);
+        \coordinate (p01) at (2.0,4.0);
+        \draw[line width=0.1mm] (p00) -- (p10);
+        \draw[line width=0.1mm] (p11) -- (p01);
+        \coordinate (p00) at (1.0,3.8);
+        \coordinate (p10) at (1.0,-0.4);
+        \coordinate (p11) at (3.0,3.8);
+        \coordinate (p01) at (3.0,-0.4);
+        \draw[->, dashed, line width=0.2mm] (p00) -- (p10);
+        \draw[->, dashed, line width=0.2mm] (p11) -- (p01);
+        \coordinate (pt1) at (1.0,3.0);
+        \draw (pt1) node {\(n_1=n_{11}\)};
+        \coordinate (pt1) at (1.0,1.0);
+        \draw (pt1) node {\(m_1=n_{21}\)};
+        \coordinate (pt1) at (3.0,3.0);
+        \draw (pt1) node {\(n_2=n_{12}\)};
+        \coordinate (pt1) at (3.0,1.0);
+        \draw (pt1) node {\(m_2=n_{22}\)};
+        \coordinate (pt1) at (1.0,-0.8);
+        \draw (pt1) node {\(U_1\)};
+        \coordinate (pt1) at (3.0,-0.8);
+        \draw (pt1) node {\(U_2\)};
+        \coordinate (pt1) at (2.0,5.0);
+        \draw (pt1) node {Factor J};
+        \coordinate (pt1) at (-0.5,2.0);
+        \draw (pt1) node[left] {Factor I};
+        \coordinate (pt1) at (-0.3,3.0);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (-0.3,1.0);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (1.0,4.6);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (3.0,4.6);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (2.0,6.0);
+        \draw (pt1) node {\underline{Across factor I}};
+        
+        \coordinate (p00) at (5.0,6.0);
+        \coordinate (p10) at (5.0,-1.0);
+        \draw[dashed, line width=0.4mm] (p00) -- (p10);
+
+        \coordinate (p00) at (8.0,0);
+        \coordinate (p10) at (12.0,0.0);
+        \coordinate (p11) at (12.0,4.0);
+        \coordinate (p01) at (8.0,4.0);
+        \draw[line width=0.3mm] (p00) -- (p10);
+        \draw[line width=0.3mm] (p10) -- (p11);
+        \draw[line width=0.3mm] (p11) -- (p01);
+        \draw[line width=0.3mm] (p01) -- (p00);
+        \coordinate (p00) at (8.0,2.0);
+        \coordinate (p10) at (12.0,2.0);
+        \coordinate (p11) at (10.0,0.0);
+        \coordinate (p01) at (10.0,4.0);
+        \draw[line width=0.1mm] (p00) -- (p10);
+        \draw[line width=0.1mm] (p11) -- (p01);
+        \coordinate (p00) at (8.2,1.2);
+        \coordinate (p10) at (12.4,1.2);
+        \coordinate (p11) at (8.2,3.2);
+        \coordinate (p01) at (12.4,3.2);
+        \draw[->, dashed, line width=0.2mm] (p00) -- (p10);
+        \draw[->, dashed, line width=0.2mm] (p11) -- (p01);
+        \coordinate (pt1) at (9.0,2.8);
+        \draw (pt1) node {\(n_1=n_{11}\)};
+        \coordinate (pt1) at (9.0,0.8);
+        \draw (pt1) node {\(n_2=n_{21}\)};
+        \coordinate (pt1) at (11.0,2.8);
+        \draw (pt1) node {\(m_1=n_{12}\)};
+        \coordinate (pt1) at (11.0,0.8);
+        \draw (pt1) node {\(m_2=n_{22}\)};
+        \coordinate (pt1) at (12.8,3.2);
+        \draw (pt1) node {\(U_1\)};
+        \coordinate (pt1) at (12.8,1.2);
+        \draw (pt1) node {\(U_2\)};
+        \coordinate (pt1) at (10.0,5.0);
+        \draw (pt1) node {Factor J};
+        \coordinate (pt1) at (7.5,2.0);
+        \draw (pt1) node[left] {Factor I};
+        \coordinate (pt1) at (7.7,3.0);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (7.7,1.0);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (9.0,4.6);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (11.0,4.6);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (10.0,6.0);
+        \draw (pt1) node {\underline{Across factor J}};
+    \end{tikzpicture}
+\caption{Two ways of comparing ranks in a \(2 \times 2\) experiment}\label{fig.2x2}
+\end{figure}
 
 Say we ranks observations of population \((1,1)\) and \((1,2)\). We have 
 \(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(U_1=u_1\). Similarly, we rank observations of the groups 
@@ -693,8 +835,8 @@ adopt this procedure:
 \begin{equation}
     %\begin{aligned}
     \mathcal{L}(u_1,u_2) = -\log ( L ) = \, %&
-    \log (P_{\lambda_1 \, \eta_1}(u_1)) + \log(P_{\lambda_2 \, \eta_2}(u_2)) %\\ &
-    -  \log(P_{\lambda \, \eta}(u_1)) \log( P_{\lambda \, \eta}(u_2))
+    \log (P_{\hat{\lambda}_1 \, \hat{\eta}_1}(u_1)) + \log(P_{\hat{\lambda}_2 \, \hat{\eta}_2}(u_2)) %\\ &
+    -  \log(P_{\hat{\lambda} \, \hat{\eta} }(u_1)) - \log( P_{\hat{\lambda} \, \hat{\eta} }(u_2))
         %  \, u_1 \log \left( \frac{1-\hat{\lambda}_1}{1-\hat{\lambda}} \right) +
         % u_2\log \left( \frac{1-\hat{\lambda}_2}{1-\hat{\lambda}} \right) \\
         %  + & (n_1m_1-u_1) \left( \frac{1-\hat{\eta}_1}{1-\hat{\eta}} \right) + 
