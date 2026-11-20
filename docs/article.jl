@@ -1,7 +1,12 @@
 using AltRanks
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables, Revise
-using DataFrames, GLM, StatsBase
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, StatsBase, Documenter, PrettyTables, Revise, DataFrames, GLM, StatsBase
+
+n = [3,4,3]
+r = [15, 32, 8]
+KWrecur(r,n)
+r = [10, 26, 19]
+KruskalWallis3(n)
 
 n = 6
 m = 7
@@ -379,18 +384,27 @@ plscatterot!(lambdas, d2logPs, label="d2log(Pλ(k)))")
 scatter(lambdas, delta2logPs, label="Δ2log(Pλ(k)))")
 
 
-dataA1 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = [28,25,27,36,32,32,18,19,23,31,30,29])
-dataB1 = DataFrame(F1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], F2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
+dataA1 = DataFrame(A = ["low","low","low","high","high","high","low","low","low","high","high","high"], 
+    B =["low","low","low","low","low","low","high","high","high","high","high","high"], 
+    C = [28,25,27,36,32,32,18,19,23,31,30,29])
+ANORA2x2(dataA1, @formula(C ~ A + B + A*B), :latex)
+ols_interA = lm(@formula(C ~ A + B + A*B), dataA1)
+
+dataB1 = DataFrame(F1 = ["A-","A-","A-","A-","A+","A+","A+","A+","A-","A-","A-","A-","A+","A+","A+","A+"], 
+    F2 = ["B-","B-","B-","B-","B-","B-","B-","B-","B+","B+","B+","B+","B+","B+","B+","B+"], 
     Y = [18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9])
+ANORA2x2(dataB1, @formula(Y ~ F1 + F2 + F1*F2), :latex)
 
 dataA2 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], C = ordinalrank([28,25,27,36,32,32,18,19,23,31,30,29]))
 dataB2 = DataFrame(A = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], B = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1], 
     C = ordinalrank([18.2,18.9,12.9,14.4,27.2,24.0,22.4,22.5,15.9,14.5,15.1,14.2,41.0,43.9,36.3,39.9]))
 ols_interA = lm(@formula(C ~ A + B + A*B), dataA1)
+
 ols_nointerA = lm(@formula(C ~ A + B), dataA1)
 ftest(ols_interA.model, ols_nointerA.model)
-ols_interB = lm(@formula(C ~ A + B + A*B), dataB1)
-ols_nointerB = lm(@formula(C ~ A + B), dataB1)
+ols_interB = lm(@formula(Y ~ F1 + F1 + F1*F2), dataB1)
+
+ols_nointerB = lm(@formula(Y ~ F1 + F2), dataB1)
 ftest(ols_interB.model, ols_nointerB.model)
 
 dataA3 = DataFrame(A = [0,0,0,1,1,1,0,0,0,1,1,1], B =[0,0,0,0,0,0,1,1,1,1,1,1], 

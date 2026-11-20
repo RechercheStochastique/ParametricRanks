@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  5 NOV 2026 12:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  12 NOV 2026 16:33
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -707,154 +707,161 @@ Package pdftex.def Info: ./images/histogram_Normal0.0_vs_Normal-1.5_unbiaised.pn
  [12 <./images/histogram_Normal0.0_vs_Normal0.0.png> <./images/histogram_Normal0.0_vs_Normal-0.5.png> <./images/histogram_Normal0.0_vs_Normal-1.0.png> <./images/histogram_Normal0.0_vs_Normal-1.5.png>] [13 <./images/histogram_Normal0.0_vs_Normal0.0_unbiaised.png> <./images/histogram_Normal0.0_vs_Normal-0.5_unbiaised.png> <./images/histogram_Normal0.0_vs_Normal-1.0_unbiaised.png> <./images/histogram_Normal0.0_vs_Normal-1.5_unbiaised.png>]
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
 (Font)              scaled to size 14.4pt on input line 621.
- [14] [15] [16] [17] [18]
-<./images/histogram_Logist0.0_vs_Logist0.0.png, id=95, 602.25pt x 401.5pt>
+ [14] [15] [16]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[17] [18] [19]
+<./images/histogram_Logist0.0_vs_Logist0.0.png, id=99, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist0.0.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist0.0.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist0.0.png  used on input line 1027.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist0.0.png  used on input line 1084.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-0.5.png, id=96, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-0.5.png, id=100, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-0.5.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-0.5.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-0.5.png  used on input line 1032.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-0.5.png  used on input line 1089.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-1.0.png, id=97, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-1.0.png, id=101, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-1.0.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-1.0.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.0.png  used on input line 1037.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.0.png  used on input line 1094.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-1.5.png, id=98, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-1.5.png, id=102, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-1.5.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-1.5.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.5.png  used on input line 1042.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.5.png  used on input line 1099.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
- [19]
-<./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png, id=105, 602.25pt x 401.5pt>
+ [20]
+<./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png, id=108, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png  used on input line 1052.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png  used on input line 1109.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png, id=106, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png, id=109, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png  used on input line 1057.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png  used on input line 1114.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png, id=107, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png, id=110, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png  used on input line 1062.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png  used on input line 1119.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png, id=108, 602.25pt x 401.5pt>
+<./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png, id=111, 602.25pt x 401.5pt>
 File: ./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png  used on input line 1067.
+Package pdftex.def Info: ./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png  used on input line 1124.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel0.0.png, id=109, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel0.0.png, id=112, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel0.0.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel0.0.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel0.0.png  used on input line 1078.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel0.0.png  used on input line 1135.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png, id=110, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png, id=113, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png  used on input line 1083.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png  used on input line 1140.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png, id=111, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png, id=114, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png  used on input line 1088.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png  used on input line 1145.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png, id=112, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png, id=115, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png  used on input line 1093.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png  used on input line 1150.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
- [20 <./images/histogram_Logist0.0_vs_Logist0.0.png> <./images/histogram_Logist0.0_vs_Logist-0.5.png> <./images/histogram_Logist0.0_vs_Logist-1.0.png> <./images/histogram_Logist0.0_vs_Logist-1.5.png> <./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png>]
-<./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png, id=116, 602.25pt x 401.5pt>
+ [21 <./images/histogram_Logist0.0_vs_Logist0.0.png> <./images/histogram_Logist0.0_vs_Logist-0.5.png> <./images/histogram_Logist0.0_vs_Logist-1.0.png> <./images/histogram_Logist0.0_vs_Logist-1.5.png> <./images/histogram_Logist0.0_vs_Logist0.0_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-0.5_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-1.0_unbiaised.png> <./images/histogram_Logist0.0_vs_Logist-1.5_unbiaised.png>]
+<./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png, id=119, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png  used on input line 1104.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png  used on input line 1161.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png, id=117, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png, id=120, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png  used on input line 1109.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png  used on input line 1166.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png, id=118, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png, id=121, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png  used on input line 1114.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png  used on input line 1171.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png, id=119, 602.25pt x 401.5pt>
+<./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png, id=122, 602.25pt x 401.5pt>
 File: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png  used on input line 1119.
+Package pdftex.def Info: ./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png  used on input line 1176.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
- [21 <./images/histogram_Gumbel0.0_vs_Gumbel0.0.png> <./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png>]
-<./images/histogram_Cauchy0.0_vs_Cauchy0.0.png, id=123, 602.25pt x 401.5pt>
+ [22 <./images/histogram_Gumbel0.0_vs_Gumbel0.0.png> <./images/histogram_Gumbel0.0_vs_Gumbel-0.5.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.0.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.5.png>]
+<./images/histogram_Cauchy0.0_vs_Cauchy0.0.png, id=126, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy0.0.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy0.0.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy0.0.png  used on input line 1129.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy0.0.png  used on input line 1186.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png, id=124, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png, id=127, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png  used on input line 1134.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png  used on input line 1191.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png, id=125, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png, id=128, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png  used on input line 1139.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png  used on input line 1196.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png, id=126, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png, id=129, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png  used on input line 1144.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png  used on input line 1201.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
- [22 <./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png>]
-<./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png, id=130, 602.25pt x 401.5pt>
+ [23 <./images/histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png> <./images/histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png>]
+<./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png, id=133, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png  used on input line 1155.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png  used on input line 1212.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png, id=131, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png, id=134, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png  used on input line 1160.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png  used on input line 1217.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png, id=132, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png, id=135, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png  used on input line 1165.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png  used on input line 1222.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
-<./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png, id=133, 602.25pt x 401.5pt>
+<./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png, id=136, 602.25pt x 401.5pt>
 File: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png Graphic file (type png)
 <use ./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png>
-Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png  used on input line 1170.
+Package pdftex.def Info: ./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png  used on input line 1227.
 (pdftex.def)             Requested size: 185.83154pt x 123.88782pt.
- (AltRanks.bbl [23 <./images/histogram_Cauchy0.0_vs_Cauchy0.0.png> <./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png> <./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png>]
+ (AltRanks.bbl [24 <./images/histogram_Cauchy0.0_vs_Cauchy0.0.png> <./images/histogram_Cauchy0.0_vs_Cauchy-0.5.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.0.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.5.png> <./images/histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png> <./images/histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 28--31
 []\OT1/cmr/m/n/10.95 D. Gagnon.  Para-met-ric rank test-ing, 2016.  URL: $\OT1/cmtt/m/n/10.95 https : / / github . com /
  []
 
-) [24] (AltRanks.aux)
+) [25] (AltRanks.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 27887 strings out of 467691
- 711594 string characters out of 5414987
+ 27891 strings out of 467691
+ 711673 string characters out of 5414987
  1217374 words of memory out of 5000000
- 56457 multiletter control sequences out of 15000+600000
+ 56461 multiletter control sequences out of 15000+600000
  647805 words of font info for 118 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  99i,12n,118p,793b,717s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\denys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/dutchcal/DutchCalReg.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/denys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on AltRanks.pdf (24 pages, 902549 bytes).
+Output written on AltRanks.pdf (25 pages, 908306 bytes).
 PDF statistics:
- 236 PDF objects out of 1000 (max. 8388607)
+ 240 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  208 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -908,7 +908,7 @@ We now compare the use of the test a presented in Section~\ref{sect.2x2} on two 
 and the second one is from~\cite{borkowski}.
 
 The data of example 1 is presented in Table~\ref{tabl.mongomrery}. 
-\begin{table}
+\begin{table}[!h]
     \centering
     \begin{tabular}{lccc}
         \toprule \\
@@ -923,20 +923,77 @@ The data of example 1 is presented in Table~\ref{tabl.mongomrery}.
     \caption{Data set from Mongomery~\cite{montgomery}, page 181}\label{tabl.mongomrery}
 \end{table} 
 
-The second data set is presented in table~\ref{tabl.borkowski}.
-\begin{table}
+The second data set is presented in table~\ref{tabl.borkowski}. This is a good example of an extreme case where ranking shows too much robustness, 
+to the point of hiding the obvious. The impact of teatment A+ compared to A- on the first factor is obvious. However, the impact when treanment B+ 
+is applied is far more important than when B- is applied. But from a ranking point of view, the stretch is the same.
+\begin{table}[!h]
     \centering
-    \begin{tabular}{lccccc}
+    \begin{tabular}{ccccccc}
         \toprule \\
-        Treatment & \multicolumn{3}{c}{Replicate} \\
-        Combinaison & I & II & III \\
-        A minus, B minus & 18.2 & 18.9 & 12.9 & 14.4 \\
-        A plus, B minus & 27.2 & 24.0 & 22.4 & 22.5 \\
-        A minus, B plus & 15.9 & 14.5 & 15.1 & 14.2 \\
-        A plus, B plus & 41.0 & 43.9 & 36.3 & 39.9 \\
+        \multicolumn{2}{c}{Treatment} & \multicolumn{3}{c}{Replicate} \\
+        F1 & F2 & I & II & III \\
+        A- & B- & 18.2 & 18.9 & 12.9 & 14.4 \\
+        A+ & B- & 27.2 & 24.0 & 22.4 & 22.5 \\
+        A- & B+ & 15.9 & 14.5 & 15.1 & 14.2 \\
+        A+ & B+ & 41.0 & 43.9 & 36.3 & 39.9 \\
         \bottomrule
     \end{tabular}
     \caption{Data set from Borkowski~\cite{borkowski}, page 40}\label{tabl.borkowski}
+\end{table} 
+
+When looking at ranks across factor F2 we see no diffrence on the rank behaviour.
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{|r|r|r|r|r|r|}
+    \multicolumn{6}{@{}c@{}}{\textbf{{2x2 ANORA, Response=Y, Fixed factor=F1, Across factor=F2}}} \\
+    \hline
+    & \textbf{U} & \textbf{lambda} & \textbf{eta} & \textbf{-log(L)} & \textbf{p-value} \\
+    \hline
+    \textbf{F1 = 0} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{F1 = 1} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{Combined} & 0.0 & 1.0 & 0.0 & 2.38108e-7 & 1.0 \\
+    \hline
+    \end{tabular}
+    \caption{ANORA of Borkowski data across factor F2}\label{tabl.ANORAborkowskiF2}
+\end{table} 
+
+
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{|r|r|r|r|r|r|}
+    \multicolumn{6}{@{}c@{}}{\textbf{{2x2 ANORA, Response=Y, Fixed factor=F2, Across factor=F1}}} \\
+    \hline
+    & \textbf{U} & \textbf{lambda} & \textbf{eta} & \textbf{-log(L)} & \textbf{p-value} \\
+    \hline
+    \textbf{F2 = 0} & 9.0 & 0.0 & 0.0804577 & 2.26078 & 0.785714 \\
+    \textbf{F2 = 1} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{Combined} & 0.0 & 0.272631 & 0.0 & 3.22503 & 0.148564 \\
+    \hline
+    \end{tabular}
+    \caption{ANORA of Borkowski data across factor F1}\label{tabl.ANORAborkowskiF1}
+\end{table} 
+
+The standard ANOVA provides the following results:
+\begin{table}
+    \centering
+    \begin{tabular}{lr}
+    \toprule
+                & \multicolumn{1}{c}{Y} \\ 
+    \midrule
+    (Intercept)    &             16.100*** \\ 
+                &               (1.222) \\ 
+    F1             &              7.925*** \\ 
+                &               (1.729) \\ 
+    F2             &                -1.175 \\ 
+                &               (1.729) \\ 
+    F1 $\times$ F2 &             17.425*** \\ 
+                &               (2.445) \\ 
+    \midrule
+    $N$            &                    16 \\ 
+    $R^2$          &                 0.958 \\ 
+    \bottomrule
+    \end{tabular}
+    \caption{ANOVA of Borkowski data}\label{tabl.ANOVAborkowski}
 \end{table} 
 
 \subsection{The \(2 \times J\) experiment}\label{sect.2xJ}

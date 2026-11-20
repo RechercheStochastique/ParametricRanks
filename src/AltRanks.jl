@@ -512,6 +512,130 @@ function Distributions.cf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)::Comp
 	return charact
 end
 
+function KWValid(r::Vector{Int64}, n::Vector{Int64})::Bool
+	K = size(r)[1]
+	if K != size(n)[1] return false end
+	if sum(n .>= 0) != K return false end
+	if sum(r .>= 0) != K return false end
+	N = sum(n)
+	R = sum(r)
+	if R != Int64(N*(N+1)/2) return false end
+	return true
+end
+
+#=
+function multinomial(n::Vector{Int64})
+	K = size(n)[1]
+	if K == 2 return binomial(n[1]+n[2], n[1]) end
+	if k == 3 return multinomial(n[1], n[2], n[3]) end
+	if k == 4 return multinomial(n[1], n[2], n[3], n[4]) end
+	if k == 5 return multinomial(n[1], n[2], n[3], n[4], n[5]) end
+	if k == 6 return multinomial(n[1], n[2], n[3], n[4], n[5], n[6]) end
+	return -1
+end
+=#
+
+export KruskalWallis3
+function KruskalWallis3(n::Vector{Int64})
+	grandtotal = 0
+	K = size(n)[1]
+	if K != 3 return nothing end
+	if sum(n .>= 0) != K return nothing end
+	N = sum(n)
+	min1 = Integer(n[1]*(n[1]+1)/2)
+	max1 = Integer(n[1]*(N-((n[1]-1)/2)))
+	min2 = Integer(n[2]*(n[2]+1)/2)
+	max2 = Integer(n[2]*(N-((n[2]-1)/2)))
+	min3 = Integer(n[3]*(n[3]+1)/2)
+	max3 = Integer(n[3]*(N-((n[3]-1)/2)))
+	Wmax = Int64(N*(N+1)/2)
+	r = zeros(Int64, K)
+	W = zeros(Float64, max1-min1+1, max2-min2+1) #, max3-min3+1)
+	overdenom = 1.0 / Float64(multinomial(n[1], n[2], n[3]))
+	compte = 0
+	for r[1] in min1:max1
+		remain1 = min(Wmax - r[1], max2 )
+		for r[2] in min2:remain1
+			r[3] = Wmax - r[1] - r[2]
+			if ((r[3] >= min3) && (r[3] <= max3))
+				total = KWrecur(copy(r), copy(n))
+				println("r[1]=", r[1], " r[2]=", r[2], " r[3]=", r[3], " total=", total)
+				grandtotal += total
+				#println(" total=", total, " Grand total=", grandtotal)
+				#prob = Float64(total) * overdenom
+				#W[r[1]-min1+1, r[2]-min2+1, r[3]-min3+1] = prob
+				#W[r[1]-min1+1, r[2]-min2+1, r[3]-min3+1] = Float64(total)
+				W[r[1]-min1+1, r[2]-min2+1] = Float64(total)
+				compte += 1
+			end
+			if compte == 100
+				GC.gc(true)
+				compte = 0
+			end
+		end
+	end
+	println("multinomial(n[1], n[2], n[3])=", multinomial(n[1], n[2], n[3]), " vs computed=", grandtotal)
+	println("number of non nul elements of W=", sum(W .!= 0))
+	return W
+end
+
+export KWrecur
+"""
+	function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64
+"""
+function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la fonction pdf
+	if prod(r .* n) == 0
+		println(stderr, "no nul values are allowed in r or n !")
+		return 0
+	end
+	K = size(n)[1]
+	N = sum(n)
+	if sum(r) != Integer(N*(N+1)/2)
+		println(stderr, "the sum of r is not equal to N(N+1)/2 !")
+		return 0
+	end
+	total = Int64(0)
+	if K == 2 # c'est une Wilcoxon dans ce cas
+		n1 = n[1]
+		m1 = n[2]
+		u1 = r[1] - Integer(n1*(n1+1)/2) 
+		total += wilcoxrecur(n1, m1, u1)
+	else
+		for i in 1:K
+			ra = r[i]
+			na = n[i]
+			r[i] =  r[i] - N
+			n[i] = n[i] - 1
+			if ((r[i] > 0) && (n[i] > 0))
+				r2 = copy(r) 
+				n2 = copy(n)
+				total += KWrecur(r2, n2)
+				r2 = nothing
+				n2 = nothing
+			else
+				if ((r[i] == 0) && (n[i] == 0)) # il faut reduire la taille des vecteur
+					r2 = zeros(Int64, K-1)
+					n2 = zeros(Int64, K-1)
+					l = 1
+					for j in 1:K
+						if j != i
+							r2[l] = r[j]
+							n2[l] = n[j]
+							l += 1
+						end
+					end
+					total += KWrecur(r2, n2)
+					r2 = nothing
+					n2 = nothing
+				end
+			end
+			r[i] = ra
+			n[i] = na 
+		end
+	end
+	return total
+end
+
 function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
 	swil = shiftedwilcoxon(wil, param)
 	return(Distributions.pdf(swil, k))
@@ -748,89 +872,88 @@ julia> df = DataFrame(F1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1], F2 = [0,0,0,0,0,0,
 ```
 
 """
-function ANORA2x2(df::DataFrame, formule::FormulaTerm)
-	facteur1 = formule.rhs[1].sym
-	facteur2 = formule.rhs[2].sym
-	rankinfo = extractANORA2x2(df, formule, facteur1)
-	rankanalysis = calculANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.u1, rankinfo.n2, rankinfo.m2, rankinfo.u2)
-	presentAnora(rankanalysis)
-	rankinfo = extractANORA2x2(df, formule, facteur2)
-	rankanalysis = calculANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.u1, rankinfo.n2, rankinfo.m2, rankinfo.u2)
-	presentAnora(rankanalysis)
+function ANORA2x2(df::DataFrame, formule::FormulaTerm, outputtype=:text)
+	rankinfo = extractANORA2x2(df, formule.lhs.sym, formule.rhs[1].sym, formule.rhs[2].sym)
+	#println(rankinfo)
+	rankanalysis = calculANORA2x2(rankinfo)
+	#println(rankanalysis)
+	presentANORA2x2(rankinfo, rankanalysis, formule.lhs.sym, formule.rhs[1].sym, formule.rhs[2].sym, outputtype)
+	rankinfo = extractANORA2x2(df, formule.lhs.sym, formule.rhs[2].sym, formule.rhs[1].sym)
+	#println(rankinfo)
+	rankanalysis = calculANORA2x2(rankinfo)
+	#println(rankanalysis)
+	presentANORA2x2(rankinfo, rankanalysis, formule.lhs.sym, formule.rhs[2].sym, formule.rhs[1].sym, outputtype)
 end
 
-function extractANORA2x2(df::DataFrame, formule::FormulaTerm, acrossfactor::Symbol)
-	#formule = @formula(Y ~ F1 + F2 + F1*F2)
-	reponse = formule.lhs.sym
-	facteur1 = formule.rhs[1].sym
-	facteur2 = formule.rhs[2].sym
-	if acrossfactor == facteur1
-		throughfactor = facteur2
-	else
-		throughfactor = facteur1
-	end
-	#df = deepcopy(originaldf)
-	df_f1_0 = subset(df, acrossfactor => x-> x .== 0)
+function extractANORA2x2(originaldf::DataFrame, reponse::Symbol, fixedfactor::Symbol, acrossfactor::Symbol)
+	df = deepcopy(originaldf)
+	acrossvalues = unique(df[!, acrossfactor])
+	fixedvalues = unique(df[!, fixedfactor])
+	df_f1_0 = subset(df, acrossfactor => x-> x .== acrossvalues[1])
+	acrossvalues = unique(df[!, acrossfactor])
 	df_f1_0.R = ordinalrank(df_f1_0[! , reponse])
-	df_f1_0_f2_0 = subset(df_f1_0, throughfactor => x -> x .== 0)
+	df_f1_0_f2_0 = subset(df_f1_0, fixedfactor => x -> x .== fixedvalues[1])
 	n1 = size(df_f1_0_f2_0)[1]
 	m1 = size(df_f1_0)[1] - n1
-	u1 = sum(df_f1_0_f2_0.R) - Integer((n1*(n1-1)/2))
+	u1 = sum(df_f1_0_f2_0.R) - Integer((n1*(n1+1)/2))
 
-	df_f1_1 = subset(df, acrossfactor => x-> x .== 1)
+	df_f1_1 = subset(df, acrossfactor => x-> x .== acrossvalues[2])
 	df_f1_1.R = ordinalrank(df_f1_1[! , reponse])
-	df_f1_1_f2_0 = subset(df_f1_1, throughfactor => x -> x .== 0)
+	df_f1_1_f2_0 = subset(df_f1_1, fixedfactor => x -> x .== fixedvalues[1])
 	n2 = size(df_f1_1_f2_0)[1]
 	m2 = size(df_f1_1)[1] - n2
-	u2 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2-1)/2))
-	return (;n1, m1, u1,  n2, m2, u2)
+	u2 = sum(df_f1_1_f2_0.R) - Integer((n2*(n2+1)/2))
+	return (;n1, m1, u1,  n2, m2, u2, fixedvalues, acrossvalues)
 end
 
-function calculANORA2x2(rankinf::NamedTuple) #n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
-	willy1 = wilcoxon(rankinf.n1, rankinf.m1)
-	parametres1 = likelihoodestimate(willy1, rankinf.u1)
+function calculANORA2x2(rankinfo::NamedTuple)
+	willy1 = wilcoxon(rankinfo.n1, rankinfo.m1)
+	parametres1 = likelihoodestimate(willy1, rankinfo.u1)
 	swilly1 = shiftedwilcoxon(willy1, parametres1)
-	like1 = pdf(swilly1, rankinf.u1)
-	willy2 = wilcoxon(n2, rankinf.m2)
-	parametres2 = likelihoodestimate(willy2, rankinf.u2)
+	like1 = pdf(swilly1, rankinfo.u1)
+	p_value1 = twosidedwilcoxon(willy1, rankinfo.u1)
+	willy2 = wilcoxon(rankinfo.n2, rankinfo.m2)
+	parametres2 = likelihoodestimate(willy2, rankinfo.u2)
 	swilly2 = shiftedwilcoxon(willy2, parametres2)
-	like2 = pdf(swilly2, rankinf.u2)
-	parametresc = likelihoodestimate(willy1, rankinf.u1, willy2, rankinf.u2)
-	loglikeli, probloglikeli = analyseANORA2x2(rankinf.n1, rankinf.m1, rankinf.n2, rankinf.m2, like1, like2, parametresc)
-	minuslogratio = loglikeli[u2+1, u1+1]
-	p_value = 0.0
-	for x1 in 0:(rankinf.n1*rankinf.m1)
-		for x2 in 0:(rankinf.n2*rankinf.m2)
-			if loglikeli[x2+1, x1+1] <= minuslogratio
-				p_value += probloglikeli[x2+1, x1+1]
+	like2 = pdf(swilly2, rankinfo.u2)
+	p_value2 = twosidedwilcoxon(willy2, rankinfo.u2)
+	parametresc = likelihoodestimate(willy1, rankinfo.u1, willy2, rankinfo.u2)
+	loglikeli, probloglikeli = analyseANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.n2, rankinfo.m2, like1, like2, parametresc)
+	minuslogratio = loglikeli[rankinfo.u2+1, rankinfo.u1+1]
+	p_valuec = 0.0
+	for x1 in 0:(rankinfo.n1*rankinfo.m1)
+		for x2 in 0:(rankinfo.n2*rankinfo.m2)
+			if loglikeli[x2+1, x1+1] >= minuslogratio
+				p_valuec += probloglikeli[x2+1, x1+1]
 			end
 		end
 	end
-	return (;parametres1, parametres2, parametresc, minuslogratio)
+	return (;parametres1, like1, p_value1, parametres2, like2, p_value2, parametresc, minuslogratio, p_valuec)
 end
 
-function presentANORA2x2(rankanalysis::NamedTuple)
+function presentANORA2x2(rankinfo::NamedTuple, rankanalysis::NamedTuple, response::Symbol, fixedfactor::Symbol, acrossfactor::Symbol, outputtype=:text)
 	ANORA = zeros(Float64, 3,5)
-	ANORA[1,1] = u1
-	ANORA[1,2] = parametres1[1]
-	ANORA[1,3] = parametres1[2]
-	ANORA[1,4] = like1 # est-ce qu'on ne devrait pas pendre le ratio de la probabilité de U1 sous une wilcoxon divisé par la probabilité sous une shiftée?
-	ANORA[1,5] = twosidedwilcoxon(willy1, u1)
-	ANORA[2,1] = u2
-	ANORA[2,2] = parametres2[1]
-	ANORA[2,3] = parametres2[2]
-	ANORA[2,4] = like2
-	ANORA[2,5] = twosidedwilcoxon(willy2, u2)
-	ANORA[3,2] = parametresc[1]
-	ANORA[3,3] = parametresc[2]
-	#ANORA[3,3] = probloglikeli[u2+1, u1+2] #like1c*like2c
-	ANORA[3,4] = minuslogratio
-	ANORA[3,5] = p_value
+	ANORA[1,1] = rankinfo.u1
+	ANORA[1,2] = rankanalysis.parametres1[1]
+	ANORA[1,3] = rankanalysis.parametres1[2]
+	ANORA[1,4] = -log(rankanalysis.like1)
+	ANORA[1,5] = rankanalysis.p_value1
+	ANORA[2,1] = rankinfo.u2
+	ANORA[2,2] = rankanalysis.parametres2[1]
+	ANORA[2,3] = rankanalysis.parametres2[2]
+	ANORA[2,4] = -log(rankanalysis.like2)
+	ANORA[2,5] = rankanalysis.p_value2
+	ANORA[3,2] = rankanalysis.parametresc[1]
+	ANORA[3,3] = rankanalysis.parametresc[2]
+	ANORA[3,4] = rankanalysis.minuslogratio
+	ANORA[3,5] = rankanalysis.p_valuec
+	titre = "2x2 ANORA, Response=" * string(response) * ", Fixed factor=" * string(fixedfactor) * ", Across factor=" * string(acrossfactor)
 	pretty_table(
 		ANORA;
-		column_labels = ["U", "λ", "η", "log(L)", "p-value"],
-    	row_labels = ["Factor 1", "Factor 2", "Combined"],
-    	title = "2x2 Interaction ANalysis Of RAnks",
+		column_labels = ["U", "λ", "η", "-log(L)", "p-value"],
+    	row_labels = [string(fixedfactor) * " = " * string(rankinfo.fixedvalues[1]), string(fixedfactor) * " = " * string(rankinfo.fixedvalues[2]), "Combined"],
+    	title = titre,
+		backend = outputtype
     )
 	print("\n")
 end
@@ -841,17 +964,18 @@ function analyseANORA2x2(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, lik
 	willy1 = wilcoxon(n1, m1)
 	willy2 = wilcoxon(n2, m2)
 	loglike1_2 = log(like1) + log(like2)
+	swilly1c = shiftedwilcoxon(willy1, parametresc)
+	swilly2c = shiftedwilcoxon(willy2, parametresc)
 	for u1 in 0:(n1*m1)
 		for u2 in 0:(n2*m2)
-			swilly1c = shiftedwilcoxon(willy1, parametresc)
 			like1c = pdf(swilly1c, u1)
-			swilly2c = shiftedwilcoxon(willy2, parametresc)
 			like2c = pdf(swilly2c, u2)
-			minuslogratio = loglike1_2 - (log(like1c)+log(like2c))
+			minuslogratio = loglike1_2 - (log(like1c) + log(like2c))
 			loglikeli[u2+1, u1+1] = minuslogratio
 			probloglikeli[u2+1, u1+1] = like1c * like2c
 		end
 	end
+	#println("somme des prob = ", sum(probloglikeli))
 	return (loglikeli, probloglikeli)
 end
 
