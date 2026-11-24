@@ -7,8 +7,8 @@ using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrin
 using StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
 #=
-function fwilcoxon(n::Int, m::Int)
-	frequencies = fwilcoxon2(n, m)
+function funiMW(n::Int, m::Int)
+	frequencies = funiMW2(n, m)
 	freq_distance = prop(frequencies)
 	w = collect(freq_distance)
 	cdf = zeros(Float64, size(w)[1])
@@ -19,7 +19,7 @@ function fwilcoxon(n::Int, m::Int)
 	return(cdf)
 end
 
-function fwilcoxon2(n::Int, m::Int)
+function funiMW2(n::Int, m::Int)
 	iter_combi = CoolLexCombinations(n+m,n)
 	vect_combi = collect(iter_combi)
 	vect_distance = zeros(Integer, size(vect_combi)[1])
@@ -34,14 +34,14 @@ function fwilcoxon2(n::Int, m::Int)
 end
 =#
 
-function asymptoticK(n::Integer, m::Integer, lambda::Float64)
+function asymptoticuniSMW(n::Integer, m::Integer, lambda::Float64)
 	mu = n*m/2.0
 	sigma2 = n*m*(n+m+1)/12.0
 	K = (1.0 - lambda)^mu * exp((log(1.0-lambda)*sigma2)^2.0)
 	return(K)
 end
 
-function asymptoticcdf(n::Integer, m::Integer)
+function asymptoticuniSMWcdf(n::Integer, m::Integer)
 	moyenne = m*n/2.0
 	ecarttype = sqrt(m*n*(m+n+1)/12.0)
 	normale = Normal(0,1)
@@ -54,8 +54,8 @@ function asymptoticcdf(n::Integer, m::Integer)
 	return mycdf
 end
 
-function wilcoxoncdf(n::Integer, m::Integer)
-	frequences = wilcoxonfreq(n, m)
+function uniMWcdf(n::Integer, m::Integer)
+	frequences = uniMWfreq(n, m)
 	cdf = zeros(Float64, size(frequences)[1])
 	K = 1.0 / Float64(binomial(n+m, n))
 	cdf[1] = frequences[1] * K
@@ -66,26 +66,34 @@ function wilcoxoncdf(n::Integer, m::Integer)
 	return cdf
 end
 
-function wilcoxonfreq(n::Integer, m::Integer)::Vector{Integer}
+function uniMWfreq(n::Integer, m::Integer)::Vector{Integer}
 	max = n*m
 	frequences = zeros(Integer, max+1)
 	if isodd(max) == true
 		for u in 0:Integer((max-1)/2)
-			frequences[u+1] = wilcoxrecur(n, m, u)
+			frequences[u+1] = uniMWrecur(n, m, u)
 			frequences[max-u + 1] = frequences[u+1]
 		end
 	else
 		mid = Integer((max/2)-1)
 		for u in 0:mid
-			frequences[u+1] = wilcoxrecur(n, m, u)
+			frequences[u+1] = uniMWrecur(n, m, u)
 			frequences[max-u + 1] = frequences[u+1]
 		end
-		frequences[mid + 2] = wilcoxrecur(n, m, mid+1)
+		frequences[mid + 2] = uniMWrecur(n, m, mid+1)
 	end
 	return frequences
 end
 
-function wilcoxrecur(n::Integer, m::Integer, U::Integer)::Integer
+function uniMWrecur(n::Integer, m::Integer, U::Integer)::Integer
+	if U < 0 
+		#println(stderr, "U négatif")
+		return 0 
+	end 
+	if U > n*m 
+		#println(stderr, "U > n*m")
+		return 0
+	end
 	if U == 0 || U == 1 || U == (n*m)-1 || U == n*m
 		return 1
 	end
@@ -99,107 +107,107 @@ function wilcoxrecur(n::Integer, m::Integer, U::Integer)::Integer
 		U = (n*m) - U
 	end
 	if U >= n
-		return( wilcoxrecur(n-1, m, U) + wilcoxrecur(n, m-1, U-n) )
+		return( uniMWrecur(n-1, m, U) + uniMWrecur(n, m-1, U-n) )
 	else
-		return( wilcoxrecur(n-1, m, U))
+		return( uniMWrecur(n-1, m, U))
 	end
 end
 
-export wilcoxon
+export uniMW
 """
-	struct wilcoxon(n::Integer, m::Integer) <: DiscreteUnivariateDistribution
+	struct uniMW(n::Integer, m::Integer) <: DiscreteUnivariateDistribution
 
 This is the Wilcoxon-Mann-Whitney distribution. It starts at 0, so it is the Wilcoxon distribution minus n(m+1)/2. It
 inherits all the methods of a DiscreteUnivariateDistribution except for the moment generating function and the characteristic function.
 """
-struct wilcoxon <: DiscreteUnivariateDistribution
+struct uniMW <: DiscreteUnivariateDistribution
 	n::Int
     m::Int
 	cdf::Vector{Float64}
     exact::Bool
-	function wilcoxon(n::Int, m::Int, exact::Bool)
+	function uniMW(n::Int, m::Int, exact::Bool)
 		 if (n < 1 || m < 1)
 			return nothing
 		 end
 		 if exact == true
-			cdf = wilcoxoncdf(n,m) #fwilcoxon(n, m)
+			cdf = uniMWcdf(n,m) #funiMW(n, m)
 		 	new(n, m, cdf, true)
 		 else
-			cdf = asymptoticcdf(n, m)
+			cdf = asymptoticuniSMWcdf(n, m)
 		 	new(n, m, cdf, false)
 		 end
 	end
-	function wilcoxon(n::Int, m::Int)
-		 return wilcoxon(n, m, true)
+	function uniMW(n::Int, m::Int)
+		 return uniMW(n, m, true)
 	end
 end
 
-function prtwilcoxon(io::IO, wil::wilcoxon)
+function prtuniMW(io::IO, wil::uniMW)
 	print(io, "Wilcoxon(n=", wil.n, ", m=", wil.m, ") exact=", wil.exact)
 end
 
-Base.show(io::IO, wil::wilcoxon) = prtwilcoxon(io, wil)
+Base.show(io::IO, wil::uniMW) = prtuniMW(io, wil)
 
-function Statistics.mean(wil::wilcoxon)
+function Statistics.mean(wil::uniMW)
 	return(Float64(wil.n)*Float64(wil.m)/2.0)
 end
 
-function Distributions.var(wil::wilcoxon)
+function Distributions.var(wil::uniMW)
 	x1 = Float64(wil.n)
 	x2 = Float64(wil.m)
 	return x1*x2*(x1 + x2)/12.0
 end
 
-function Distributions.modes(wil::wilcoxon)
+function Distributions.modes(wil::uniMW)
 	m = zeros(Int, 1)
 	m[1] = mode(wil)
 	return m
 end
 
-function Distributions.mode(wil::wilcoxon)
+function Distributions.mode(wil::uniMW)
 	return Int(Statistics.mean(wil))
 end
 
-function Distributions.skewness(wil::wilcoxon)
+function Distributions.skewness(wil::uniMW)
 	return (0.0)
 end
 
-function shiftwil(wil::wilcoxon, param::Vector{Float64})
+function uniSMW(wil::uniMW, param1::Float64, param2::Float64)
 	K = 0.0
-	if param[1] != 0.0 && param[2] != 0.0 
+	if param1 != 0.0 && param2 != 0.0 
 		return nothing, nothing
 	end
-	if param[1] < 0.0  || param[2] < 0.0 
+	if param1 < 0.0  || param2 < 0.0 
 		return nothing, nothing
 	end
-	if param[1] > 1.0  || param[2] > 1.0 
+	if param1 > 1.0  || param1 > 1.0 
 		return nothing, nothing
 	end
 	cswil = zeros(Float64, size(wil.cdf)[1])
-	if param[1] == 0.0 && param[2] == 0.0
+	if param1 == 0.0 && param2 == 0.0
 		copy!(cswil, wil.cdf)
 		K = 1.0
 	else
-		if param[1] == 1.0 # degeneree à 0
+		if param1 == 1.0 # degeneree à 0
 			cswil .= 1.0
 			K = 1.0
 		else
-			if param[2] == 1.0 # degeneree a nm
+			if param2 == 1.0 # degeneree a nm
 				cswil[size(wil.cdf)[1]] = 1.0
 				K = 1.0
 			else
 				swilw = zeros(Float64, size(cswil)[1])
 				max = wil.n * wil.m
 				K = 0.0
-				if param[1] != 0.0
+				if param1 != 0.0
 					for k in minimum(wil):maximum(wil)
-						swilw[k+1] = pdf(wil, k) * ((1.0 - param[1])^k)
+						swilw[k+1] = pdf(wil, k) * ((1.0 - param1)^k)
 						K += swilw[k+1]
 					end
 				end
-				if param[2] != 0.0
+				if param2 != 0.0
 					for k in minimum(wil):maximum(wil)
-						swilw[k+1] = pdf(wil, k) * ((1.0 - param[2])^(max-k))
+						swilw[k+1] = pdf(wil, k) * ((1.0 - param2)^(max-k))
 						K += swilw[k+1]
 					end
 				end
@@ -215,47 +223,47 @@ function shiftwil(wil::wilcoxon, param::Vector{Float64})
 	return cswil, K
 end
 
-export shiftedwilcoxon
+export uniSMW
 """
-	struct shiftedwilcoxon(n::Integer, m::Integer, param) <: DiscreteUnivariateDistribution
+	struct uniSMW(n::Integer, m::Integer, param) <: DiscreteUnivariateDistribution
 
 This is the shifted Wilcoxon-Mann-Whitney distribution. It
 inherits all the methods of a DiscreteUnivariateDistribution except for the moment generating function and the characteristic function.
 """
-struct shiftedwilcoxon <: DiscreteUnivariateDistribution
+struct uniSMW <: DiscreteUnivariateDistribution
     n::Int
     m::Int
 	param::Vector{Float64}
 	cdf::Vector{Float64}
     K::Float64
 	exact::Bool
-	function shiftedwilcoxon(n::Int, m::Int, param::Vector{Float64}, exact::Bool) 
+	function uniSMW(n::Int, m::Int, param::Vector{Float64}, exact::Bool) 
 		if (n < 1 || m < 1 || (param[1]*param[2]) != 0.0)
 			return nothing
 		end
-		wil = wilcoxon(n, m, exact); 
-		cdf, K = shiftwil(wil, param)
+		wil = uniMW(n, m, exact); 
+		cdf, K = uniSMW(wil, param)
 		new(n, m, param, cdf, K, exact)
 	end
-	function shiftedwilcoxon(n::Int, m::Int, param::Vector{Float64}) 
-		return shiftedwilcoxon(n, m, param, true)
+	function uniSMW(n::Int, m::Int, param::Vector{Float64}) 
+		return uniSMW(n, m, param, true)
 	end
-	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64, exact) = shiftedwilcoxon(n, m, [lambda, eta], exact)
-	shiftedwilcoxon(n::Int, m::Int, lambda::Float64, eta::Float64) = shiftedwilcoxon(n, m, [lambda, eta], true)
-	function shiftedwilcoxon(wil::wilcoxon, param::Vector{Float64})
+	uniSMW(n::Int, m::Int, lambda::Float64, eta::Float64, exact) = uniSMW(n, m, [lambda, eta], exact)
+	uniSMW(n::Int, m::Int, lambda::Float64, eta::Float64) = uniSMW(n, m, [lambda, eta], true)
+	function uniSMW(wil::uniMW, param::Vector{Float64})
 		if (param[1]*param[2] != 0.0) || (param[1]  < 0.0) || (param[2] < 0.0)
 			return nothing
 		end
-		cdf, K = shiftwil(wil, [param[1], param[2]])
+		cdf, K = uniSMW(wil, [param[1], param[2]])
 		new(wil.n, wil.m, [param[1], param[2]], cdf, K, wil.exact)
 	end
 end
 
 export lambda
 """
-	function lambda(swil::shiftedwilcoxon)::Float64
+	function lambda(swil::uniSMW)::Float64
 
-Returns the value of the lambda parameter of a shifted wilcoxon distribution.
+Returns the value of the lambda parameter of a shifted uniMW distribution.
 ```math
 P_{\\lambda \\eta}(u) = \\frac{w_u (1-\\lambda)^u) (1-\\eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
@@ -264,15 +272,15 @@ where K(λ) and K(η) are the normalizing constants for the λ and η parameters
 K(x) = \\sum_{i=0}^{nm} w_i(1-x)^i
 ```
 """
-function lambda(swil::shiftedwilcoxon)::Float64
+function lambda(swil::uniSMW)::Float64
 	return swil.param[1]
 end
 
 export eta
 """
-	function eta(swil::shiftedwilcoxon)::Float64
+	function eta(swil::uniSMW)::Float64
 
-Returns the value of the eta parameter of a shifted wilcoxon distribution.
+Returns the value of the eta parameter of a shifted uniMW distribution.
 ```math
 P_{\\lambda \\eta}(u) = \\frac{w_u(1-\\lambda)^u(1-\\eta)^{nm-u})}{K(\\lambda)K(\\eta)}  \\text{ for }  u = 0, 1, 2, ..., nm
 ```
@@ -281,19 +289,19 @@ where K(λ) and K(η) are the normalizing constants for the λ and η parameters
 K(x) = \\sum_{i=0}^{nm} w_i(1-x)^i
 ```
 """
-function eta(swil::shiftedwilcoxon)::Float64
+function eta(swil::uniSMW)::Float64
 	return swil.param[2]
 end
 
-function prtshiftedwilcoxon(io::IO, swil::shiftedwilcoxon)
+function prtuniSMW(io::IO, swil::uniSMW)
 	print(io, "ShftWilcoxon(n=", swil.n, ", m=", swil.m, ",[λ=", swil.param[1], ", η=", swil.param[2], "]) exact=", swil.exact)
 end
 
 
-Base.show(io::IO, swil::shiftedwilcoxon) = prtshiftedwilcoxon(io, swil)
+Base.show(io::IO, swil::uniSMW) = prtuniSMW(io, swil)
 
 export graphique!
-function graphique!(swil::shiftedwilcoxon, couleur:: Symbol)
+function graphique!(swil::uniSMW, couleur:: Symbol)
 	origine = range(minimum(swil), step=1, stop=maximum(swil))
 	abcisse = zeros(Float64, length(origine))
 	for i in minimum(swil):maximum(swil)
@@ -303,7 +311,7 @@ function graphique!(swil::shiftedwilcoxon, couleur:: Symbol)
 	bar!(origine, abcisse, label=etiquette, color = couleur)
 end
 
-function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
+function Distributions.pdf(swil::Union{uniMW, uniSMW}, x::Real)
 	if x != trunc(x) 
 		return 0
 	end
@@ -318,7 +326,7 @@ function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	end
 end
 
-function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon})::Vector{Float64}
+function Distributions.pdf(swil::Union{uniMW, uniSMW})::Vector{Float64}
 	w = zeros(Float64, size(swil.cdf)[1])
 	w[1] = swil.cdf[1]
 	for k in (minimum(swil)+1):maximum(swil)
@@ -327,20 +335,20 @@ function Distributions.pdf(swil::Union{wilcoxon, shiftedwilcoxon})::Vector{Float
 	return w
 end
 
-function likepdf(param::Vector{Float64}, wil::wilcoxon, k::Int)
-	swil = shiftedwilcoxon(wil, param)
+function likepdf(param::Vector{Float64}, wil::uniMW, k::Int)
+	swil = uniSMW(wil, param)
 	value = -Distributions.pdf(swil, k)
 	return value
 end
 
-function likepdf(param::Vector{Float64}, wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
-	swil1 = shiftedwilcoxon(wil1, param)
-	swil2 = shiftedwilcoxon(wil2, param)
+function likepdf(param::Vector{Float64}, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
+	swil1 = uniSMW(wil1, param)
+	swil2 = uniSMW(wil2, param)
 	value = -(Distributions.pdf(swil1, k1) * Distributions.pdf(swil2, k2))
 	return value
 end
 
-function Base.getindex(swil::Union{wilcoxon, shiftedwilcoxon}, k::Int)
+function Base.getindex(swil::Union{uniMW, uniSMW}, k::Int)
 	if Distributions.insupport(swil, k) == true
 		return Distributions.pdf(swil, k)
 	else
@@ -348,7 +356,7 @@ function Base.getindex(swil::Union{wilcoxon, shiftedwilcoxon}, k::Int)
 	end
 end
 
-function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon})
+function Base.rand(rng::AbstractRNG, swil::Union{uniMW, uniSMW})
 	x = rand(rng, 1)[1]
 	k = minimum(swil)
 	while cdf(swil, k) < x
@@ -357,7 +365,7 @@ function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon})
 	return k
 end
 
-function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon}, t::Int)::Vector{Int}
+function Base.rand(rng::AbstractRNG, swil::Union{uniMW, uniSMW}, t::Int)::Vector{Int}
 	sample = zeros(Int, t)
 	x = rand(rng, t)
 	while t > 0
@@ -371,9 +379,9 @@ function Base.rand(rng::AbstractRNG, swil::Union{wilcoxon, shiftedwilcoxon}, t::
 	return sample
 end
 
-sampler(swil::Union{wilcoxon, shiftedwilcoxon}) = swil
+sampler(swil::Union{uniMW, uniSMW}) = swil
 
-function Distributions.logpdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
+function Distributions.logpdf(swil::Union{uniMW, uniSMW}, x::Real)
 	if insupport(swil, x) == false 
 		return -Inf
 	end
@@ -385,14 +393,14 @@ function Distributions.logpdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
 	return log(p)
 end
 
-function Distributions.cdf(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
+function Distributions.cdf(swil::Union{uniMW, uniSMW}, x::Real)
 	k = Int(trunc(x))
 	if k > maximum(swil) return 1.0 end
 	if k < minimum(swil) return 0.0 end
 	return swil.cdf[k+1]
 end
 
-function Distributions.quantile(swil::Union{wilcoxon, shiftedwilcoxon}, q::Real)
+function Distributions.quantile(swil::Union{uniMW, uniSMW}, q::Real)
 	if (q < 0) || (q > 1) return NaN end
 	if q == 0 return minimum(swil) end
 	if q == 1.0 return maximum(swil) end
@@ -404,22 +412,22 @@ function Distributions.quantile(swil::Union{wilcoxon, shiftedwilcoxon}, q::Real)
 	return maximum(swil)
 end
 
-function Base.minimum(swil::Union{wilcoxon, shiftedwilcoxon})::Int
+function Base.minimum(swil::Union{uniMW, uniSMW})::Int
 	return 0
 end
 
-function Base.maximum(swil::Union{wilcoxon, shiftedwilcoxon})::Int
+function Base.maximum(swil::Union{uniMW, uniSMW})::Int
 	return(swil.n*swil.m)
 end
 
-function Distributions.insupport(swil::Union{wilcoxon, shiftedwilcoxon}, x::Real)
+function Distributions.insupport(swil::Union{uniMW, uniSMW}, x::Real)
 	if x < minimum(swil) || x > maximum(swil) 
 			return false
 	end
 	return true
 end
 
-function Distributions.insupport(swil::Union{wilcoxon, shiftedwilcoxon}, x::Vector{Real})
+function Distributions.insupport(swil::Union{uniMW, uniSMW}, x::Vector{Real})
 	for y in x
 		if y < minimum(swil) || y > maximum(swil) 
 			return false
@@ -428,7 +436,7 @@ function Distributions.insupport(swil::Union{wilcoxon, shiftedwilcoxon}, x::Vect
 	return true
 end
 
-function Statistics.mean(swil::shiftedwilcoxon)
+function Statistics.mean(swil::uniSMW)
 	moy = 0.0
 	for k in minimum(swil):maximum(swil)
 		moy += k*pdf(swil, k)
@@ -436,7 +444,7 @@ function Statistics.mean(swil::shiftedwilcoxon)
 	return moy
 end
 
-function Distributions.var(swil::shiftedwilcoxon)
+function Distributions.var(swil::uniSMW)
 	moy = Statistics.mean(swil)
 	var = 0.0
 	for k in minimum(swil):maximum(swil)
@@ -445,13 +453,13 @@ function Distributions.var(swil::shiftedwilcoxon)
 	return var
 end
 
-function Distributions.modes(swil::shiftedwilcoxon)
+function Distributions.modes(swil::uniSMW)
 	m = zeros(Float64, 1)
 	m[1] = mode(swil)
 	return m
 end
 
-function Distributions.mode(swil::shiftedwilcoxon)::Int
+function Distributions.mode(swil::uniSMW)::Int
 	max = 0.0
 	mode = 0
 	for k in minimum(swil):maximum(swil)
@@ -463,7 +471,7 @@ function Distributions.mode(swil::shiftedwilcoxon)::Int
 	return mode
 end
 
-function Distributions.skewness(swil::shiftedwilcoxon)
+function Distributions.skewness(swil::uniSMW)
 	skew = 0.0
 	moy = Statistics.mean(swil)
 	for k in minimum(swil):maximum(swil)
@@ -474,7 +482,7 @@ function Distributions.skewness(swil::shiftedwilcoxon)
 	return skew
 end
 
-function Distributions.kurtosis(swil::Union{wilcoxon, shiftedwilcoxon}, excess::Bool)
+function Distributions.kurtosis(swil::Union{uniMW, uniSMW}, excess::Bool)
 	quad = 0.0
 	moy = Statistics.mean(swil)
 	for k in minimum(swil):maximum(swil)
@@ -488,7 +496,7 @@ function Distributions.kurtosis(swil::Union{wilcoxon, shiftedwilcoxon}, excess::
 	return quad
 end
 
-function Distributions.entropy(swil::Union{wilcoxon, shiftedwilcoxon}, b::Real)
+function Distributions.entropy(swil::Union{uniMW, uniSMW}, b::Real)
 	entrop = 0.0
 	for k in minimum(swil):maximum(swil)
 		entrop += pdf(swil, k)*log(b, pdf(swil, k))
@@ -496,7 +504,7 @@ function Distributions.entropy(swil::Union{wilcoxon, shiftedwilcoxon}, b::Real)
 	return entrop
 end
 
-function Distributions.mgf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)
+function Distributions.mgf(swil::Union{uniMW, uniSMW}, t::Real)
 	mgf = 0.0
 	for u in minimum(swil):maximum(swil)
 		mgf += exp(t*u)*pdf(swil, t)
@@ -504,7 +512,7 @@ function Distributions.mgf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)
 	return mgf
 end
 
-function Distributions.cf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)::Complex
+function Distributions.cf(swil::Union{uniMW, uniSMW}, t::Real)::Complex
 	charact = ComplexF64(0.0, 0.0)
 	for u in minimum(swil):maximum(swil)
 		charact += exp(Complex(0.0, 1.0)*Complex(t, 0.0)*Complex(u, 0.0))
@@ -512,78 +520,312 @@ function Distributions.cf(swil::Union{wilcoxon, shiftedwilcoxon}, t::Real)::Comp
 	return charact
 end
 
-function KWValid(r::Vector{Int64}, n::Vector{Int64})::Bool
+#
+# Multivariate version
+#
+
+function multiMWvalid(r::Vector{Int64}, n::Vector{Int64})::Bool
 	K = size(r)[1]
-	if K != size(n)[1] return false end
-	if sum(n .>= 0) != K return false end
-	if sum(r .>= 0) != K return false end
+	if K != size(n)[1] 
+		return false 
+	end
+	if sum(n .>= 0) != K 
+		return false 
+	end
+	if sum(r .>= 0) != K 
+		return false 
+	end
 	N = sum(n)
 	R = sum(r)
-	if R != Int64(N*(N+1)/2) return false end
+	if R != Int64(N*(N+1)/2) 
+		return false 
+	end
 	return true
 end
 
-#=
-function multinomial(n::Vector{Int64})
-	K = size(n)[1]
-	if K == 2 return binomial(n[1]+n[2], n[1]) end
-	if k == 3 return multinomial(n[1], n[2], n[3]) end
-	if k == 4 return multinomial(n[1], n[2], n[3], n[4]) end
-	if k == 5 return multinomial(n[1], n[2], n[3], n[4], n[5]) end
-	if k == 6 return multinomial(n[1], n[2], n[3], n[4], n[5], n[6]) end
-	return -1
+export multiMW
+"""
+	struct multiMW <: DiscreteMultivariateDistribution
+"""
+struct multiMW <: DiscreteMultivariateDistribution
+	n::Vector{Int64}
+	min::Vector{Int64}
+	max::Vector{Int64}
+	pdf::Array{Float64}
+    exact::Bool
+	function multiMW(n::Vector{Int64}, exact::Bool)
+		if (n < 1 || m < 1)
+			return nothing
+		end
+		if exact == true
+			min, max, pdf = multiMWpdf(n)
+			pdf = pdf ./ sum(pdf)
+		 	new(n, min, max, pdf, true)
+		else
+			#min, max,, pdf = approxmultiMW(n)
+			pdf = pdf ./ sum(pdf)
+		 	new(n, min, max, pdf, false)
+		end
+	end
+	function multiMW(n::Vector{Int64})
+		 return multiMW(n, dimensions, pdf, true)
+	end
 end
-=#
 
-export KruskalWallis3
-function KruskalWallis3(n::Vector{Int64})
-	grandtotal = 0
-	K = size(n)[1]
-	if K != 3 return nothing end
-	if sum(n .>= 0) != K return nothing end
-	N = sum(n)
-	min1 = Integer(n[1]*(n[1]+1)/2)
-	max1 = Integer(n[1]*(N-((n[1]-1)/2)))
-	min2 = Integer(n[2]*(n[2]+1)/2)
-	max2 = Integer(n[2]*(N-((n[2]-1)/2)))
-	min3 = Integer(n[3]*(n[3]+1)/2)
-	max3 = Integer(n[3]*(N-((n[3]-1)/2)))
-	Wmax = Int64(N*(N+1)/2)
-	r = zeros(Int64, K)
-	W = zeros(Float64, max1-min1+1, max2-min2+1) #, max3-min3+1)
-	overdenom = 1.0 / Float64(multinomial(n[1], n[2], n[3]))
-	compte = 0
-	for r[1] in min1:max1
-		remain1 = min(Wmax - r[1], max2 )
-		for r[2] in min2:remain1
-			r[3] = Wmax - r[1] - r[2]
-			if ((r[3] >= min3) && (r[3] <= max3))
-				total = KWrecur(copy(r), copy(n))
-				println("r[1]=", r[1], " r[2]=", r[2], " r[3]=", r[3], " total=", total)
-				grandtotal += total
-				#println(" total=", total, " Grand total=", grandtotal)
-				#prob = Float64(total) * overdenom
-				#W[r[1]-min1+1, r[2]-min2+1, r[3]-min3+1] = prob
-				#W[r[1]-min1+1, r[2]-min2+1, r[3]-min3+1] = Float64(total)
-				W[r[1]-min1+1, r[2]-min2+1] = Float64(total)
-				compte += 1
+export multiSMW
+struct multiSMW <: DiscreteMultivariateDistribution
+	n::Vector{Int64}
+	lambda_eta::Array{Vector{Float64}}
+	min::Vector{Int64}
+	max::Vector{Int64}
+	pdf::Array{Float64}
+    exact::Bool
+	function multiSMW(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, exact::Bool)
+		if (n < 1 || m < 1)
+			return nothing
+		end
+		if exact == true
+			min, max, pdf = multiMWpdf(n)
+			pdf = pdf ./ sum(pdf)
+			if checkparam(lambda_eta, size(n)[1]) == true
+				shiftMWpdf!(n, lambda_eta, min, max, pdf)
+		 		new(n, lambda_eta, min, max, pdf, true)
+			else
+				return nothing
 			end
-			if compte == 100
-				GC.gc(true)
-				compte = 0
+		else
+			#dimensions, min, max,, pdf = approxmultiMW(n)
+			pdf = pdf ./ sum(pdf)
+			if checkparam(lambda_eta, size(n)[1]) == true
+				shiftMWpdf!(n, lambda_eta, min, max, pdf)
+		 		new(n, min, max, pdf, false)
+			else
+				return nothing
 			end
 		end
 	end
-	println("multinomial(n[1], n[2], n[3])=", multinomial(n[1], n[2], n[3]), " vs computed=", grandtotal)
-	println("number of non nul elements of W=", sum(W .!= 0))
-	return W
+	function multiSMW(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}})
+		 return multiSMW(n, lambda_eta, pdf, true)
+	end
 end
 
-export KWrecur
+function checkparam(lambda_eta::Array{Vector{Float64}}, K::Int64)
+	if size(lambda_eta)[1] != K
+		return false
+	end
+	for i in 1:K 
+		if size(lambda_eta[i]) != 2 
+			return false 
+		end
+		if lambda_eta[i][1] < 0.0 || lambda_eta[i][1] > 1.0 || lambda_eta[i][2] < 0.0 || lambda_eta[i][2] > 1.0
+			return false
+		end
+		if (lambda_eta[i][1] * lambda_eta[i][2]) != 0
+			return false
+		end
+	end
+	return true
+end
+
+function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Float64}, min::Vector{Int64}, max::Vector{Int64}, pdf::Array{Float64})
+	K = size(lambda_eta)[1]
+	probtotal = 0.0
+	for j in 1:length(pdf)
+		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
+		for i in 1:K 
+			pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[i][1])^(coord[i]-1) * (1.0 - lambda_eta[i][2])^(max[i] - coord[i] + 1)
+			probtotal += pdf[coord...]
+		end
+	end
+	denom = 1.0 / probtotal
+	for j in 1:length(pdf)
+		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
+		pdf[coord...] * denom 
+	end
+end
+
+function Distributions.length(d::multiMW)::Int
+	return size(d.n)[1]
+end
+
+function Distributions.size(d::multiMW)::Int
+	return (size(d.n)[1],)
+end
+
+function Distributions.eltype(d::multiMW)::Int
+	return (eltype(d.n))
+end
+
+function Distributions.mean(d::multiMW)::Vector{Float64}
+	N = sum(d.n)
+	m = N .- d.n 
+	m = m ./ 2
+	moyenne = n .* m
+	return moyenne
+end
+
+function Distributions.var(d::multiMW)::Vector{Float64}
+	n2 = Float64.(d.n)
+	N = sum(n2)
+	m = N .- Float64.(n2)
+	variance = (n2 .*m) .* (n2 .+ m .+ 1) ./ 12
+	return variance
+end
+
+function Distributions.std(d::multiMW)::Vector{Float64}
+	n2 = Float64.(d.n)
+	N = sum(n2)
+	m = N .- Float64.(n2)
+	variance = (n2 .*m) .* (n2 .+ m .+ 1) ./ 12
+	standarddeviation = sqrt.(variance)
+	return standarddeviation
+end
+
+function Distributions.cov(d::multiMW)::Array{Float64}
+	sigma = zeros(Float64, size(d.n)[1], size(d.n)[1])
+	return sigma
+end
+
+function Distributions.cor(d::multiMW)::Array{Float64}
+	sigma = cov(d)
+	return sigma
+end
+
+function Distributions.entropy(d::multiMW)
+	sigma = cov(d)
+	return sigma
+end
+
+function Distributions.entropy(d::multiMW, base::Real)
+	sigma = cov(d)
+	return sigma
+end
+
+function Distributions.insupport(d::multiMW, x::AbstractArray)::Bool
+	if size(x)[1] != length(d) 
+		return false
+	end
+	N = sum(d.n)
+	Wmax = N*(N+1)/2
+	if isa(x, Vector) == true
+		if sum(x) != Wmax
+			return false
+		end
+		for i in 1:length(d)
+			if (x[i] < d.min[i]) || (x[i] > d.max[i])
+				return false
+			end
+		end
+	else
+		for j in 1:size(x)[2]
+			if sum(x[:,j]) != Wmax
+				return false
+			end
+		end
+		for i in 1:length(d)
+			if (x[i,j] < d.min[i]) || (x[i,j] > d.max[i])
+				return false
+			end
+		end
+	end
+	return true
+end
+
+function Distributions.pdf(d::multiMW, x::AbstractArray)
+	if eltype(x) != Int
+		return 0.0
+	end
+	if insupport(d, x) == true
+		if isa(x, Vector) == true
+			z = d.pdf[x...]
+		else
+			z = Vector{Int}(undef, size(x)[2])
+			for j in 1:size(x)[2]
+				z[j] = d.pdf[x[:j]...]
+			end
+		end
+	else
+		return 0.0
+	end
+	return z
+end
+
+function Distributions.logpdf(d::multiMW, x::AbstractArray)
+	z = pdf(d, x)
+	if z isa(float) 
+		if z > 0.0
+			z = log(z)
+		else
+			return -Inf 
+		end
+	else
+		for i in 1:size(z)[1]
+			z[i] = log(z[i])
+		end
+	end
+	return z
+end
+
+export multiMWpdf
 """
-	function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64
 """
-function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la fonction pdf
+function multiMWpdf(n::Vector{Int64})
+	K = size(n)[1]
+	if sum(n .>= 0) != K 
+		println(stderr, "There are null values in vector n")
+		return nothing 
+	end
+	N = sum(n)
+	Wmax = Int64(N*(N+1)/2)
+	ranksum = zeros(Int64, K)
+	volume = 1
+	min = zeros(Int64, K)
+	max = zeros(Int64, K)
+	dims = zeros(Int64, K-1)
+	grandtotal = 0
+	globalmin = 1.0
+	for i in 1:K
+		min[i] = Integer(n[i]*(n[i]+1)/2)
+		max[i] = Integer(n[i]*(N-((n[i]-1)/2)))
+		if i < K 
+			dims[i] = max[i] - min[i] + 1
+			volume *= dims[i] 
+		end
+		globalmin *= min[i]
+	end
+	W = Array{Float64}(undef, dims...) 
+	for j in 1:length(W)
+		coord = collect(Tuple(CartesianIndices(W)[j]))
+		somme = 0
+		for i in 1:(K-1)
+			ranksum[i] = coord[i] + min[i] - 1
+			somme += ranksum[i]
+		end
+		ranksum[K] = Wmax - somme 
+		acceptable = true
+		for k in 1:K
+			if ((ranksum[k] < min[k]) || (ranksum[k] > max[k]))
+				acceptable = false
+			end
+		end
+		if acceptable == true
+			print(" ", ranksum)
+			total = multiMWrecur(copy(ranksum), copy(n))
+			grandtotal += total
+			W[coord...] = total
+		end
+	end
+	if grandtotal != multinomial(n...)
+		println(stderr, "multinomial(n...)=", multinomial(n...), " vs computed=", grandtotal)
+	end
+	return dims, min, max, W
+end
+
+export multiMWrecur
+"""
+	function multiMWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64
+"""
+function multiMWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la fonction pdf
 	if prod(r .* n) == 0
 		println(stderr, "no nul values are allowed in r or n !")
 		return 0
@@ -592,6 +834,7 @@ function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la f
 	N = sum(n)
 	if sum(r) != Integer(N*(N+1)/2)
 		println(stderr, "the sum of r is not equal to N(N+1)/2 !")
+		println(stderr, "         r=", r, "; n=", n, "; total=", total)
 		return 0
 	end
 	total = Int64(0)
@@ -599,7 +842,9 @@ function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la f
 		n1 = n[1]
 		m1 = n[2]
 		u1 = r[1] - Integer(n1*(n1+1)/2) 
-		total += wilcoxrecur(n1, m1, u1)
+		if !((u1 < 0) || (u1 > n1*m1))
+			total += uniMWrecur(n1, m1, u1)
+		end
 	else
 		for i in 1:K
 			ra = r[i]
@@ -609,7 +854,7 @@ function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la f
 			if ((r[i] > 0) && (n[i] > 0))
 				r2 = copy(r) 
 				n2 = copy(n)
-				total += KWrecur(r2, n2)
+				total += multiMWrecur(r2, n2)
 				r2 = nothing
 				n2 = nothing
 			else
@@ -624,7 +869,7 @@ function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la f
 							l += 1
 						end
 					end
-					total += KWrecur(r2, n2)
+					total += multiMWrecur(r2, n2)
 					r2 = nothing
 					n2 = nothing
 				end
@@ -633,15 +878,16 @@ function KWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est la f
 			n[i] = na 
 		end
 	end
+	#println("r=", r, "; n=", n, "; total=", total)
 	return total
 end
 
-function slikelihood(param::Vector{Float64}, wil::wilcoxon, k::Integer)::Float64
-	swil = shiftedwilcoxon(wil, param)
+function slikelihood(param::Vector{Float64}, wil::uniMW, k::Integer)::Float64
+	swil = uniSMW(wil, param)
 	return(Distributions.pdf(swil, k))
 end
 
-function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
+function someslikelihood(wil::uniMW, k::Integer, nb_step::Integer)
 	increment = 10.0/Float64(nb_step-1)
 	likelihoods = zeros(Float64, nb_step+1)
 	lambdas = zeros(Float64, nb_step+1)
@@ -650,14 +896,14 @@ function someslikelihood(wil::wilcoxon, k::Integer, nb_step::Integer)
 	i = 2
 	for step in -10:increment:0
 		lambdas[i] = exp(step)
-		swil = shiftedwilcoxon(wil, [lambdas[i], 0.0])
+		swil = uniSMW(wil, [lambdas[i], 0.0])
 		likelihoods[i] = Distributions.pdf(swil, k)
 		i += 1
 	end
 	return(lambdas, likelihoods)
 end
 
-function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
+function oneparamlikelihood(zeta::Float64, wil::uniMW, k::Int)
 	if abs(zeta) > LIMITETHRESHOLD
 		return LIMITE
 	end
@@ -670,7 +916,7 @@ function oneparamlikelihood(zeta::Float64, wil::wilcoxon, k::Int)
 	return (likepdf(param, wil, k))
 end
 
-function oneparamlikelihood(zeta::Float64, wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
+function oneparamlikelihood(zeta::Float64, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
 	if abs(zeta) > LIMITETHRESHOLD
 		return LIMITE
 	end
@@ -695,26 +941,26 @@ with those estimates can then be computed using the parameters.
 Usage:
 
 	param = likelihoodestimate(n, m, k)
-	swil = shiftedwilcoxon(n, m, param)
+	swil = uniSMW(n, m, param)
 	likelihood = pdf(swil, k)
 
 	function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
 
-Returns the joint maximum likelihood estimator of two shifted wilcoxon distributions when the observed values 
+Returns the joint maximum likelihood estimator of two shifted uniMW distributions when the observed values 
 are k1 and k2. n1 and m1 are the parameter of the first distribution while n2, m2 are those of the 
 second distribution. It retruns a vector of two parameters: [λ, η]
 
-	function likelihoodestimate(wil1::wilcoxon, k1::Int, wil2::wilcoxon, k2::Int)
+	function likelihoodestimate(wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
 
-Same as the first use but two wilcoxon distributions are passed as arguments instead of n1,m1,n2,m2. This
-is a bit faster since the wilcoxon distributions do not have to be generated as in the first method.
+Same as the first use but two uniMW distributions are passed as arguments instead of n1,m1,n2,m2. This
+is a bit faster since the uniMW distributions do not have to be generated as in the first method.
 """
 function likelihoodestimate(n::Int, m::Int, U::Int)
-	wil = wilcoxon(n, m)
+	wil = uniMW(n, m)
 	likelihoodestimate(wil, U)
 end
 
-function likelihoodestimate(wil::wilcoxon, U::Int)
+function likelihoodestimate(wil::uniMW, U::Int)
 	param = [0.0, 0.0]
 	if U == 0
 		param = [LIMITE, 0.0]
@@ -747,7 +993,7 @@ function likelihoodestimate(wil::wilcoxon, U::Int)
 	return(param)
 end
 
-function likelihoodestimate(wil::wilcoxon, Us::Vector{Int})
+function likelihoodestimate(wil::uniMW, Us::Vector{Int})
 	params = Matrix{Float64}(undef, size(Us)[1], 2)
 	i = 1
 	for U in Us
@@ -759,12 +1005,12 @@ function likelihoodestimate(wil::wilcoxon, Us::Vector{Int})
 end
 
 function likelihoodestimate(n1::Int, m1::Int, U1::Int, n2::Int, m2::Int, U2::Int)
-	wil1 = wilcoxon(n1, m1)
-	wil2 = wilcoxon(n2, m2)
+	wil1 = uniMW(n1, m1)
+	wil2 = uniMW(n2, m2)
 	return likelihoodestimate(wil1, U1, wil2, U2)
 end
 
-function likelihoodestimate(wil1::wilcoxon, U1::Int, wil2::wilcoxon, U2::Int)
+function likelihoodestimate(wil1::uniMW, U1::Int, wil2::uniMW, U2::Int)
 	zeta = 0.0
 	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, U1, wil2, U2), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
@@ -805,19 +1051,19 @@ function approxlikelihoodestimate(n::Int, m::Int, U::Int)
 	return param
 end
 
-function approxlikelihoodestimate(wil::wilcoxon, U::Int)
+function approxlikelihoodestimate(wil::uniMW, U::Int)
 	return approxlikelihoodestimate(wil.n, wil.m, U)
 end
 
 export alllikelihoodestimate
 """
-	function alllikelihoodestimate(wil::wilcoxon)
+	function alllikelihoodestimate(wil::uniMW)
 
 Will compute the complete table of likelihood estimates based on the 
 provided Wilcoxon distribution. 
 Returns a (nm+1) X 4 array with columns U, λ, η and P(U)
 """
-function alllikelihoodestimate(wil::wilcoxon)
+function alllikelihoodestimate(wil::uniMW)
 	params = Matrix{Float64}(undef, maximum(wil)-minimum(wil)+1, 4)
 	for U in minimum(wil):maximum(wil)
 		parametres = likelihoodestimate(wil, U)
@@ -826,7 +1072,7 @@ function alllikelihoodestimate(wil::wilcoxon)
     	params[U + 1, 1] = Float64(U)
     	params[U + 1, 2] = parametres[1]
     	params[U + 1, 3] = parametres[2]
-    	swil = shiftedwilcoxon(wil, parametres)
+    	swil = uniSMW(wil, parametres)
     	params[U + 1, 4] = round(pdf(swil, U), sigdigits=5)
 	end
 	return params
@@ -834,17 +1080,17 @@ end
 
 export lambdaexpected
 """
-	function lambdaexpected(lambda::Float64, wil::wilcoxon)
+	function lambdaexpected(lambda::Float64, wil::uniMW)
 
 Computes the expected value of the maximum likelihood estimator for a given value of λ.
 The table of all estimated values is created and then the expected value is computed using the "real" value of 
 lambda.
 """
-function lambdaexpected(lambda::Float64, wil::wilcoxon)
+function lambdaexpected(lambda::Float64, wil::uniMW)
 	table = alllikelihoodestimate(wil)
 	assumedrealparam = [lambda, 0.0]
 	expectedparam = [ 0.0, 0.0]
-	swil = shiftedwilcoxon(wil, assumedrealparam)
+	swil = uniSMW(wil, assumedrealparam)
 	for u in minimum(wil):maximum(wil)
 		expectedparam[1] += table[u + 1, 2] * pdf(swil, u)
 		expectedparam[2] += table[u + 1, 3] * pdf(swil, u)
@@ -852,7 +1098,7 @@ function lambdaexpected(lambda::Float64, wil::wilcoxon)
 	return expectedparam
 end
 
-#function expectedminus(lambda::Float64, wil::wilcoxon)
+#function expectedminus(lambda::Float64, wil::uniMW)
 #	expected
 #find_zero(paramexpected, (0.0,  1.0))
 #
@@ -907,16 +1153,16 @@ function extractANORA2x2(originaldf::DataFrame, reponse::Symbol, fixedfactor::Sy
 end
 
 function calculANORA2x2(rankinfo::NamedTuple)
-	willy1 = wilcoxon(rankinfo.n1, rankinfo.m1)
+	willy1 = uniMW(rankinfo.n1, rankinfo.m1)
 	parametres1 = likelihoodestimate(willy1, rankinfo.u1)
-	swilly1 = shiftedwilcoxon(willy1, parametres1)
+	swilly1 = uniSMW(willy1, parametres1)
 	like1 = pdf(swilly1, rankinfo.u1)
-	p_value1 = twosidedwilcoxon(willy1, rankinfo.u1)
-	willy2 = wilcoxon(rankinfo.n2, rankinfo.m2)
+	p_value1 = twosideduniMW(willy1, rankinfo.u1)
+	willy2 = uniMW(rankinfo.n2, rankinfo.m2)
 	parametres2 = likelihoodestimate(willy2, rankinfo.u2)
-	swilly2 = shiftedwilcoxon(willy2, parametres2)
+	swilly2 = uniSMW(willy2, parametres2)
 	like2 = pdf(swilly2, rankinfo.u2)
-	p_value2 = twosidedwilcoxon(willy2, rankinfo.u2)
+	p_value2 = twosideduniMW(willy2, rankinfo.u2)
 	parametresc = likelihoodestimate(willy1, rankinfo.u1, willy2, rankinfo.u2)
 	loglikeli, probloglikeli = analyseANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.n2, rankinfo.m2, like1, like2, parametresc)
 	minuslogratio = loglikeli[rankinfo.u2+1, rankinfo.u1+1]
@@ -961,11 +1207,11 @@ end
 function analyseANORA2x2(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, like2::Float64, parametresc::Vector{Float64})
 	loglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
 	probloglikeli = zeros(Float64, (n2*m2)+1, (n1*m1)+1)
-	willy1 = wilcoxon(n1, m1)
-	willy2 = wilcoxon(n2, m2)
+	willy1 = uniMW(n1, m1)
+	willy2 = uniMW(n2, m2)
 	loglike1_2 = log(like1) + log(like2)
-	swilly1c = shiftedwilcoxon(willy1, parametresc)
-	swilly2c = shiftedwilcoxon(willy2, parametresc)
+	swilly1c = uniSMW(willy1, parametresc)
+	swilly2c = uniSMW(willy2, parametresc)
 	for u1 in 0:(n1*m1)
 		for u2 in 0:(n2*m2)
 			like1c = pdf(swilly1c, u1)
@@ -980,13 +1226,13 @@ function analyseANORA2x2(n1::Int, m1::Int, n2::Int, m2::Int, like1::Float64, lik
 end
 
 
-export twosidedwilcoxon
+export twosideduniMW
 """
-	function twosidedwilcoxon(wil::wilcoxon, k::Int)::Float64
+	function twosideduniMW(wil::uniMW, k::Int)::Float64
 
 Performs a two-sided Wilcoxon-Mann-Whitney test of ranks
 """
-function twosidedwilcoxon(will::wilcoxon, u::Int)::Float64
+function twosideduniMW(will::uniMW, u::Int)::Float64
 	if u == mean(will) 
 		return 1 
 	end
