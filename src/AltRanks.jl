@@ -3,7 +3,7 @@ module AltRanks
 const LIMITE = 1.0 #10.0
 const LIMITETHRESHOLD = 0.9999999
 
-using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, GLM
+using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, GLM, LinearAlgebra 
 using StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
 #=
@@ -549,72 +549,88 @@ export multiMW
 """
 struct multiMW <: DiscreteMultivariateDistribution
 	n::Vector{Int64}
-	min::Vector{Int64}
-	max::Vector{Int64}
 	pdf::Array{Float64}
     exact::Bool
 	function multiMW(n::Vector{Int64}, exact::Bool)
-		if (n < 1 || m < 1)
+		if sum(n .== 0) != 0
 			return nothing
 		end
 		if exact == true
-			min, max, pdf = multiMWpdf(n)
+			pdf = multiMWpdf(n)
 			pdf = pdf ./ sum(pdf)
-		 	new(n, min, max, pdf, true)
+		 	new(n, pdf, true)
 		else
-			#min, max,, pdf = approxmultiMW(n)
-			pdf = pdf ./ sum(pdf)
-		 	new(n, min, max, pdf, false)
+			pdf = approxmultiMWpdf(n)
+		 	new(n, pdf, false)
 		end
 	end
 	function multiMW(n::Vector{Int64})
-		 return multiMW(n, dimensions, pdf, true)
+		multiMW(n, true)
 	end
 end
 
 export multiSMW
 struct multiSMW <: DiscreteMultivariateDistribution
 	n::Vector{Int64}
-	lambda_eta::Array{Vector{Float64}}
-	min::Vector{Int64}
-	max::Vector{Int64}
 	pdf::Array{Float64}
+	K::Float64
+	lambda_eta::Array{Vector{Float64}}
     exact::Bool
 	function multiSMW(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, exact::Bool)
-		if (n < 1 || m < 1)
+		if sum(n .== 0) != 0
 			return nothing
 		end
 		if exact == true
-			min, max, pdf = multiMWpdf(n)
+			pdf = multiMWpdf(n)
 			pdf = pdf ./ sum(pdf)
 			if checkparam(lambda_eta, size(n)[1]) == true
-				shiftMWpdf!(n, lambda_eta, min, max, pdf)
-		 		new(n, lambda_eta, min, max, pdf, true)
+				K = shiftMWpdf!(n, lambda_eta, pdf)
+		 		new(n, pdf, K, lambda_eta, true)
 			else
 				return nothing
 			end
 		else
-			#dimensions, min, max,, pdf = approxmultiMW(n)
-			pdf = pdf ./ sum(pdf)
+			pdf = approxmultiMWpdf(n)
 			if checkparam(lambda_eta, size(n)[1]) == true
-				shiftMWpdf!(n, lambda_eta, min, max, pdf)
-		 		new(n, min, max, pdf, false)
+				K = shiftMWpdf!(n, lambda_eta, pdf)
+		 		new(n, pdf, K, lambda_eta, false)
 			else
 				return nothing
 			end
 		end
 	end
 	function multiSMW(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}})
-		 return multiSMW(n, lambda_eta, pdf, true)
+		return multiSMW(n, lambda_eta, true)
+	end
+	function multiSMW(multimw::multiMW, lambda_eta::Array{Vector{Float64}})
+		n = copy(multimw.n)
+		pdf = copy(multimw.pdf)
+		if checkparam(lambda_eta, size(n)[1]) == true
+			K = shiftMWpdf!(n, lambda_eta, pdf)
+			println("valeur de K=", K)
+		 	new(n, pdf, K, lambda_eta, multimw.exact)
+		end
 	end
 end
+
+function prtmultiMW(io::IO, multimw::multiMW)
+	print(io, "MultivariateMW(n=", multimw.n, ") exact=", multimw.exact)
+end
+
+Base.show(io::IO, multimw::multiMW) = prtmultiMW(io, multimw)
+
+function prtmultiSMW(io::IO, multismw::multiSMW)
+	print(io, "ShftedMultivariateMW(n=", multismw.n, " [lambda, eta]=", multismw.lambda_eta, " K=", multismw.K, ") exact=", multismw.exact)
+end
+
+Base.show(io::IO, multismw::multiSMW) = prtmultiSMW(io, multismw)
 
 function checkparam(lambda_eta::Array{Vector{Float64}}, K::Int64)
 	if size(lambda_eta)[1] != K
 		return false
 	end
 	for i in 1:K 
-		if size(lambda_eta[i]) != 2 
+		if size(lambda_eta[i])[1] != 2 
 			return false 
 		end
 		if lambda_eta[i][1] < 0.0 || lambda_eta[i][1] > 1.0 || lambda_eta[i][2] < 0.0 || lambda_eta[i][2] > 1.0
@@ -627,21 +643,25 @@ function checkparam(lambda_eta::Array{Vector{Float64}}, K::Int64)
 	return true
 end
 
-function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Float64}, min::Vector{Int64}, max::Vector{Int64}, pdf::Array{Float64})
-	K = size(lambda_eta)[1]
-	probtotal = 0.0
+function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, pdf::Array{Float64})
+	I = size(lambda_eta)[1]
+	N = sum(n)
+	Wmax = Int64(N*(N+1)/2)
 	for j in 1:length(pdf)
 		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
-		for i in 1:K 
-			pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[i][1])^(coord[i]-1) * (1.0 - lambda_eta[i][2])^(max[i] - coord[i] + 1)
-			probtotal += pdf[coord...]
+		#coord = coord .- 1 # shift to 0 based values (again!)
+		for i in 1:(I-1) 
+			max = n[i] * (N - n[i]) # the equivalent of n*m for the one dimensional case.
+			pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[i][1])^(coord[i]-1) * (1.0 - lambda_eta[i][2])^(max - coord[i] + 1)
 		end
+		max = n[I] * (N - n[I]) 
+		coordI = Wmax - sum(coord) # to get the last value of U
+		pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[I][1])^(coordI-1) * (1.0 - lambda_eta[I][2])^(max - coordI + 1)
 	end
-	denom = 1.0 / probtotal
-	for j in 1:length(pdf)
-		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
-		pdf[coord...] * denom 
-	end
+	K = sum(pdf)
+	inverse = 1.0 / K
+	pdf .*= inverse
+	return K
 end
 
 function Distributions.length(d::multiMW)::Int
@@ -731,17 +751,21 @@ function Distributions.insupport(d::multiMW, x::AbstractArray)::Bool
 	return true
 end
 
-function Distributions.pdf(d::multiMW, x::AbstractArray)
+function Distributions.pdf(d::Union{multiMW,multiSMW}, x::AbstractArray)
 	if eltype(x) != Int
 		return 0.0
 	end
+	#
+	# Beware, x has to be shifted by 1 
+	#
+	y = x .+ 1
 	if insupport(d, x) == true
 		if isa(x, Vector) == true
-			z = d.pdf[x...]
+			z = d.pdf[y...]
 		else
 			z = Vector{Int}(undef, size(x)[2])
-			for j in 1:size(x)[2]
-				z[j] = d.pdf[x[:j]...]
+			for j in 1:size(y)[2]
+				z[j] = d.pdf[y[:j]...]
 			end
 		end
 	else
@@ -750,7 +774,7 @@ function Distributions.pdf(d::multiMW, x::AbstractArray)
 	return z
 end
 
-function Distributions.logpdf(d::multiMW, x::AbstractArray)
+function Distributions.logpdf(d::Union{multiMW,multiSMW}, x::AbstractArray)
 	z = pdf(d, x)
 	if z isa(float) 
 		if z > 0.0
@@ -766,23 +790,18 @@ function Distributions.logpdf(d::multiMW, x::AbstractArray)
 	return z
 end
 
-export multiMWpdf
-"""
-"""
-function multiMWpdf(n::Vector{Int64})
+function prepareMWpdf(n::Vector{Int64})
 	K = size(n)[1]
 	if sum(n .>= 0) != K 
 		println(stderr, "There are null values in vector n")
 		return nothing 
 	end
 	N = sum(n)
-	Wmax = Int64(N*(N+1)/2)
 	ranksum = zeros(Int64, K)
 	volume = 1
 	min = zeros(Int64, K)
 	max = zeros(Int64, K)
 	dims = zeros(Int64, K-1)
-	grandtotal = 0
 	globalmin = 1.0
 	for i in 1:K
 		min[i] = Integer(n[i]*(n[i]+1)/2)
@@ -793,7 +812,19 @@ function multiMWpdf(n::Vector{Int64})
 		end
 		globalmin *= min[i]
 	end
-	W = Array{Float64}(undef, dims...) 
+	W = zeros(Float64, dims...) 
+	return ranksum, min, max, W
+end
+
+export multiMWpdf
+"""
+"""
+function multiMWpdf(n::Vector{Int64})
+	ranksum, min, max, W = prepareMWpdf(n)
+	K = size(n)[1]
+	N = sum(n)
+	Wmax = Int64(N*(N+1)/2)
+	grandtotal = 0.0
 	for j in 1:length(W)
 		coord = collect(Tuple(CartesianIndices(W)[j]))
 		somme = 0
@@ -809,16 +840,58 @@ function multiMWpdf(n::Vector{Int64})
 			end
 		end
 		if acceptable == true
-			print(" ", ranksum)
+			#print(" ", ranksum)
 			total = multiMWrecur(copy(ranksum), copy(n))
 			grandtotal += total
-			W[coord...] = total
+			W[coord...] = total # <- values are put at "coord". This is equivalent to U+1
 		end
 	end
 	if grandtotal != multinomial(n...)
 		println(stderr, "multinomial(n...)=", multinomial(n...), " vs computed=", grandtotal)
 	end
-	return dims, min, max, W
+	return W
+end
+
+function approxmultiMWpdf(n::Vector{Int64})
+	Ustat, min, max, W = prepareMWpdf(n)
+	K = size(n)[1]
+	N = sum(n)
+	N2 = sum(n .* n)
+	m = n ./ N
+	normalmean = (n .* (N .- n)) .* 0.5 # expected value of U[i] = n[i]*(N-n[i])/2
+	covnormal = (Diagonal(m) - m*transpose(m)) .* sqrt(N^3/12)
+	#
+	# We now truncate tris to K-1 dimension because the distribution is singular
+	#
+	meantrunc = normalmean[1:K-1]
+	covtrunc = covnormal[1:K-1, 1:K-1]
+	approximatmultiMW = MvNormal(meantrunc, covtrunc)
+	Wmax = Int64((N^2 - N2) / 2) #Int64(N*(N+1)/2)
+	for j in 1:length(W)
+		coord = collect(Tuple(CartesianIndices(W)[j]))
+		somme = 0
+		for i in 1:(K-1)
+			Ustat[i] = coord[i] - 1
+			somme += Ustat[i]
+		end
+		Ustat[K] = Wmax - somme # we still need to compute the resulting sum of ranks to make sure it sums to Wmax
+		acceptable = true
+		for k in 1:K
+			if ((Ustat[k] < 0) || (Ustat[k] > n[k]*(N-n[k])))
+				acceptable = false
+			end
+		end
+		if acceptable == true
+			Ustattrunc = Ustat[1:K-1]
+			#print(" ", Ustattrunc)
+			total = pdf(approximatmultiMW, Ustattrunc)
+			W[coord...] = total
+		end
+	end
+	
+	inverse = 1.0 / sum(W)
+	W .*= inverse
+	return W
 end
 
 export multiMWrecur

@@ -996,10 +996,50 @@ The standard ANOVA provides the following results:
     \caption{ANOVA of Borkowski data}\label{tabl.ANOVAborkowski}
 \end{table} 
 
+\subsection{The multivariate shifted Mann-Whitney distribution}
+We now consider the case where we have an experiments with a factor having \(I\) possible values. For each we will compute the Mann-Whitney U staistic. 
+For each case, we have \(n_i\) observations \(X_{i1},\ldots,X{in_i}\), for a total of \(N=\sum_i n_i\) measurements. For the \(i\)-th case we 
+compute \(U_i\) which compares its \(n_i\) obeservations against the remaining \(N-n_i\) others. We therefore get a vector of random variables 
+\(\mathbf{U} = [U_1, \ldots, U_I]\), and the sum of all \(U_i\)s is equal to \(T=({(\sum_i n_i)}^2 - \sum_i n_i) / 2\). 
+
+We have that \( U_i \in s_i = \{0,\ldots, n_i(N-n_i)\} \), so that \(mathbf{U}\) is defined on the cartesian product of those \(I\) finite sets. However, 
+since the sum of all elements of \(\mathbf{U}\) is always equal to \(T\), the distribution is degenerated. 
+We will therefor restrict our analysis to \(U_1, \ldots,U_{I-1}\), which is defined on \(\mathbf{S}\) the subset of \(\prod_{i=1}^{I-1} s_i\) with the restriction 
+that \(\sum_{i=1}^{I-1} U_i < \leq T\).
+
+Under the hypothesis that the factor has no influence whatsoever on the probability distribution of the measurements, the distribution of 
+\(\mathbf{U}\) is similar to the Mann-Whitney distribution and requires a recursive formula to be computed. We call this distribution 
+the multivariate Mann-Whitney distribution. Hence,
+\[
+w(u_1,\ldots,u_I)  = P(U_1=u_1, \ldots,U_I=u_I) \text{ where } [u_1,\ldots,u_I] \in \mathbf{S}
+\]
+form the basis for a multivariate shifted Mann-Whitney distribution defined by:
+\[
+P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) = P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) = 
+\frac{w(\mathbf{u}) }{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )} \prod_{i=1}^{I-1} 
+{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{n_i (N-n_i) - u_i}.
+\]
+where the normalizing constant \(K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )\) is defined by 
+\[
+K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) = \sum_\mathbf{S} w(\mathbf{u}) \prod_{i=1}^{I-1} 
+{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{n_i (N-n_i) - u_i}
+\]
+and the parameters \([\mathbf{\lambda}] = [\lambda_1, \ldots,\lambda_{I-1}]\) and \([\mathbf{\eta}] = [\eta_1, \ldots, \eta_{I-1}]\) have the 
+same characteristics as in the univariate case.
+
+\[
+\log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right) = \log(w(\mathbf{u})) + \sum_{i=1}^{I-1} u_i \log(1-\lambda_i) + (N-u_i)\log(1-\eta_i)
+- \log \left( K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) \right)
+\]
+
+\[
+\frac{d \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i} = 
+\]
+
 \subsection{The \(2 \times J\) experiment}\label{sect.2xJ}
-Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment where 
-the first factor takes only two possible values while the second has \(J > 2\) cases. For each \(J\) cases we have 
-\(n_j\) and \(m_j\) observations \(X_{ijk}\) where \(i=1,2\), \(j=1,\ldots,J\) and \(k=1,\ldots,n_{ij}\). 
+Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( I \times 2\) experiment where 
+the first factor takes \(I\) possible values while the second has 2 cases. For each \(I\) cases we have 
+\(n_i\) and \(m_i\) observations \(X_{ijk}\) where \(i=1,\ldots,I\), \(j=1,2\) and \(k=1,\ldots,n_{ij}\). 
 
 There are two ways to look at the problem. The first one is rather simple. We can divide the experiment into \(J\) experiments 
 with two possible outcome. In this case we have \(J\) parameters \(\lambda_1,\ldots,\lambda_J\) which, under the null hypothesis, 
@@ -1028,14 +1068,15 @@ or by~\cite{mayer}, as a special case with \(J=3\):
 \[
 \begin{aligned}
 (r_1,r_2,r_3)W(n_1,n_2,n_3) =& (r_1-N,r_2,r_3)W(n_1-1,n_2,n_3) \\
-& + (r_1,r_2-N,r_3)W(n_1,n_2-1,n_3) + (r_1,r_2,r_3-N)W(n_1,n_2,n_3-1)
+& + (r_1,r_2-N,r_3)W(n_1,n_2-1,n_3) + (r_1,r_2,r_3-N)W(n_1,n_2,n_3-1) \\
+(r_1,\ldots,r_I)W(n_1,\ldots,n_I) =& \sum_{i=1}^I (r_1,\ldots,r_i-N,\ldots,r_I)W(n_1,\ldots,n_i-1,\ldots,n_I)
 \end{aligned}
 \]
 
 Again, we assume that the distribution of \(\mathbf{U}\) is given by:
 \begin{equation}
-P_{\boldsymbol{\lambda \eta}} \left( \mathbf{u} \right) = w(\mathbf{u}) \prod_{j=1}^{J-1} 
-\frac{{(1-\lambda_j)}^{u_j} {(1-\eta_j)}^{n_j m_j - u_j}}{K_{n,m}(\lambda_j)K_{n,m}(\eta_j)}
+P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) = \frac{w(\mathbf{u}) }{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )} \prod_{i=1}^{I-1} 
+{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{n_i (N-n_i) - u_i}
 \label{eq.prob1XJ}
 \end{equation}
 The last group is simply ignored in equation~\ref{eq.prob1XJ} as in the \(2 \times 2 \) case because it provide no additional information.
@@ -1055,14 +1096,12 @@ and the logarithm of the maximum likelihood is given by:
     \sum_{j=1}^{J-1} {u_j}\log(1-\lambda_j) + ({n_j m_j - u_j})\log(1-\eta_j)
 \]
 
-A result from~\cite{kruskal2} states that the vector of the fololowing 
-statistics~\footnote{the LHS is from the quoted text using the sum of ranks \(R_i\), the RHS is simply rewritten using 
-the Mann-Whitney statistic \(U_i=R_i-n_i(n_i+1)/2\).}
+It follows readily from a result in~\cite{kruskal2} that the distribution of the \(J\)-dimensional vector made of the following random variables
 \[
-\sqrt{12} \, \frac{R_i - n_i (N+1)/2}{N^{3/2}} = \sqrt{12} \, \frac{U_i - n_i (N-n_i)/2}{N^{3/2}} 
+Z_i = \sqrt{12} \, \frac{U_i - n_i (N-n_i)/2}{N^{3/2}} 
 \]
 can be approximated by a multivariate normal distribution of zero mean and covariance matrix whose \(i,j\) entry is equal to 
-\(\delta_{ij} n_i/N - (n_i n_j)/N^2\)
+\(\delta_{ij} n_i/N - (n_i n_j)/N^2\).
 
 \subsection{The \(I \times J\) experiment}\label{sect.IxJ}
 

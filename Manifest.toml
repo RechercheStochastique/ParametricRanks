@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "d662264aabb7a9ef977cd66e37da73f70b3d5195"
+project_hash = "c875adedd30be8733379da111d3e2d16cb6d67a0"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "bbc22a9a08a0ef6460041086d8a7b27940ed4ffd"
@@ -55,7 +55,7 @@ uuid = "66dad0bd-aa9a-41b7-9441-69ab47430ed8"
 version = "1.1.3"
 
 [[deps.AltRanks]]
-deps = ["Combinatorics", "DataFrames", "Distributions", "Documenter", "FreqTables", "GLM", "LaTeXStrings", "Latexify", "NamedArrays", "Optim", "Plots", "PolyLog", "PrettyTables", "RDatasets", "Random", "Revise", "SpecialFunctions", "Statistics", "StatsBase"]
+deps = ["Combinatorics", "DataFrames", "Distributions", "Documenter", "FreqTables", "GLM", "LaTeXStrings", "Latexify", "LinearAlgebra", "NamedArrays", "Optim", "Plots", "PolyLog", "PrettyTables", "RDatasets", "Random", "Revise", "SpecialFunctions", "Statistics", "StatsBase"]
 path = "."
 uuid = "c2040575-168f-41f1-858b-e85cb9b0504f"
 version = "0.1.0"

@@ -1,4 +1,4 @@
-\contentsline {section}{\numberline {1}Introduction}{1}{}%
+\contentsline {section}{\numberline {1}Introduction}{2}{}%
 \contentsline {section}{\numberline {2}Comparing two populations with ranks}{3}{}%
 \contentsline {subsection}{\numberline {2.1}Low shifted Wilcoxon distributions}{4}{}%
 \contentsline {subsection}{\numberline {2.2}Asymptotic approximation}{8}{}%
@@ -7,8 +7,9 @@
 \contentsline {section}{\numberline {4}Experiment with two factors}{13}{}%
 \contentsline {subsection}{\numberline {4.1}The \(2 \times 2\) experiment}{14}{}%
 \contentsline {subsection}{\numberline {4.2}Two examples}{17}{}%
-\contentsline {subsection}{\numberline {4.3}The \(2 \times J\) experiment}{19}{}%
-\contentsline {subsection}{\numberline {4.4}The \(I \times J\) experiment}{20}{}%
-\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{20}{}%
-\contentsline {section}{\numberline {6}Conclusions}{20}{}%
-\contentsline {section}{\numberline {A}Simulation comparaisons}{20}{}%
+\contentsline {subsection}{\numberline {4.3}The multivariate shifted Mann-Whitney distribution}{19}{}%
+\contentsline {subsection}{\numberline {4.4}The \(2 \times J\) experiment}{20}{}%
+\contentsline {subsection}{\numberline {4.5}The \(I \times J\) experiment}{21}{}%
+\contentsline {section}{\numberline {5}Examples of use and comparison with other methods}{21}{}%
+\contentsline {section}{\numberline {6}Conclusions}{21}{}%
+\contentsline {section}{\numberline {A}Simulation comparaisons}{21}{}%
