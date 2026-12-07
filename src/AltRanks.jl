@@ -6,34 +6,6 @@ const LIMITETHRESHOLD = 0.9999999
 using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrings, Distributions, GLM, LinearAlgebra 
 using StatsBase, Documenter, SpecialFunctions, PolyLog, DataFrames, Random, Statistics, PrettyTables, Revise
 
-#=
-function funiMW(n::Int, m::Int)
-	frequencies = funiMW2(n, m)
-	freq_distance = prop(frequencies)
-	w = collect(freq_distance)
-	cdf = zeros(Float64, size(w)[1])
-	cdf[1] = w[1]
-	for k in 2:size(w)[1]
-		cdf[k] = cdf[k-1] + w[k]
-	end
-	return(cdf)
-end
-
-function funiMW2(n::Int, m::Int)
-	iter_combi = CoolLexCombinations(n+m,n)
-	vect_combi = collect(iter_combi)
-	vect_distance = zeros(Integer, size(vect_combi)[1])
-	min = Integer(n*(n+1)/2)
-	k = 1
-	for item in vect_combi
-		vect_distance[k] = sum(item) - min
-		k += 1
-	end
-	frequencies = freqtable(vect_distance)
-	return(frequencies)
-end
-=#
-
 function asymptoticuniSMW(n::Integer, m::Integer, lambda::Float64)
 	mu = n*m/2.0
 	sigma2 = n*m*(n+m+1)/12.0
@@ -117,8 +89,8 @@ export uniMW
 """
 	struct uniMW(n::Integer, m::Integer) <: DiscreteUnivariateDistribution
 
-This is the Wilcoxon-Mann-Whitney distribution. It starts at 0, so it is the Wilcoxon distribution minus n(m+1)/2. It
-inherits all the methods of a DiscreteUnivariateDistribution except for the moment generating function and the characteristic function.
+This is the univariate Mann-Whitney distribution. 
+It inherits all the methods of a DiscreteUnivariateDistribution.
 """
 struct uniMW <: DiscreteUnivariateDistribution
 	n::Int
@@ -140,6 +112,37 @@ struct uniMW <: DiscreteUnivariateDistribution
 	function uniMW(n::Int, m::Int)
 		 return uniMW(n, m, true)
 	end
+end
+
+# validateuniMW returns true if all is well and false if not
+function validateuniMW(wil::uniMW)::Bool
+	frequences = uniMWfreq(wil.n, wil.m)
+	if sum(frequences) != binomial(wil.n+wil.m, wil.n)
+		return false
+	end
+	moyenne = 0.0
+	variance = 0.0
+	for i in 2:size(wil.cdf)
+		moyenne += (i-1) * (wil.cdf[i] - wil.cdf[i-1])
+		variance += (i-1) * (wil.cdf[i] - wil.cdf[i-1])
+	end
+	variance =- (moyenne * moyenne)
+	if wil.exact == true
+		if moyenne != mean(wil)
+			return false
+		end
+		if variance != var(wil)
+			return false
+		end
+	else
+		if ((moyenne - mean(wil)) / mean(wil)) > 0.0001
+			return false
+		end
+		if ((variance - var(wil)) / var(wil)) > 0.0001
+			return false
+		end
+	end
+	return true
 end
 
 function prtuniMW(io::IO, wil::uniMW)
@@ -227,7 +230,7 @@ export uniSMW
 """
 	struct uniSMW(n::Integer, m::Integer, param) <: DiscreteUnivariateDistribution
 
-This is the shifted Wilcoxon-Mann-Whitney distribution. It
+This is the shifted Mann-Whitney distribution. It
 inherits all the methods of a DiscreteUnivariateDistribution except for the moment generating function and the characteristic function.
 """
 struct uniSMW <: DiscreteUnivariateDistribution
@@ -646,7 +649,7 @@ end
 function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, pdf::Array{Float64})
 	I = size(lambda_eta)[1]
 	N = sum(n)
-	Wmax = Int64(N*(N+1)/2)
+	sumRmax = Int64(N*(N+1)/2)
 	for j in 1:length(pdf)
 		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
 		#coord = coord .- 1 # shift to 0 based values (again!)
@@ -655,7 +658,7 @@ function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, pdf::
 			pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[i][1])^(coord[i]-1) * (1.0 - lambda_eta[i][2])^(max - coord[i] + 1)
 		end
 		max = n[I] * (N - n[I]) 
-		coordI = Wmax - sum(coord) # to get the last value of U
+		coordI = sumRmax - sum(coord) # to get the last value of U
 		pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[I][1])^(coordI-1) * (1.0 - lambda_eta[I][2])^(max - coordI + 1)
 	end
 	K = sum(pdf)
@@ -721,24 +724,26 @@ function Distributions.entropy(d::multiMW, base::Real)
 	return sigma
 end
 
-function Distributions.insupport(d::multiMW, x::AbstractArray)::Bool
+function Distributions.insupport(d::Union{multiMW,multiSMW}, x::AbstractArray)::Bool
 	if size(x)[1] != length(d) 
 		return false
 	end
 	N = sum(d.n)
-	Wmax = N*(N+1)/2
+	N2 = sum(n .* n)
+	maxU = Int64.((n .* (N .- n)) ./ 2)
+	sumUmax = Int64((N^2 - N2) / 2)
 	if isa(x, Vector) == true
-		if sum(x) != Wmax
+		if sum(x) != sumUmax
 			return false
 		end
 		for i in 1:length(d)
-			if (x[i] < d.min[i]) || (x[i] > d.max[i])
+			if (x[i] < 0) || (x[i] > maxU[i])
 				return false
 			end
 		end
 	else
 		for j in 1:size(x)[2]
-			if sum(x[:,j]) != Wmax
+			if sum(x[:,j]) != sumUmax
 				return false
 			end
 		end
@@ -823,7 +828,7 @@ function multiMWpdf(n::Vector{Int64})
 	ranksum, min, max, W = prepareMWpdf(n)
 	K = size(n)[1]
 	N = sum(n)
-	Wmax = Int64(N*(N+1)/2)
+	sumRmax = Int64(N*(N+1)/2)
 	grandtotal = 0.0
 	for j in 1:length(W)
 		coord = collect(Tuple(CartesianIndices(W)[j]))
@@ -832,7 +837,7 @@ function multiMWpdf(n::Vector{Int64})
 			ranksum[i] = coord[i] + min[i] - 1
 			somme += ranksum[i]
 		end
-		ranksum[K] = Wmax - somme 
+		ranksum[K] = sumRmax - somme 
 		acceptable = true
 		for k in 1:K
 			if ((ranksum[k] < min[k]) || (ranksum[k] > max[k]))
@@ -866,7 +871,7 @@ function approxmultiMWpdf(n::Vector{Int64})
 	meantrunc = normalmean[1:K-1]
 	covtrunc = covnormal[1:K-1, 1:K-1]
 	approximatmultiMW = MvNormal(meantrunc, covtrunc)
-	Wmax = Int64((N^2 - N2) / 2) #Int64(N*(N+1)/2)
+	sumUmax = Int64((N^2 - N2) / 2) #Int64(N*(N+1)/2)
 	for j in 1:length(W)
 		coord = collect(Tuple(CartesianIndices(W)[j]))
 		somme = 0
@@ -874,7 +879,7 @@ function approxmultiMWpdf(n::Vector{Int64})
 			Ustat[i] = coord[i] - 1
 			somme += Ustat[i]
 		end
-		Ustat[K] = Wmax - somme # we still need to compute the resulting sum of ranks to make sure it sums to Wmax
+		Ustat[K] = sumUmax - somme # we still need to compute the resulting sum of ranks to make sure it sums to sumRmax
 		acceptable = true
 		for k in 1:K
 			if ((Ustat[k] < 0) || (Ustat[k] > n[k]*(N-n[k])))
@@ -883,7 +888,6 @@ function approxmultiMWpdf(n::Vector{Int64})
 		end
 		if acceptable == true
 			Ustattrunc = Ustat[1:K-1]
-			#print(" ", Ustattrunc)
 			total = pdf(approximatmultiMW, Ustattrunc)
 			W[coord...] = total
 		end
