@@ -1002,14 +1002,14 @@ compute \(U_i\) which compares its \(n_i\) obeservations against the remaining \
 
 We have that \( U_i \in s_i = \{0,\ldots, n_i(N-n_i)\} \), so that \(mathbf{U}\) is defined on the cartesian product of those \(I\) finite sets. However, 
 since the sum of all elements of \(\mathbf{U}\) is always equal to \(T\), the distribution is degenerated. 
-We will therefor restrict our analysis to \(U_1, \ldots,U_{I-1}\), which is defined on \(\mathbf{S}\) the subset of \(\prod_{i=1}^{I-1} s_i\) with the restriction 
+We will therefor restrict our analysis to \(U_1, \ldots,U_{I-1}\), which is defined on \(\mathbf{S}\) the subset of \( s_1 \times \cdots \times s_{I-1}\) with the restriction 
 that \(\sum_{i=1}^{I-1} U_i \leq T\).
 
 Under the hypothesis that the factor has no influence whatsoever on the probability distribution of the measurements, the distribution of 
 \(\mathbf{U}\) is similar to the Mann-Whitney distribution and requires a recursive formula to be computed. We call this distribution 
 the multivariate Mann-Whitney distribution. Hence,
 \[
-w(u_1,\ldots,u_I)  = P(U_1=u_1, \ldots,U_I=u_I) \text{ where } [u_1,\ldots,u_I] \in \mathbf{S}
+w(u_1,\ldots,u_{I-1})  = P_{00}(U_1=u_1, \ldots,U_I=u_{I-1}) \text{ where } [u_1,\ldots,u_{I-1}] \in \mathbf{S}
 \]
 form the basis for a multivariate shifted Mann-Whitney distribution defined by:
 \[
@@ -1019,44 +1019,84 @@ P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) = P_{\boldsymbol{\lambd
 \]
 where \(m_i = n_i(N-n_i)\) is the maximum value of \(U_i\) and the normalizing constant \(K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )\) is defined by 
 \[
-K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) = \sum_{\mathbf{u} \in \mathbf{S}} w(\mathbf{u}) \prod_{i=1}^{I-1} 
-{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{m_i - u_i}
+K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) = \sum_{\mathbf{v} \in \mathbf{S}} w(\mathbf{v}) \prod_{k=1}^{I-1} 
+{(1-\lambda_k)}^{v_k} {(1-\eta_k)}^{m_k - v_k}
 \]
 and the parameters \([\mathbf{\lambda}] = [\lambda_1, \ldots,\lambda_{I-1}]\) and \([\mathbf{\eta}] = [\eta_1, \ldots, \eta_{I-1}]\) have the 
 same characteristics as in the univariate case.
 
 \[
-\log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right) = \log(w(\mathbf{u})) + \sum_{i=1}^{I-1} u_i \log(1-\lambda_i) + (m_i-u_i)\log(1-\eta_i)
+\log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) \right) = \log(w(\mathbf{u})) + \sum_{i=1}^{I-1} u_i \log(1-\lambda_i) + (m_i-u_i)\log(1-\eta_i)
 - \log \left( K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) \right)
 \]
 
 But
 \[
-\frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i} = \frac{-u_i}{1-\lambda_i} + 
-\frac{u_i}{(1-\lambda_1)}\sum_{\mathbf{u} \in \mathbf{S}}
-w(\mathbf{u})\prod_{k=1}^{I-1} {(1-\lambda_k)}^u_i {(1-\eta_i)}^{m_i-u_i}
+\frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i} =  
+\sum_{\mathbf{v} \in \mathbf{S}} \frac{-v_i}{(1-\lambda_i)}
+w(\mathbf{v})\prod_{k=1}^{I-1} {(1-\lambda_k)}^{v_k} {(1-\eta_i)}^{m_k-v_k}
 \]
 
 So,
 \[
-\frac{d \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i} = \frac{-u_i}{1-\lambda_i} + 
-\frac{1}{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )}\sum_{\mathbf{u} \in \mathbf{S}} \frac{u_i}{(1-\lambda_1)}
-w(\mathbf{u})\prod_{k=1}^{I-1} {(1-\lambda_k)}^{u_i} {(1-\eta_i)}^{m_i-u_i}
+\begin{aligned}
+\frac{d \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i} =& 
+\frac{-u_i}{1-\lambda_i} - \frac{\frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i}}{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}  \\
+=& \frac{-u_i}{1-\lambda_i} - 
+\frac{1}{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )}\sum_{\mathbf{v} \in \mathbf{S}} \frac{-v_i}{(1-\lambda_i)}
+w(\mathbf{v})\prod_{k=1}^{I-1} {(1-\lambda_k)}^{v_k} {(1-\eta_i)}^{m_k-v_k}
+\end{aligned}
 \]
 
-\[
-\frac{d^2 \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i^2} = \frac{-u_i}{{(1-\lambda_i)}^2} +
+\begin{equation}
+\frac{d^2 \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i^2} = \frac{-u_i}{{(1-\lambda_i)}^2} -
 \frac{1}{{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}^2} \left( 
     \frac{d^2 K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i^2} K_{\mathbf{n}}(\boldsymbol{\lambda, \eta}) - 
-    {\left[ \frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i} K_{\mathbf{n}}(\boldsymbol{\lambda, \eta}) \right]}^2
+    {\left[ \frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i} \right]}^2
     \right)
-\]
+\label{eq.deriveeseconde}
+\end{equation}
 
 Since
 \[
-\frac{d^2 K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i^2} = 
+\frac{d^2 K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i^2} = \sum_{\mathbf{v} \in \mathbf{S}} \frac{v_i^2 -v_i}{{(1-\lambda_i)}^2}
+w(\mathbf{v})\prod_{k=1}^{I-1} {(1-\lambda_k)}^{v_k} {(1-\eta_i)}^{m_k-v_k}
 \]
 
+Set 
+\[B(\mathbf{v}, \boldsymbol{\lambda, \eta}) = w(\mathbf{v})\prod_{k=1}^{I-1} {(1-\lambda_k)}^{v_k} {(1-\eta_i)}^{m_k-v_k} \] 
+then 
+
+\[\frac{d^2 \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i^2} = 
+\sum_{\mathbf{v} \in \mathbf{S}} \frac{v_i^2 -v_i}{{(1-\lambda_i)}^2} B(\mathbf{v}, \boldsymbol{\lambda, \eta}) \]
+
+\[\frac{d \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i} = 
+\sum_{\mathbf{v} \in \mathbf{S}} \frac{-v_i}{{(1-\lambda_i)}} B(\mathbf{v}, \boldsymbol{\lambda, \eta}) \]
+
+\[K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) = \sum_{\mathbf{v} \in \mathbf{S}} B(\mathbf{v}, \boldsymbol{\lambda, \eta})\]
+
+Consider what is in the parenthesis of the second term of the RHS of equation~\ref{eq.deriveeseconde} becomes:
+
+\[
+\begin{aligned}
+&\left( 
+\frac{d^2 K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i^2} K_{\mathbf{n}}(\boldsymbol{\lambda, \eta}) - 
+{\left[ \frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta})}{d\lambda_i} \right]}^2
+\right) =\\
+&\sum_{\mathbf{v} \in \mathbf{S}} \frac{v_i^2 -v_i}{{(1-\lambda_i)}^2} B(\mathbf{v}, \boldsymbol{\lambda, \eta})
+\sum_{\mathbf{w} \in \mathbf{S}} B(\mathbf{w}, \boldsymbol{\lambda, \eta}) -
+\sum_{\mathbf{v} \in \mathbf{S}} \frac{-v_i}{{(1-\lambda_i)}} B(\mathbf{v}, \boldsymbol{\lambda, \eta})
+\sum_{\mathbf{w} \in \mathbf{S}} \frac{-w_i}{{(1-\lambda_i)}} B(\mathbf{w}, \boldsymbol{\lambda, \eta}) =\\
+& \sum_{\mathbf{v} \in \mathbf{S}} \sum_{\mathbf{w} \in \mathbf{S}} \frac{v_i^2 -v_i}{{(1-\lambda_i)}^2} B(\mathbf{v}, \boldsymbol{\lambda, \eta}) 
+B(\mathbf{w}, \boldsymbol{\lambda, \eta}) -
+\sum_{\mathbf{v} \in \mathbf{S}} \sum_{\mathbf{w} \in \mathbf{S}} \frac{v_i w_i}{{(1-\lambda_i)}^2} B(\mathbf{v}, \boldsymbol{\lambda, \eta}) 
+B(\mathbf{w}, \boldsymbol{\lambda, \eta}) =\\
+& \sum_{\mathbf{v} \in \mathbf{S}} \sum_{\mathbf{w} \in \mathbf{S}} \frac{v_i^2 -v_i - v_i w_i}{{(1-\lambda_i)}^2}
+B(\mathbf{v}, \boldsymbol{\lambda, \eta}) B(\mathbf{w}, \boldsymbol{\lambda, \eta}) =
+\sum_{\mathbf{v} \in \mathbf{S}} \sum_{\mathbf{w} \in \mathbf{S}} \frac{v_i (v_i - 1 - w_i)}{{(1-\lambda_i)}^2}
+B(\mathbf{v}, \boldsymbol{\lambda, \eta}) B(\mathbf{w}, \boldsymbol{\lambda, \eta})
+\end{aligned}
+\]
 
 \[
 \frac{d^2 \log\left( P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) \right)}{d \lambda_i \,d \lambda_j} = 
