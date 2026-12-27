@@ -7,6 +7,7 @@
 \usepackage{hhline}
 \usepackage{enumitem}
 \usepackage{multirow}
+\usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{subfig}
@@ -17,7 +18,9 @@
 \graphicspath{ {./images/} }
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
-%\usepackage{pgfplots}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
 \usepackage{url}
 \usepackage{csquotes}
 %\usepackage{unicode-math}
@@ -27,12 +30,6 @@
   \small	
   \textbf{\textit{Keywords---}} #1
 }
-
-%\pgfplotsset{width=10cm,compat=1.9}
-
-% We will externalize the figures
-%\usepgfplotslibrary{external}
-%\tikzexternalize
 
 \hyphenation{classi-fi-ca-tion}
 \hyphenation{diffe-rent}
@@ -47,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-We propose a method, based on ranks to perform hypothesis testing of factorial models with more than one factor.
+We propose a method, based on ranks to perform hypothesis testing of \(I\times J\) factorial models.
 \end{abstract}
 
 \keywords{Factorial model, ANOVA, ranks, nonparametric, parameter estimation, hypothesis testing, maximum likelihood ratio test.}
@@ -56,7 +53,7 @@ We propose a method, based on ranks to perform hypothesis testing of factorial m
 
 \pagenumbering{arabic}
 
-\section{Introduction}
+\section{Introduction}\label{sect.intro}
 ANalysis Of VAriance (ANOVA) is arguably one of the greatest ahivement in the theory of statistics. Experiments with one or more factors are common practices in applied sciences. If 
 someone want to verify if these factors have a significative effect on the observations, ANOVA provides a simple and elegant way to do so. 
 The theory is well developed and the method is widely used in practice. The model underlying the theory is linear and a statistical test of hypothesis is done on the 
@@ -66,17 +63,17 @@ so-called ``null hypothesis'', noted \(\mathcal{H}_0\) that some parameters of t
 One of the main reason for the success of ANOVA is the natural way that variance is
 decomposed into the effect of the factors and the remaining variance left once the impact of model is removed. The formula make sense event before 
 probabilities are considered. As a matter of fact, one could argue that the ANOVA table can be explained and justified almost entirely without considering 
-probabilities. These are only needed at the end to compute the p-value, providing a maximum value over which there is an agreement that the null
+probabilities. These are only needed at the end to compute the so-called p-value, providing a maximum value over which there is an agreement that the null
 hypothesis of not significant parameters,should be rejected. The assumption of a normally distributed independant random noise with constant 
-variance is only needed then to provide a limit that makes sense.
+variance is only needed to provide an acceptation/rejection threshold that makes sense.
 
 Issues with ANOVA are well known since it has been studied extensively in the past to validate, or not, its power. One of the main weakness is its lack of 
 robustness raising concerns about the p-value for small samples or with random errors having distribution very dissimilar to the Gauss-Laplace equation.
-The introduction of rank based tests of hypothesis was mainly drived by the need to find an alternative not suffering the same shortcommings. 
-Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruscal-Wallis statistics
-has remained the limits so far given that the behaviour of the ranks when comparing populations influenced by two or more 
-factors does not have a simple distribution even under the null hypothesis. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
-will discuss the correlation Spearman coefficient, Kendall's \(\tau\) or regression analysis. However, the full potential of ANOVA to treat 
+The introduction of rank based tests of hypothesis was mainly drived by the need to find a alternatives not requiring this assumption. 
+Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruskal-Wallis statistics
+has remained the limits so far. The behaviour of the ranks, when comparing two or more populations tha do have exactly the same distribution,
+is complex and will depend on the differences. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
+will discuss the correlation Spearman coefficient, Kendall's \(\tau \) or regression analysis. However, the full potential of ANOVA to treat 
 experiments with an arbitrary number of factors has not been matched by a similar rank based methodology. Alternative approaches have been proposed, 
 such as the rank transform method~\cite{conover} or the aligned rank transform method~\cite{mansouri}.
 
@@ -94,7 +91,7 @@ and p-values.
 
 In Section~\ref{sect.twopopulations} we present our model governing the distribution of the ranks under the hypothesis of two different populations. This allows us to provide 
 an estimation of the unique parameter characterizing this distribution. In Section~\ref{sect.simulations} we look, via Monte-Carlo simulations, at 
-how well ourm model fits the result of ranking two populations with probability distribution functions differing by a shif in mean.
+how well our model fits the result of ranking two populations with probability distribution functions differing by a shif in mean.
 In Section~\ref{sect.2x2} we then use this model to provide the estimation of the joint 
 distribution of four populations of a \(I \times J\) factorial model. Starting with the simpler \(2 \times 2\) case we generalize it to an arbitrary
 number of cases for each treatment. Some examples of use are provided with the equivalent ANOVA analysis and rank transform method in 
@@ -110,7 +107,8 @@ X_{ijk}=\mu+\tau_i+\beta_j+{(\tau\beta)}_{ij} + \epsilon_{ijk}
     j = 1, \ldots, J \\
     k = 1, \ldots, n_{ij} 
 \end{cases}
-\end{equation}\label{eq.ANOVAIxJ}
+\label{eq.ANOVAIxJ}
+\end{equation}
 and \(\epsilon_{ijk}\) are independant, identically distributed white noise with a normal distribution with mean 0 and variance \(\sigma \). The 
 \(X\)s are therefore all normally distributed differing only potentially in mean.
 
@@ -119,77 +117,103 @@ on this matter and it is still widly used in experimental sciences.
 
 \section{Comparing two populations with ranks}\label{sect.twopopulations}
 Assume that we want to perform a statistical comparison of two populations using ranks~\cite{lehmannranks}. 
-If we have \(n\) observations \(X_1,\ldots,X_n\) from the first group with continous 
-probability distribution \(f\) and \(m\) observations \(Y_1,\ldots,Y_m\) from the second with probability distribution \(g\). 
+If we have \(n_1\) observations \(X_1,\ldots,X_{n_1}\) from the first group with continous 
+probability distribution \(f\) and \(n_2\) observations \(Y_1,\ldots,Y_{n_2}\) from the second with probability distribution \(g\). 
 Instead of performing statistical analysis on the measurements, we can use the Mann-Whitney statistic:
 \[
-U = \sum_{i=1}^m \# \{j\,:\, Y_j < X_i\}
+U = \sum_{i=1}^{n_1} \# \{j\,:\, Y_j < X_i\}
 \]
-The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon rank sum~\cite{wilcoxon} minus \(n(n+1)/2\).
+The Mann-Whitney~\cite{mann} statistics is equal to the Wilcoxon rank sum~\cite{wilcoxon} minus \(n_1(n_1 +1)/2\), so its distribution is defined 
+one the set \(\{0,\ldots,n_1n_2\}\).
 
-There are \(B=\binom{n+m}{n}\) ordering of the \(n+m\) observations of the two groups. Under the null hypothesis \(\mathcal{H}_0\) that the probability distributons 
+There are \(B=\binom{n_1+n_2}{n_1}\) ordering of the \(n_1+n_2\) observations of the two groups. Under the null hypothesis \(\mathcal{H}_0\) that the probability distributons 
  \(f\) and \(g\) are the same, then the distribution of the statistic \(U\) can be easily computed given that all \(B\) results have the same probability. The 
 probability than \(U\) has a given value \(u\) is therefore equal to the number of rank configurations such that \(U = u\). There is no closed-form expression 
-for that finite probability distribution, but tables, for different values of \(n\) and \(m\), are availables and most statistical packages
+for that finite probability distribution, but tables, for different values of \(n_1\) and \(n_2\), are availables and most statistical packages
 will also provide them. So, let
 \begin{equation}
-P_0\left( U = u \right) = P_0\big(u) = w_u \; \; u=0,\ldots,nm
-\end{equation}\label{eq.prowilcoxon}
-We call equation~\ref{eq.prowilcoxon} the Wilcoxon distribution.
+P_0\left( U = u \right) = P_0\big(u) = w_{\mathbf{n}}(u) \; \; u=0,\ldots,n_1 n_2
+\label{eq.prowilcoxon}
+\end{equation}
+where \(\mathbf{n} = [n_1, n_2]\).
+
+We call equation~\ref{eq.prowilcoxon} the Mann-Whitney distribution.
 The index 0 for the probability symbol will become clear in Section~\ref{sect.lowshift} below. 
 We have the following property for \(P_0\):
-\[
+\begin{equation}
 \begin{aligned}
-	w_0 =& w_{nm} = {\binom{n+m}{n}}^{-1} \\
-	E_0\left[ U \right] =& \sum_{u=0}^{nm} u\,w_u = \frac{nm}{2} \\
-	V_0 \left[ U \right] =& \sum_{u=0}^{nm} {\left(u- \frac{nm}{2}\right)}^2 \,w_u = \frac{nm(n+m+1)}{12}
+	w_{\mathbf{n}}(0) = & w_{\mathbf{n}}(1) = w_{\mathbf{n}}(n_1 n_2-1) = w_{\mathbf{n}}(n_1 n_2) = {\binom{n_1+n_2}{n_1}}^{-1} \\
+	E_0\left[ U \right] =& \sum_{u=0}^{n_1n_2} u\,w_{\mathbf{n}}(u) = \frac{n_1 n_2}{2} = \mu_{\mathbf{n}}\\
+	V_0 \left[ U \right] =& \sum_{u=0}^{n_1 n_2} {\left(u- \frac{n_1 n_2}{2}\right)}^2 \,w_{\mathbf{n}}(u) = \frac{n_1 n_2(n_1+n_2+1)}{12} = \sigma_{\mathbf{n}}^2
 \end{aligned}
-\]
+\label{eq.paramwilcoxon}
+\end{equation}
 
-\subsection{Low shifted Wilcoxon distributions}\label{sect.lowshift}
+The values of the probabilities \(\{w_0(\mathbf{n}),\ldots,w_{n_1 n_2}(\mathbf{n}) \}\) can be computed resursively~\cite{lehmannranks},~\cite{brus} using 
+the following formula:
+\[
+f_{n_1}^{n_2} (u) = f_{n_1-1}^{n_2} (u) + f_{n_1}^{n_2-1} (u-n_1)
+\]
+where \(f_{n_1}^{n_2} (u)\) is the total number of rank arrangment such that the Mann-Whitney \(U\) statistic equals \(u\) for two population of size \(n_1\) 
+and \(n_2\), i.e.~\(w_{\mathbf{n}}(u) = f_{n_1}^{n_2} (u)/ \binom{n_1+n_2}{n_1}\). However, computation of the values 
+\(\{w_{\mathbf{n}}(0),\ldots,w_{\mathbf{n}}(n_1 n_2) \}\) becomes rapidly computer intensive 
+given the factorial growth of the different arrangements. A useful workaround is to use the normal asymptotic distribution of \( U \):
+\[
+\lim_{\mathbf{n}\to\infty} P\left( \frac{U - n_1 n_2/2}{\sqrt{n_1 n_2(n_1+n_2+1)/12}} < x \right) = \Phi(x)
+\]
+allowing us to write: 
+\[
+w_{\mathbf{n}}(u) \approx \Phi\left( \frac{u - n_1 n_2/2 + 1/2}{\sqrt{n_1 n_2(n_1+n_2+1)/12}} \right) - 
+            \Phi\left( \frac{u - n_1 n_2/2 - 1/2}{\sqrt{n_1 n_2(n_1+n_2+1)/12}} \right)
+\]
+when \(n_1\) and \(n_2\) are large. Refinements on this approximation is given by~\cite{iman}. When \(n_1\) is fixed and \(n_2\) becomes large~\cite{buckle} 
+provide also an alternative approximation.
+
+\subsection{Low shifted Mann-Whitney distributions}\label{sect.lowshift}
 We now assume that the distribution of \(U\), under the alternate hypothesis \(\mathcal{H}_A\) that \(f\neq g\), is given by:
  \begin{equation}
- P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_u {(1 - \lambda)}^u}{K(\lambda)}  \; \; \lambda \in[0,1]
-\end{equation}\label{eq.problowdhift}
+ P_\lambda \left( U=u \right) = P_\lambda \left(u \right) = \frac{w_{\mathbf{n}}(u) {(1 - \lambda)}^u}{K_{\mathbf{n}}(\lambda)}  \; \; \lambda \in[0,1]
+\label{eq.problowdhift}
+\end{equation}
 where
  \[
- K(\lambda) = \sum_{u=0}^{nm} w_u {(1 - \lambda)}^u
+ K_{\mathbf{n}}(\lambda) = \sum_{u=0}^{n_1 n_2} w_{\mathbf{n}}(u) {(1 - \lambda)}^u
  \]
 is the normalizing constant for equation~\ref{eq.problowdhift}. We call distribution \(P_\lambda \) 
-the low-shifted Wilcoxon distribution with parameter \(\lambda \) bacause it favour lower ranks for the \(n\) observations from population~1. 
-Note that \(K(\lambda) > 0\), \(K(0) = 1\) and \(\lim_{\lambda \to 1} K(\lambda) = w_0\). 
+the low-shifted Mann-Whitney distribution with parameter \(\lambda \) because it favour lower ranks for the \(n_1\) observations from population~1. 
+Note that \(K_{\mathbf{n}}(\lambda) > 0\), \(K_{\mathbf{n}}(0) = 1\) and \(\lim_{\lambda \to 1} K_{\mathbf{n}}(\lambda) = w_{\mathbf{n}}(0)\). 
 
 Histograms of this distribution
-for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is prgressively shifted to lower 
-values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Wilcoxon distribution, 
+for different values of \(\lambda \) are shown in Figure~\ref{fig:histogram}. As can be seen, the distribution is progressively shifted to lower 
+values as \(\lambda \) increases. The case \(\lambda=0\) corresponds to the standard Mann-Whitney distribution, 
 valid under the null hypothesis of no difference between the probability distributions of the two populations.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon10.png}
         \caption{\(\lambda = 0.1\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon20.png} 
         \caption{\(\lambda=0.2\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon30.png} 
         \caption{\(\lambda=0.3\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
 		\includegraphics[width=0.92\textwidth]{Shiftedwilcoxon50.png}
         \caption{\(\lambda=0.5\)}
     \end{subfigure}
-    \caption{The shiftedwilcoxon distribution with different values of \(\lambda\) when \(n=6, m=7\)}\label{fig:histogram}
+    \caption{The shiftedwilcoxon distribution with different values of \(\lambda \) when \(n_1=6, n_2=7\)}\label{fig:histogram}
 \end{figure}
 
-Assuming that \(U\) has a low-shifted Wilcoxon distributions under \(\mathcal{H}_A\) is of course arbitrary. But, not more that the standard assumption of independant, 
+Assuming that \(U\) has a low-shifted Mann-Whitney distributions under \(\mathcal{H}_A\) is, of course, arbitrary. But, not more that the standard assumption of independant, 
 identically distributed errors with a \(N(0,\sigma)\) distribution.
 As long as the theory leads to meaningfull testing statistics, the true, but unknown, distribution of \(U\) is only relevant when the rejection 
 region for \(\mathcal{H_0}\) is set. We shall discuss later in Section~\ref{sect.simulations} how well it fits with standard continuous distributions.
@@ -198,414 +222,398 @@ One can see in Figure~\ref{fig:likelihood}, examples of \(P_\lambda(U)\) for dif
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.8\textwidth]{likelihoodlambdabyU.png}
-\caption{ \(P_\lambda (U)\) as a function of \(\lambda\), when \(n=6, m=7\)}\label{fig:likelihood}
+\caption{ \(P_\lambda (U)\) as a function of \(\lambda \), when \(n_1=6, n_2=7\)}\label{fig:likelihood}
 \end{figure}
 
-If we seek the maximum likelihood estimator of \(\lambda\), we have three cases. 
+If we seek the maximum likelihood estimator of \(\lambda \) when we observe that \(U=u\), we have three cases. 
 
-Case 1: \(U=0\). The probability of this event is equal to \(w_0/K(\lambda)\). So to maximise, we need to minimize \(K(\lambda)\) and this is reached at 
-\(\lambda = 1\) since the derivative with respect to \(\lambda\) is equal to:
-\[
-\frac{d \,K(\lambda)}{d \lambda} = - \sum_{i=0}^{nm} i\, w_u \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
-\]
+Case 1: \(u=0\). The probability of this event is equal to \(w_{\mathbf{n}}(0)/K_{\mathbf{n}}(\lambda)\). So to maximise, we need to minimize \(K_{\mathbf{n}}(\lambda)\) and this is reached at 
+\(\lambda = 1\) since the derivative with respect to \(\lambda \) is equal to:
+\begin{equation}
+\frac{d \,K_{\mathbf{n}}(\lambda)}{d \lambda} = - \sum_{i=0}^{n_1 n_2} i\, w_{\mathbf{n}}(i) \, {(1- \lambda)}^{i-1} < 0 \; \forall \; \lambda
+\label{eq.derivK}
+\end{equation}
 
-Case 2: \(0 < U < nm/2\). We observe that
-\(P_\lambda \left(0 \right) = w_0 > 0\), \(\lim_{\lambda \to 1} P_\lambda \left(u \right) = 0\) and that 
+Case 2: \(0 < u < n_1 n_2/2\). We observe that
+\(P_\lambda \left(0 \right) = w_0(\mathbf{n}) > 0\), \(\lim_{\lambda \to 1} P_\lambda \left(u \right) = 0\) and that 
 
 \[
-\frac{dP_\lambda \left(u \right)}{d \lambda} = w_u \left( \frac{{-u\,{(1 - \lambda)}^{u-1} \,K(\lambda)
-+ {(1-\lambda)}^u} \, \sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1} \, }{{K(\lambda)}^2}  \right)
+\frac{d P_\lambda \left(u \right)}{d \lambda} = w_{\mathbf{n}}(u) \left( \frac{{-u\,{(1 - \lambda)}^{u-1} \,K_{\mathbf{n}}(\lambda)
++ {(1-\lambda)}^u} \, \sum_{i=1}^{n_1 n_2} i \, w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i-1} \, }{{K_{\mathbf{n}}(\lambda)}^2}  \right)
 \]
-When evaluated at \(\lambda=0\), the derivative equals \(w_u(nm/2-u)\). Therefore the derivative is positive since 
-\(U < nm/2\). This proves that there exist at lest one maximum to the probability when considered 
-as a function of \(\lambda\). To prove uniqueness of the maximum we shall analyse the derivative of the logaritm of \(P_\lambda \left(u \right)\) which 
-is simpler. We have:
+When evaluated at \(\lambda=0\), the derivative equals \((n_1 n_2/2-u) w_{\mathbf{n}}(u)\), which is positive since 
+\(u < n_1 n_2/2\). This proves that there exist at least one maximum to the probability when considered 
+as a function of \(\lambda \). 
+
+Setting \(\hat{\lambda}\) as the root of \( d P_\lambda \left(u \right) / d \lambda \), 
+we have
 \[
-\log P_\lambda \left(u \right) = \log w_u + u \log (1 - \lambda) - \log K(\lambda)
+-u {(1-\hat{\lambda})}^{u-1} K_n(\hat{\lambda}) = -{(1-\hat{\lambda})}^u \sum_{i=1}^{n_1 n_2} i \, w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i-1}
 \]
-so,
+so
 \[
-\frac{d \log P_\lambda \left(u \right)}{d \lambda} = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1}}{K(\lambda)}
- = \frac{-u}{1- \lambda} + \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i}}{(1 - \lambda)K(\lambda)}
+u K_n(\hat{\lambda}) = \sum_{i=1}^{n_1 n_2} i \, w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i}
+\]
+Dividing both sides by \(K_n(\hat{\lambda})\) we get 
+
+\begin{equation}
+u = \frac{ \sum_{i=1}^{n_1 n_2} i \, w_{\mathbf{n}} (i) \, {(1 - \lambda)}^i }{ K_n(\hat{\lambda}) } = E_{\hat{\lambda}} [U]
+\end{equation}\label{eq.esperance}
+
+In other words \(\hat{\lambda} \) is the value of \(\lambda\) that makes the expected value of \(U\) equal to the observed 
+value \(u\).
+
+Also, we have from above
+\[
+u \sum_{i=0}^{n_1 n_2} w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i} = \sum_{i=1}^{n_1 n_2} i \, w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i}
+\]
+so
+\[
+u \, w_{\mathbf{n}}(0) = \sum_{i=1}^{n_1 n_2} (i-1) \, w_{\mathbf{n}}(i) \, {(1 - \lambda)}^{i}
+\]
+The RHS of this is a constant and the LHS is a sum of positive decreasing functions. The root of the derivative of \(P_\lambda \left(u \right)\) 
+is therefore unique.
+
+Case 3: \(u \geq n_1 n_2/2\). Then \(P_\lambda \left(u \right)\) decreases as \(\lambda \) 
+increases, so the maximum is reached at \(\lambda=0\). 
+\newline
+
+Since there is only a finite number of values for \(U\), there are only that same
+number of possible values for \(\hat{\lambda}(U)\). These can be calculated for fixed \(n_1\), \(n_2\) and \(u\in \{0,\ldots,n_1 n_2\} \). 
+If \(\hat{\lambda}(u)\) to be the estimated value of \(\lambda \) when we observe \(U=u\), then 
+it is possible to compute the expected value of our estimator by:
+\begin{equation}
+	E_\lambda \left[\hat{\lambda}(U) \right] = \sum_{u=0}^{n_1 n_2} \hat{\lambda}(u) \frac{w_{\mathbf{n}}(u) {(1 - \lambda)}^u}{K_{\mathbf{n}}(\lambda)}
+\label{eq.expected}
+\end{equation}
+
+The variance can aslo be computed in a similar fashion.
+
+Unfortunately, \(\hat{\lambda}(U)\) is baised. The biais of the estimator is a minor issue, as far as we are 
+concerned, because our main goal is to provide an hypothesis testing methodology. 
+The difference between the expected value of \(\hat{\lambda}(U)\) and \(\lambda \) is shown in Figure~\ref{fig.biaisvariance}. It variance is also presented. 
+As could have been expected, the biais is positive because our estimator will not give negative values when \(U\) 
+has a value larger than \(n_1 n_2/2\), which is still possible, but less likely, if \(\lambda \) is null or 
+very small.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{biaisestimator.png}
+        \caption{\( E_\lambda [\hat{\lambda}(U) ] \) }
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{varianceestimator.png} 
+        \caption{\( V_\lambda [ \hat{\lambda}(U) ] \)}
+    \end{subfigure}
+    \caption{Biais and variance of the estimator \(\hat{\lambda}(U)\) as a function of \(\lambda\) when \(n_1=6, n_2=7\)}\label{fig.biaisvariance}
+\end{figure}
+
+While it is not possible to give a closed form for the biais, it is nevertheless possible to provide a local approximation around \(\lambda=0\) 
+using a Talor series.
+From equation~\ref{eq.expected} we have 
+\[
+E_0 \left[ \hat{\lambda}(U) \right] = \sum_{u-0}^{n_1 n_2} \hat{\lambda}(u) w_{\mathbf{n}}(u) 
 \]
 and
 \[
-\frac{d^2 \log P_\lambda \left(u \right)}{d \lambda^2} = \frac{-u}{{(1- \lambda)}^2} + \left[  
-    \frac{- \sum_{i=2}^{nm} i(i-1) \, w_i \, {(1 - \lambda)}^{i-2} \, K(\lambda) - 
-    {\left( \sum_{i=1}^{nm} i \, w_i \, {(1 - \lambda)}^{i-1} \right)}^2}{{K(\lambda)}^2}    
-\right]
-\]
-
-We see that the first derivative equals \(nm/2-u\) when \(\lambda=0\) and that \(\lim_{\lambda \to 1} \log P_\lambda \left(u \right) = -\infty \). 
-Further, it is obvious that the second derivative is always negative. The root of the first derivative is therefore unique.
-
-Setting \( d \log P_\lambda (u)/d \lambda = 0\) at \(\hat{\lambda}\), we have:
-\[
-u = \frac{\sum_{i=1}^{nm} i \, w_i \, {(1 - \hat{\lambda})}^{i}}{K(\hat{\lambda})} = E_\lambda \left[ U \right]
-\]
-The maximum likelihood estimator \(\hat{\lambda}\) is therefore the value of \(\lambda\) that equates the expected 
-value of \(U\) with the observed value \(u\).
-
-Case 3: \(u \geq nm/2\). Then \(P_\lambda \left(u \right)\) decreases as \(\lambda\) 
-increases, so the maximum is reached at \(\lambda=0\). 
-
-For the case \(0< u < nm/2\)
-we will maximize the logarithm of the probability. 
-For the specific case when \(u=0\), the probability is maximised for \(\lambda=\infty\), which 
-minimises \(K(\lambda)\). 
-
-Since there is only a finite number of values for \(U\), ranging from 0 to \(nm\), there are only that same
-number of possible values for \(\hat{\lambda}(U)\). These can be calculated for any given pair \(n\), \(m\) and \(U\). 
-If we define \(\hat{\lambda}_u\) to be the estimated value of \(\lambda \) when we observe \(U=u\), then 
-it is possible to compute the expected value and the variance of our estimator by:
-\[
 \begin{aligned}
-	E_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} \hat{\lambda}_u \frac{w_u {1 - \lambda}^u}{K(\lambda)} \\
-	V_\lambda(\hat{\lambda}(U)) =& \sum_{u=0}^{nm} {\left( \hat{\lambda}_u - E(\hat{\lambda}(U)) \right)}^2 \, \frac{w_u {1 - \lambda}^u}{K(\lambda)}
+\frac{d E_\lambda \left[ \hat{\lambda}(U) \right]}{d\lambda} = 
+&- \frac{\sum_{u=0}^{n_1 n_2} u \hat{\lambda}(u) w_{\mathbf{n}}(u) {(1-\lambda)}^{u-1} K_{\mathbf{n}}(\lambda) }{{K_{\mathbf{n}}(\lambda)}^2}  \\ 
+& - \frac{\sum_{u=0}^{n_1 n_2} \hat{\lambda}(u) w_{\mathbf{n}}(u) 
+ {(1-\lambda)}^{u} dK_{\mathbf{n}}(\lambda)/d\lambda }{{K_{\mathbf{n}}(\lambda)}^2}
 \end{aligned}
 \]
-
-Since \(\lambda \) is not known, we can't evaluate the expected value or the variance. However, we can estimate them: 
+From equation~\ref{eq.derivK} we have:
 \[
-\begin{aligned}
-	\widehat{E\left( \hat{\lambda}(U) \right)} =& \sum_{u=0}^{nm} \hat{\lambda}_u \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K(\hat{\lambda}_u)} \\
-	\widehat{V\left( \hat{\lambda}(U)\right) } =& \sum_{u=0}^{nm} {\big(\hat{\lambda}_u - 
-        \widehat{E(\hat{\lambda}(U))} \big)}^2 \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K(\hat{\lambda}_u)}
-\end{aligned}
+\frac{dK_{\mathbf{n}}(\lambda)}{d\lambda} \Bigm|_{\lambda=0} = \frac{n_1 n_2}{2}
 \]
+and since \(K_{\mathbf{n}}(0) = 1\), we have:
+\[
+\frac{d E_\lambda \left[ \hat{\lambda}(U) \right]}{d\lambda} \biggm|_{\lambda=0} = 
+-\sum_{u=0}^{n_1 n_2} u \hat{\lambda}(u) w_{\mathbf{n}}(u) - \frac{n_1 n_2}{2} \sum_{u=0}^{n_1 n_2} \hat{\lambda}(u) w_{\mathbf{n}}(u)  
+\]
+Which leads to the following approximation:
+\[
+E_\lambda \left[ \hat{\lambda}(U) \right] \approx  E_0 \left[ \hat{\lambda}(U) \right] - \lambda \left( \sum_{u=0}^{n_1 n_2} u \hat{\lambda}(u) w_{\mathbf{n}}(u) 
++ \frac{n_1 n_2}{2} E_0 \left[ \hat{\lambda}(U) \right] \right)
+\]
+This approximation should be good for small values of \(\lambda\).
 
 The likelihood measured for the value of \(\hat{\lambda}(u)\) is given by 
 \begin{equation}
-P_{\hat{\lambda}_u} \left( U=u \right)= \frac{w_u ({1 - \hat{\lambda}_u})\, u}{K\left(\hat{\lambda}_u \right)} 
-\label{eq.estimatedlikelihood}
+P_{\hat{\lambda}(u)} \left( u \right)= \frac{w_{\mathbf{n}}(u) {(1 - \hat{\lambda}(u))}^u}{K\left(\hat{\lambda}(u) \right)} 
+\label{eq.estimlambda}
 \end{equation}
-Equation~\ref{eq.estimatedlikelihood} will be used below to perform a maximum likelihood ratio test of hypothesis.
+Equation~\ref{eq.estimlambda} will be used below to perform a maximum likelihood ratio test of hypothesis.
 
-\subsection{High shifted Wilcoxon distributions and combining} 
+\subsection{Asymptotic approximation}
+As mentioned in Section~\ref{sect.intro}, when \(n\) and \(m\) are large, the distribution of \( (U-\mu_{n_1 n_2}) /\sigma_{n_1 n_2}\), is approximately equal to 
+a normal distribution with mean 0 and unit variance. It is therefore possible to approximate the value of the normalizing 
+constant by the Laplace transform of a normal distribution. Namely, setting \(U \approx \mu_{n_1 n_2} + \sigma_{n_1 n_2}Z  \), where \(Z\) has 
+a \(N(0,1)\) distribution, we have:
+\begin{equation}
+\begin{aligned}
+K_{\mathbf{n}}(\lambda) =& \sum_{u=0}^{n_1 n_2} w_{\mathbf{n}}(u) {(1-\lambda)}^u = E_0 \left[ {(1-\lambda)}^U \right] \\
+\approx &
+E \left[ {(1-\lambda)}^{\mu_{n_1 n_2} + \sigma_{n_1 n_2}Z } \right] = {(1-\lambda)}^{\mu_{n_1 n_2}} E \left[ { e^{\sigma_{n_1 n_2} \log(1-\lambda) Z } } \right] \\
+= &{(1-\lambda)}^{\mu_{n_1 n_2}} \exp \left( {(\sigma_{n_1 n_2}\log(1-\lambda))}^2 / 2 \right)
+\end{aligned}
+\label{eq.Kapprox1}
+\end{equation}
+
+Similarly, we can also approximate the expected value of \(U\) for a low shifted Mann-Whitney distribution:
+\[
+\begin{aligned}
+E_\lambda \left[ U  \right] = & \frac{\sum_{u=0}^{n_1 n_2} u w_{\mathbf{n}}(u) {(1-\lambda)}^u }{K_{\mathbf{n}}(\lambda)}
+=\frac{E_0 \left[ U {(1-\lambda)}^U \right]}{ E_0 \left[ {(1-\lambda)}^U \right] } \\
+\approx & \frac{E \left[ (\mu_{n_1 n_2} + \sigma_{n_1 n_2} Z) {(1-\lambda)}^{\mu_{n_1 n_2} + \sigma_{n_1 n_2} Z} \right]}{E \left[ {(1-\lambda)}^{\mu_{n_1 n_2} + \sigma_{n_1 n_2}Z } \right]} \\
+= & \frac{\mu_{n_1 n_2} {(1-\lambda)}^{\mu_{n_1 n_2}} E\left[ {(1-\lambda)}^{\sigma_{n_1 n_2} Z} \right]}{ {(1-\lambda)}^{\mu_{n_1 n_2}} E \left[ {(1-\lambda)}^{\sigma_{n_1 n_2}Z } \right] } +
+\frac{\sigma_{n_1 n_2} {(1-\lambda)}^{\mu_{n_1 n_2}} E \left[ Z {(1-\lambda)}^{\sigma_{n_1 n_2} Z} \right] }{ {(1-\lambda)}^{\mu_{n_1 n_2}} E \left[ {(1-\lambda)}^{\sigma_{n_1 n_2}Z } \right] } \\
+= & \mu_{n_1 n_2} +\frac{ \sigma_{n_1 n_2} E \left[ Z e^{\sigma_{n_1 n_2} \log(1-\lambda) Z} \right] }{ E \left[ e^{\sigma_{n_1 n_2} \log(1-\lambda) Z } \right] } \\
+= & \mu_{n_1 n_2} + \sigma_{n_1 n_2}^2 \log(1-\lambda) 
+\end{aligned}
+\]
+
+Using the approximation for \(E_\lambda \left[ U  \right]\) in equation~\ref{eq.esperance} we 
+have the approximate likelihood estimator of \(\lambda\):
+\begin{equation}
+    \hat{\lambda}(u) \approx
+    \begin{cases}
+        1 - \exp \left( \frac{ u - \mu_{n_1 n_2}}{\sigma_{n_1 n_2}} \right) &\text{ when } u<n_1 n_2/2 \\
+        0 &\text{ otherwise}
+    \end{cases}
+\label{eq.approxlambdahat}
+\end{equation}
+
+Using equation~\ref{eq.approxlambdahat} in equation~\ref{eq.Kapprox1} we also get:
+
+\begin{equation}
+K_{\mathbf{n}}\left( \hat{\lambda}(u) \right) \approx \exp \left( \mu_{n_1 n_2} \left( \frac{u-\mu_{n_1 n_2}}{\sigma_{n_1 n_2}} \right) \right) \exp \left( \frac{ {(u-\mu_{n_1 n_2})}^2 }{2} \right)
+\label{eq.Kapprox2}
+\end{equation}
+
+\subsection{High shifted Mann-Whitney distributions and combining} 
 The reasonning we have made above for a shift to lower ranks can be also done for a shift to higher ranks. 
 Instead of reducing the probability of high values of \(U\), the opposit will be done. The equations developped above 
 are still applicable with a slight modification. In order to distinguish between a shift to lower values from a shift to higher 
 values, we will use \(\eta \) instead of \(\lambda \):
 \begin{equation}
-P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_u\, {(1- \eta)}_{nm-u}}{K(\eta)}
+P_\eta \big( U = u \big) = P_\eta \left( u \right) = \frac{w_{\mathbf{n}}(u) \, {(1- \eta)}^{n_1 n_2-u}}{K_{\mathbf{n}}(\eta)}
 \label{eq.probhighshift}
 \end{equation}
-Similarly to the case of the low-shifted distribution, we have 
-And, by virtue of the symetry of the Wilcoxon distribution we have the maximum likelihood estimator of \(\eta\) 
+
+Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(U\) are 
+favoured when \(\eta \) is larger.
+By virtue of the symetry of the Mann-Whitney distribution the maximum likelihood estimator of \(\eta \) 
 satisfying the equation:
 
 \begin{equation}
-\frac{ \sum_{i=0}^{nm} i \, w_i \, {(1-\hat{\eta})}^(nm-i)}{K(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
-\end{equation}\label{eq.estimeta}
+\frac{ \sum_{i=0}^{n_1 n_2} i \, w_{\mathbf{n}}(i) \, {(1-\hat{\eta})}^{(n_1 n_2-i)}}{K_{\mathbf{n}}(\hat{\eta})} = E_{\hat{\eta}}\left[ U \right] = u
+\label{eq.estimeta}
+\end{equation}
 
-By symetry, we have
+Consequently:
 \[
-\hat{\eta}_u = \hat{\lambda}_{nm-U}
+\hat{\eta}_u = \hat{\lambda}_{n_1 n_2-u},
 \]
-so, the computation of \(K(\eta)\) is the same as for \(K(\lambda)\)
-
-Here, the parameter \(\eta \) plays the same role as \(\lambda \) but in the opposite direction. Larger values of \(U\) are 
-favoured.
+the computation of \(K_{\mathbf{n}}(\eta)\) is the same as for \(K_{\mathbf{n}}(\lambda)\) and the asymtotic estimator of \(\eta \) is given by:
+\begin{equation}
+    \hat{\eta}(u) \approx
+    \begin{cases}
+        1 - \exp \left( \frac{( \mu_{n_1 n_2} - u )}{\sigma_{n_1 n_2}} \right) &\text{ when } u>n_1 n_2/2 \\
+        0 &\text{ otherwise}
+    \end{cases}
+\label{eq.approxetahat}
+\end{equation}
 
 We can combine the low-shift and the high-shift distribution as follow:
 \begin{equation}
-P_{\lambda,\eta} \big( U = u \big) = \frac{w_u \, {(1-\lambda)}^u \, -\eta(mn-u)}{K(\lambda)K(\eta)} 
-\mbox{ where } 0\leq \lambda \leq 1,\, 0\leq \eta \leq 1
+P_{\lambda,\eta} \big( U = u \big) = \frac{w_{\mathbf{n}}(u) \, {(1-\lambda)}^u \, {(1-\eta)}^{(mn-u)}}{K_{\mathbf{n}}(\lambda,\eta)} 
+\mbox{ where } 0\leq \lambda , \eta \leq 1
 \mbox{ and }  \lambda \cdot \eta=0
 \label{eq.probbothshift}
 \end{equation}
 
-We can then combine the two estimators \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\) in our analysis 
-of the behaviour of \(U\).
+In equation~\ref{eq.probbothshift} we combine the normalizing constants for \(\lambda\) and \(\eta\) given that one of the parameter 
+is always null so that either \(K_{\mathbf{n}}(\lambda)\) or \(K_{\mathbf{n}}(\eta)\) is equal to 1.
+
+Then, the two estimators \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\) in our analysis 
+of the behaviour of \(u\) are defined, depending on the following five case:
 \begin{itemize}
-	\item  When \(U=0\), set \(\hat{\lambda}(U) = \infty\) and \(\eta=0\) and assume the distribution of \(U\) is degenerated to 0 
+	\item  When \(u=0\), set \(\hat{\lambda}(u) = 1\) and \(\eta=0\) and assume the distribution of \(U\) is degenerated to 0 
     with probability 1.
-	\item When \(0 < U < mn/2\), set \(\hat{\lambda}(U)\) as in~\ref{eq.estimlambda} and \(\hat{\eta}(U)=0\).
-	\item When \(U = mn/2\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\).
-	\item When \(nm/2 < U < mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=0\) as in~\ref{eq.estimeta}.
-	\item When \(U = mn\), set \(\hat{\lambda}(U) = 0\) and \(\hat{\eta}(U)=\infty\) and assume the distribution of \(U\) is 
-	degenerated at \(nm\) with probability 1.
+	\item When \(0 < u < mn/2\), set \(\hat{\lambda}(u)\) as in~\ref{eq.estimlambda} and \(\hat{\eta}(u)=0\).
+	\item When \(u = mn/2\), set \(\hat{\lambda}(u) = 0\) and \(\hat{\eta}(u)=0\).
+	\item When \(n_1 n_2/2 < u < mn\), set \(\hat{\lambda}(u) = 0\) and \(\hat{\eta}(u)\) as in~\ref{eq.estimeta}.
+	\item When \(u = mn\), set \(\hat{\lambda}(u) = 0\) and \(\hat{\eta}(u)=1\) and assume the distribution of \(U\) is 
+	degenerated at \(n_1 n_2\) with probability 1.
 \end{itemize}
 
 As can be see in Table~\ref{tbl.lambdahat}, we have provided the maximum likelihood estimator of 
-\(\lambda \) and \(\eta \) for some values that the Mann-Whitney statisting may take. We also have provided the likelihood 
-of the observation when maximized with \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\) and an the expected value and variance of these 
-estimator should the real unknown value of \(\lambda \) or \(\eta \) equal the estimated one. 
+\(\lambda \) and \(\eta \) for some values that the Mann-Whitney statisting may take. We also have provided the value of the asymptotic estimator. 
 
 \begin{table}[ht!]
 \centering
-\begin{tabular}{cccc}
-\(u\) & \(\hat{\lambda}_u\) & \(\hat{\eta}_u \) & likelihood \\
+\begin{tabular}{cccccc}
+\(u\) & \(\hat{\lambda}(u)\) & \(\hat{\eta}(u) \) & likelihood & approx \(\hat{\lambda}(u)\) & approx \(\hat{\eta}(u) \)\\
 \toprule
-0.0 & 1.0 & 0.0 & 1.0 \\
-1.0 & 0.65735 & 0.0 & 0.18703 \\
-2.0 & 0.54256 & 0.0 & 0.15128 \\
-3.0 & 0.47082 & 0.0 & 0.11233 \\
-4.0 & 0.41767 & 0.0 & 0.10421 \\
-5.0 & 0.37482 & 0.0 & 0.088163 \\
-6.0 & 0.33846 & 0.0 & 0.089181 \\
-7.0 & 0.30654 & 0.0 & 0.076926 \\
-8.0 & 0.27779 & 0.0 & 0.073917 \\
-9.0 & 0.25141 & 0.0 & 0.068676 \\
-10.0 & 0.22682 & 0.0 & 0.067504 \\
-11.0 & 0.20362 & 0.0 & 0.063235 \\
-12.0 & 0.18148 & 0.0 & 0.063483 \\
-13.0 & 0.16017 & 0.0 & 0.059507 \\
-14.0 & 0.13949 & 0.0 & 0.059349 \\
-15.0 & 0.11926 & 0.0 & 0.057601 \\
-16.0 & 0.099334 & 0.0 & 0.057341 \\
-17.0 & 0.079589 & 0.0 & 0.055646 \\
-18.0 & 0.059899 & 0.0 & 0.056237 \\
-19.0 & 0.040148 & 0.0 & 0.054637 \\
-20.0 & 0.020221 & 0.0 & 0.055341 \\
-21.0 & 0.0 & 0.0 & 0.054779 \\
-22.0 & 0.0 & 0.020221 & 0.055341 \\
-23.0 & 0.0 & 0.040148 & 0.054637 \\
-24.0 & 0.0 & 0.059899 & 0.056237 \\
-25.0 & 0.0 & 0.079589 & 0.055646 \\
-26.0 & 0.0 & 0.099334 & 0.057341 \\
-27.0 & 0.0 & 0.11926 & 0.057601 \\
-\(\vdots \) &\(\vdots \) &\(\vdots \) \\
-40.0 & 0.0 & 0.54256 & 0.15128 \\
-41.0 & 0.0 & 0.65735 & 0.18703 \\
-42.0 & 0.0 & 1.0 & 1.0 \\
+0.0 & 1.0 & 0.0 & 1.0 & 0.34856 & 0.0 \\
+1.0 & 0.65735 & 0.0 & 0.18703 & 0.33513 & 0.0 \\
+2.0 & 0.54256 & 0.0 & 0.15128 & 0.32142 & 0.0 \\
+3.0 & 0.47082 & 0.0 & 0.11233 & 0.30743 & 0.0 \\
+4.0 & 0.41767 & 0.0 & 0.10421 & 0.29315 & 0.0 \\
+5.0 & 0.37482 & 0.0 & 0.088163 & 0.27858 & 0.0 \\
+6.0 & 0.33846 & 0.0 & 0.089181 & 0.2637 & 0.0 \\
+7.0 & 0.30654 & 0.0 & 0.076926 & 0.24852 & 0.0 \\
+8.0 & 0.27779 & 0.0 & 0.073917 & 0.23303 & 0.0 \\
+9.0 & 0.25141 & 0.0 & 0.068676 & 0.21722 & 0.0 \\
+10.0 & 0.22682 & 0.0 & 0.067504 & 0.20108 & 0.0 \\
+11.0 & 0.20362 & 0.0 & 0.063235 & 0.1846 & 0.0 \\
+12.0 & 0.18148 & 0.0 & 0.063483 & 0.16779 & 0.0 \\
+13.0 & 0.16017 & 0.0 & 0.059507 & 0.15063 & 0.0 \\
+14.0 & 0.13949 & 0.0 & 0.059349 & 0.13312 & 0.0 \\
+15.0 & 0.11926 & 0.0 & 0.057601 & 0.11525 & 0.0 \\
+16.0 & 0.099334 & 0.0 & 0.057341 & 0.097007 & 0.0 \\
+17.0 & 0.079589 & 0.0 & 0.055646 & 0.07839 & 0.0 \\
+18.0 & 0.059899 & 0.0 & 0.056237 & 0.059388 & 0.0 \\
+19.0 & 0.040148 & 0.0 & 0.054637 & 0.039995 & 0.0 \\
+20.0 & 0.020221 & 0.0 & 0.055341 & 0.020201 & 0.0 \\
+21.0 & 0.0 & 0.0 & 0.054779 & 0.0 & 0.0 \\
+22.0 & 0.0 & 0.020221 & 0.055341 & 0.0 & 0.020201 \\
+23.0 & 0.0 & 0.040148 & 0.054637 & 0.0 & 0.039995 \\
+24.0 & 0.0 & 0.059899 & 0.056237 & 0.0 & 0.059388 \\
+25.0 & 0.0 & 0.079589 & 0.055646 & 0.0 & 0.07839 \\
+26.0 & 0.0 & 0.099334 & 0.057341 & 0.0 & 0.097007 \\
+27.0 & 0.0 & 0.11926 & 0.057601 & 0.0 & 0.11525 \\
+\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) \\
+39.0 & 0.0 & 0.47082 & 0.11233 & 0.0 & 0.30743 \\
+40.0 & 0.0 & 0.54256 & 0.15128 & 0.0 & 0.32142 \\
+41.0 & 0.0 & 0.65735 & 0.18703 & 0.0 & 0.33513 \\
+42.0 & 0.0 & 1.0 & 1.0 & 0.0 & 0.34856 \\
 \end{tabular}
-\caption{Example of \(\hat{\lambda}(U)\) and \(\hat{\eta}(U)\), when \(n=6, m=7\)}\label{tbl.lambdahat}
+\caption{Example of \(\hat{\lambda}(u)\), \(\hat{\eta}(u)\), the resulting maximum likelihood and the approximate estimator when \(n=6, m=7\)}\label{tbl.lambdahat}
 \end{table}
 
-One may observe that \(\hat{\lambda}(U)\) \(\hat{\eta}(U)\) are baised. This is not so surprizing given that \(U\) could be larger than 
-\(nm/2\) even if \(\lambda(U) > 0\) and \(\eta(U) = 0\) and vice versa. The biais of the estimator is a minor issue as far as we are 
-concerned because our main goal is to provide an hypothesis testing methodology. 
-The difference between the expected value of \(\hat{\lambda}(U)\) and \(\lambda\)is shown in Figure~\ref{fig.biaisvariance}. It variance is also presented. 
-As could have been expected, the biais is positive because our estimator will not give negative values when \(U\) 
-has a value larger than \(nm/2\), which is still possible, but less likely, if \(\lambda \) is null or 
-very small.
+The first noticeable thing in Table~\ref{tbl.lambdahat} is that the asymptotic approximate estimator are getting farther away from the exact values 
+as \(u\) gets close to 0 or \(n_1 n_2\).
 
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{biaisestimator.png}
-        \caption{\( E_\lambda [\hat{\lambda} ] \) versus \(\lambda\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{varianceestimator.png} 
-        \caption{\( V_\lambda [ \hat{\lambda} ]\)}
-    \end{subfigure}
-    \caption{Biais and variance of the estimator \(\hat{\lambda}(U)\) when \(n,6, m=7\)}\label{fig.biaisvariance}
-\end{figure}
-
-\subsection{Confidence interval}\label{sect.confidence}
-
-Building a confidence interval for \(\lambda\) or \(\eta\) is not simple since the shape of the distribution 
-of \(\hat{\lambda}(U)\) depends on \(\lambda\) (resp.~\(\eta\)). 
-We first consider a confidence interval for \(\lambda\). The case for \(\eta\) is almost identical.
-
-Say we observe \(U\), then we want to define \({x_l}(U)\) and \({x_h}(U)\) to be the limits of our interval for the parameter. We 
-would then have \(nm\) such intervals, one for each possible value of \(U\).
-The probability of this set of intervals to cover the true unknown \(\lambda\) has to be at least \(1-\alpha\), but the 
-intervals have to be as small as possible. 
-\[
-\sum_{u=0}^{nm} P( {x_l}(U) < \lambda < {x_h}(U)) \geq 1-\alpha \;\; \forall \lambda
-\]
-
-One way to deal with this is to simplify the type of interval we are seeking and restrict ourselves to intervals of the form 
-\([x_l, x_h] = [\max (0, \hat{\lambda}(U) - a_l) ,  \min (1, \hat{\lambda}(U) + a_h )] \). These intervals are based on \(\hat{\lambda}(U)\) 
-and increase with it but are bounded above by 1 and below by 0. Then we seek the values \(a_l\) and \(a_h\) that are as near to each other as possible but still 
-provide the required \(1-\alpha\) probability constraint. So, we want to minimize \( |a_h-a_l | \) under the constraint that:
+Although our main concern in this paper is to address the \(I \times J \) factorial experiment, we can already use the model presented so far to design a 
+statistical test of hypothesis for two populations similar to the standard Mann-Whitey statistic. If the null hypothesis \(\mathcal{H}_0\) 
+is true, the Mann-Whitney \(U\) staistics has a standard Mann-Whitney distribution, while in the alternative \(\mathcal{H}_A\), it has a shifted Mann-Whitney distribution, 
+we can define the maximum likelihood ratio test. We can compute the probability of \(U\) under a standard Mann-Whitney distribution, divided by the 
+probability under a shifted Mann-Whitney distribution, where the shift parameter is the maximum likelihood estimator. Under \(\mathcal{H}_0\), this ratio should be close to 1 
+while under \(\mathcal{H}_A\) it should be much less. To stadardize with the test presented below, we will instead use the negative value of the logaritm of 
+the likelihood ratio:
 \begin{equation}
-    \begin{aligned}
-        \sum_{u=0}^{nm}  P_\lambda (  {x_l}(U) & < \lambda < {x_h}(U) ) 
-        = \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(U) - a_l < \lambda < \hat{\lambda}(U) + a_h \right) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) \, P_\lambda \left( U=u \right) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda < \hat{\lambda}(u) + a_h \mid U \right) P_\lambda (u) \\
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) - a_l < \lambda  \right)  P_\lambda (u) 
-        - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) + a_h > \lambda  \right)  P_\lambda (u) \\ 
-        &= \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) < \lambda + a_l \right)  P_\lambda (u) 
-        - \sum_{u=0}^{nm} P_\lambda \left( \hat{\lambda}(u) > \lambda - a_h  \right)  P_\lambda (u) \\ 
-        &\geq (1-\alpha) \; \forall \; \lambda \in [0,1]
-    \end{aligned}
-\end{equation}\label{eq.probconfidence1}
-
-Now, \(\hat{\lambda}(U)\) is an decreasing function of \(U\) so we may define \(\hat{\lambda}^{-1}(\lambda)\) as a function from the set \([0,1]\) to the set 
-\( \{0,\ldots,nm\} \) and rewrite equation~\ref{eq.probconfidence1} as:
-\begin{equation}
-\sum_{u=0}^{nm} P_\lambda \left[ u > \hat{\lambda}^{-1}(\lambda + a_l)  \right] P_\lambda \left( u \right) -
-\sum_{u=0}^{nm} P_\lambda \left[ u < \hat{\lambda}^{-1}(\lambda - a_h)  \right] P_\lambda \left( u \right) \geq (1-\alpha) \; \forall \; \lambda
-\end{equation}\label{eq.probconfidence2}
-
-To simplify matter we may seek a a minimization over the \(nm\) possible values of \(\lambda\) instead 
-of a minimum over the \([0,1]\) 
-
-We now have a model for the behaviour of the Mann-Whitney statistic \(U\) under the alternative hypothesis that the 
-two populations have a different distribution. We shall use this to design a test of hypothesis for experiments 
-with two factors. But before we proceed we will look at how the behaviour of \(U\) under different 
-cases with simulations and see how close our models fits.
+%\begin{aligned}
+\mathcal{L} = -\log \left( \frac{P_{0,0}(u)}{P_{\hat{\lambda},\hat{\eta}}(u)} \right) %\\
+%= & \, u\log(1-\hat{\lambda}(u)) + (n_1 n_2-u) \log(1-\hat{\eta}(u)) -\log(K(\hat{\lambda}(u))) -\log(K(\hat{\eta}(u))) \\
+= 
+\begin{cases}
+ u\log(1-\hat{\lambda}(u)) - \log(K(\hat{\lambda}(u))) & \text{if \(u < n_1 n_2/2\) }\\
+ (n_1 n_2-u) \log(1-\hat{\eta}(u)) -\log(K(\hat{\eta}(u))) & \text{otherwise}
+\end{cases}
+%\end{aligned}
+\label{eq.likelihoodwilcoxon}
+\end{equation}
+The test would then reject \(\mathcal{H}_0\) should \(| \mathcal{L} | \) be large. But, looking at equation~\ref{eq.likelihoodwilcoxon}, one can easily see 
+that is is, up to a monotonic transformation, the same test as a standard Mann-Whitney two-sided test. Our model of the statistic \(U\) is 
+therefore coherent with standard rank sum analysis.
 
 \section{Fitting the model with distributions simulations}\label{sect.simulations}
 The models presented above has been, so far, assumed to be representative of real situations. If we take a ``pre ranking'' approach, we may ask ourselves what 
-are the distribution functions that would lead to a distribution of ranks that is well approximated by the shifted Wilcoxon distributions.
+are the distribution functions that would lead to a distribution of ranks that is well approximated by the shifted Mann-Whitney distributions.
 
-In order to do so, we will use Uonte Carlo simulations. Generating random samples from two populations with different distributions, we will rank the observations 
-and compute the Uann-Whitney statistic \(U\). To simplify matters, we shal only consider pairs of distributions differing by a shift parameter.
+In order to do so, we will use Monte Carlo simulations. Generating random samples from two populations with different distributions, we will rank the observations 
+and compute the Mann-Whitney statistic \(U\). To simplify matters, we shal only consider pairs of distributions differing by a shift parameter.
 
 Simulations of two populations with different mean but simiilar variance for some well known probability distribution functions were done. The resulting 
 values were then ranked and the distribution of the distance from the origin used to compute an histogram approximating the exact distribution of the 
-distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram. 
-A Khi-square goodnes of fit was then applied to see how far the fitted shifted distribution given by equation~\ref{eq.problowdhift} would math the observed 
-distribution observed with the simulation.
-
-\subsection{Comparing the model with simulations}\label{simulations}
-Now having a method to estimate the true parameter \(\lambda \) we can roughly asses if the model presented above does come close to situations when 
-populations of two different distributions are ranked. For instance, we can compare a sample from a normal distribution with \(\mu=0\) and \(\sigma=1\) 
- \(N(0,1)\), and a population  with \(\mu < 0\). 
+distance. Using the estimators probosed above, we estimated the \(\lambda \) parameter that would best fit the histogram.
 
 We first generate \(100000\) samples of size \(n\) from the first distribution and size \(m\) from the second and ranks the observations at 
 each iteration to compute \(U\). From this, we get \(\hat{\lambda}(U_1),\ldots,\hat{\lambda}(U_{100000})\). Taking the mean of these estimates 
 \(\bar{\lambda} = \sum_i^{100000} \hat{\lambda}(U_i)/100000\), it is possible to approximate the distribution of \(U\) using this value. The resulting distribution 
 should not be too far from the observed distribution of \(U_1,\ldots,U_{100000}\). 
 This comparison can be done graphically be plotting the observed cumulative distribution of the \( \hat{\lambda}(U_i) \)  
-against the cumulative distribution with \(\bar{\lambda}\).
+against the cumulative distribution with \(\bar{\lambda}\). We have also added a corresponding shifted Mann-Whitney distribution with an estimated 
+\(\lambda \) parameter. The estimation was realized by taking the average value of \(\hat{\lambda} \) for each run. As one can see the 
+fit is not good and there is a difference for the modes of each distribution. This is as one would have expected since \(\hat{\lambda} \) is baised.
 
-Another option to a simple graphical display is a \(\chi^2\) goodnes of fit test. Although the parameter of the theorical is estimated, preventing an exact test, we do not
-pretend that the fit should be exact, but rather, that it should not be too far.
-
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_0.0.png}
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal0.0.png}
         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-0.5.png} 
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-0.5.png} 
         \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.0.png} 
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.0.png} 
         \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
     \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_normal_0.0_vs_normal_-1.5.png}
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.5.png}
         \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
     \end{subfigure}
-    \caption{Simulation of \(U\) for two normal distributions with different mean}\label{fig.simulationsNormal}
+    \caption{Simulation of \(U\) for two normal distributions with different mean, compared to a shifted Mann-Whitney}\label{fig.simulationsNormal}
 \end{figure}
 
-The same simulations were also run for two logistic distributions. As one can see, the impact of 
-the mean difference is felt more slowly.
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_0.0.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_logistic_0.0_vs_logistic_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogistic}
-\end{figure}
+Given the biais of \(\hat{\lambda} \), we have adjusted the estimation by a quick and dirty method of removing the estimated biais 
+using \(\hat{\lambda} \). The fit is better. Arguably, improvement could be done but we will not dweal too much on parameter estimation 
+given that is is not of interest in itself, our goal to to build a maximum likelihood ratio test for a two-factor experiment. Nevertheless,
+the graphic with the quick fix are presented in Figure~\ref{fig.simulationsNormalunbiaised}
 
-\begin{figure}[!ht]
+\begin{figure}[H]
     \centering
-    \begin{subfigure}[t]{0.48\textwidth}
+    \begin{subfigure}[t]{0.43\textwidth}
         \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_0.0.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(0.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_double_exponential_0.0_vs_double_exponential_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(DE(0.0,1)\) vs \(DE(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two double-exponential (Laplace) distributions with different mean}\label{fig.simulationsDE}
-\end{figure}
-
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram_M_Cauchy_0.0_vs_Cauchy_-1.5.png} % [totalheight=3.3cm]
-        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
-    \end{subfigure}
-    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchy}
-\end{figure}
-
-Another way of looking at the simulations is to plot the distribution of \(\hat{\lambda}_u\). 
-In Figure~\ref{fig.lambdahat}, we have plotted the distribution of \(\hat{\lambda}_u\) for the same simulations as above.
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-1.0.png} % [totalheight=3.3cm]
-        \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_-0.5.png} % [totalheight=3.3cm]
-        \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
-    \end{subfigure}
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-		\includegraphics[width=0.92\textwidth]{histogram lambda_normal_0.0_normal_0.0.png} % [totalheight=3.3cm]
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal0.0_unbiaised.png}
         \caption{\(N(0.0,1)\) vs \(N(0.0,1)\)}
     \end{subfigure}
-    \caption{Distribution of \(\hat{\lambda}_u\) for two normal distributions}\label{fig.lambdahat}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-0.5_unbiaised.png} 
+        \caption{\(N(0.0,1)\) vs \(N(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.0_unbiaised.png} 
+        \caption{\(N(0.0,1)\) vs \(N(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Normal0.0_vs_Normal-1.5_unbiaised.png}
+        \caption{\(N(0.0,1)\) vs \(N(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two normal distributions with different mean, compared to a corrected shifted Mann-Whitney}\label{fig.simulationsNormalunbiaised}
 \end{figure}
 
-Looking at the third plot in Figure~\ref{fig.lambdahat}, we can see that the distribution of \(\hat{\lambda}_u\) under \(\mathcal{H}_0\). There is 
-a probability a bit superior to 50\% that the estimation of \(\lambda\) will be different 
-from 0. This still leave almost 50\% of probability of a non-null estimation. But this is 
-consistent with the distribution of \(U\) since \(\hat{\lambda}_u\) is a decreasing 
-function of \(U\). So any test based on \(\hat{\lambda}_u\) will bring anything new that 
-the Mann-Whitney test did not bring already.
+As can be seen in the graphics of Figure~\ref{fig.simulationsNormal} and~\ref{fig.simulationsNormalunbiaised} the 
+shifted Mann-Whitney distribution is a relatively good fit for what one would expect to seen when comparing the samples 
+of two distributions differing only by the centrality parameter.
+
+Several additional figures are presented in the appendix. In all cases, the shifted Mann-Whitney distribution 
+looks like a reasonnable model. 
 
 \section{Experiment with two factors}\label{sect.2factors}
-Having developped a model for ranks behaviour under the alternative hypothesis that two populations do not have the same distribution 
+Having developped a model for ranks behaviour under the alternative hypothesis of two populations not having the same distribution 
 function, we are now in position to look at the analysis of experiment with two factors as described by equation~\ref{eq.ANOVAIxJ}.
 
 The goal of a two-factor ANOVA is to validate if the factors have an impact on the observation \(X_{ijk}\). But before a test can be made on any of 
 the two factor, one must check first if there is an interaction between these factors. This is expressed with the term \({(\tau\beta)}_{ij} \) in the 
-model. Unfortunately, using ranks to perform such an analysis is not possible with the Wilcoxon-Mann-Withney statistic 
+model. Unfortunately, using ranks to perform such an analysis is not possible with the Mann-Withney statistic 
 because, even under \( \mathcal{H}_0 \) of no significant interaction (\( {(\tau\beta)}_{ij} = 0 \; \forall i,j \)), the 
-The averages of each population is potentially different because of the parameters \(\beta\) and \(\tau\). 
+The averages of each population is potentially different because of the parameters \(\beta\) and \(\tau \). 
 Therefore, ranking any population against another will not be uniform unless the other parameters 
 are null. But we can't assume this since we have not tested them yet.
 
@@ -620,6 +628,7 @@ Before dealing with the general case of \(I \times J\) experiments, we will firs
 We will then generalize to a \(2 \times J\) before dealing with the general two-factors case.
 
 \subsection{The \(2 \times 2\) experiment}\label{sect.2x2}
+
 In the \(2 \times 2 \) experiment, the null hypothesis of no significant interaction boils down to:
 \[
 X_{ijk}=\mu+\tau_i+\beta_j + \epsilon_{ijk}
@@ -629,125 +638,266 @@ X_{ijk}=\mu+\tau_i+\beta_j + \epsilon_{ijk}
     k = 1, \ldots, n_{ij} 
 \end{cases} 
 \]
-But, this hypothesis is similat as saying that \((1,1)\) differs to group \((1,2)\) by only the parameter \(\beta\) since the \(\tau\) parameter is 
+But, this hypothesis is similat as saying that \((1,1)\) differs to group \((1,2)\) by only the parameter \(\beta \) since the \(\tau \) parameter is 
 the same. If we compare group \((2,1)\) differs to group \((2,2)\) it is the same situation. Therefore 
 ranking observations of the group \((1,1)\) versus group \((1,2)\) and ranking observations of the group \((2,1)\) versus group \((2,2)\) should 
 yield the same distribution of ranks. This opens the door for a maximum likelihood ratio test of hypothesis with 
-\(\mathcal{H}_0\) being that the \(\lambda\) (or \(\eta\)) parameter is the same in both cases. And 
-the alternative hypothesis \(\mathcal{H}_A\) being that the \(\lambda\) (or \(\eta\)) parameter is different in both cases. 
+\(\mathcal{H}_0\) being that the \(\lambda \) (or \(\eta \)) parameter is the same in both cases. And 
+the alternative hypothesis \(\mathcal{H}_A \) being that the \(\lambda \) (or \(\eta \)) parameter is different in both cases. 
 The maximum likelihood ratio test is a very standard way of building tests of hypothesis.  
 We will do the same with our statistical modeling of the ranks. 
 
+Using the model presented in the previous sections, we propose to compute two Mann-Whitney statistics seperately (\(U_1\) and \(U_2\)) and compare them 
+using a test of hypothesis on the value of \([\lambda, \eta]\).
+
+As can be seen in Figure~\ref{fig.2x2}, there are two ways to compute statistics \(U_1\) and \(U_2\), either ``across factor I'' or ``across factor J''. 
+In the first case we fix the value of \(J\) and we compare the two populations having the same value \(j\). The Mann-Whitney statistic 
+is then computed ``across'' factor I. Firstly, using the \(n_{11}\) observations where \(I=1, J=1\) against the \(n_{21}\) observations where \(I=2, J=1\) to compute 
+\(\lambda\) and \(\eta\). Then, using the \(n_{12}\) observations where \(I=1, J=2\) against the \(n_{22}\) observations where \(I=2, J=2\) to compute 
+alternate values for \(\lambda\) and \(\eta\) to be tested against the first one. In this case the statistics and parameters are computed while fixing factor 
+\(J\), across the values of factor \(I\). 
+
+The second possiblility is to go across the factor \(J\) while fixing factor \(I\).
+
+\begin{figure}[!ht]
+\centering
+    \begin{tikzpicture}[scale=1.0, transform shape]
+        \coordinate (p00) at (0.0,0.0);
+        \coordinate (p10) at (4.0,0.0);
+        \coordinate (p11) at (4.0,4.0);
+        \coordinate (p01) at (0.0,4.0);
+        \draw[line width=0.3mm] (p00) -- (p10);
+        \draw[line width=0.3mm] (p10) -- (p11);
+        \draw[line width=0.3mm] (p11) -- (p01);
+        \draw[line width=0.3mm] (p01) -- (p00);
+        \coordinate (p00) at (0.0,2.0);
+        \coordinate (p10) at (4.0,2.0);
+        \coordinate (p11) at (2.0,0.0);
+        \coordinate (p01) at (2.0,4.0);
+        \draw[line width=0.1mm] (p00) -- (p10);
+        \draw[line width=0.1mm] (p11) -- (p01);
+        \coordinate (p00) at (1.0,3.8);
+        \coordinate (p10) at (1.0,-0.4);
+        \coordinate (p11) at (3.0,3.8);
+        \coordinate (p01) at (3.0,-0.4);
+        \draw[->, dashed, line width=0.2mm] (p00) -- (p10);
+        \draw[->, dashed, line width=0.2mm] (p11) -- (p01);
+        \coordinate (pt1) at (1.0,3.0);
+        \draw (pt1) node {\(n_1=n_{11}\)};
+        \coordinate (pt1) at (1.0,1.0);
+        \draw (pt1) node {\(m_1=n_{21}\)};
+        \coordinate (pt1) at (3.0,3.0);
+        \draw (pt1) node {\(n_2=n_{12}\)};
+        \coordinate (pt1) at (3.0,1.0);
+        \draw (pt1) node {\(m_2=n_{22}\)};
+        \coordinate (pt1) at (1.0,-0.8);
+        \draw (pt1) node {\(U_1\)};
+        \coordinate (pt1) at (3.0,-0.8);
+        \draw (pt1) node {\(U_2\)};
+        \coordinate (pt1) at (2.0,5.0);
+        \draw (pt1) node {Factor J};
+        \coordinate (pt1) at (-0.5,2.0);
+        \draw (pt1) node[left] {Factor I};
+        \coordinate (pt1) at (-0.3,3.0);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (-0.3,1.0);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (1.0,4.6);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (3.0,4.6);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (2.0,6.0);
+        \draw (pt1) node {\underline{Across factor I}};
+        
+        \coordinate (p00) at (5.0,6.0);
+        \coordinate (p10) at (5.0,-1.0);
+        \draw[dashed, line width=0.4mm] (p00) -- (p10);
+
+        \coordinate (p00) at (8.0,0);
+        \coordinate (p10) at (12.0,0.0);
+        \coordinate (p11) at (12.0,4.0);
+        \coordinate (p01) at (8.0,4.0);
+        \draw[line width=0.3mm] (p00) -- (p10);
+        \draw[line width=0.3mm] (p10) -- (p11);
+        \draw[line width=0.3mm] (p11) -- (p01);
+        \draw[line width=0.3mm] (p01) -- (p00);
+        \coordinate (p00) at (8.0,2.0);
+        \coordinate (p10) at (12.0,2.0);
+        \coordinate (p11) at (10.0,0.0);
+        \coordinate (p01) at (10.0,4.0);
+        \draw[line width=0.1mm] (p00) -- (p10);
+        \draw[line width=0.1mm] (p11) -- (p01);
+        \coordinate (p00) at (8.2,1.2);
+        \coordinate (p10) at (12.4,1.2);
+        \coordinate (p11) at (8.2,3.2);
+        \coordinate (p01) at (12.4,3.2);
+        \draw[->, dashed, line width=0.2mm] (p00) -- (p10);
+        \draw[->, dashed, line width=0.2mm] (p11) -- (p01);
+        \coordinate (pt1) at (9.0,2.8);
+        \draw (pt1) node {\(n_1=n_{11}\)};
+        \coordinate (pt1) at (9.0,0.8);
+        \draw (pt1) node {\(n_2=n_{21}\)};
+        \coordinate (pt1) at (11.0,2.8);
+        \draw (pt1) node {\(m_1=n_{12}\)};
+        \coordinate (pt1) at (11.0,0.8);
+        \draw (pt1) node {\(m_2=n_{22}\)};
+        \coordinate (pt1) at (12.8,3.2);
+        \draw (pt1) node {\(U_1\)};
+        \coordinate (pt1) at (12.8,1.2);
+        \draw (pt1) node {\(U_2\)};
+        \coordinate (pt1) at (10.0,5.0);
+        \draw (pt1) node {Factor J};
+        \coordinate (pt1) at (7.5,2.0);
+        \draw (pt1) node[left] {Factor I};
+        \coordinate (pt1) at (7.7,3.0);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (7.7,1.0);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (9.0,4.6);
+        \draw (pt1) node {\(1\)};
+        \coordinate (pt1) at (11.0,4.6);
+        \draw (pt1) node {\(2\)};
+        \coordinate (pt1) at (10.0,6.0);
+        \draw (pt1) node {\underline{Across factor J}};
+    \end{tikzpicture}
+\caption{Two ways of comparing ranks in a \(2 \times 2\) experiment}\label{fig.2x2}
+\end{figure}
+
 Say we ranks observations of population \((1,1)\) and \((1,2)\). We have 
-\(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(U_1=u\). Similarly, we rank observations of the groups 
-\((2,1)\) and \((2,2)\) and get \(U_2=l\). The likelihood of the result \(u\) and \(l\) under \(\mathcal{H}_0\) can be computed 
+\(n_1\) and \(m_1\) ranks for each and can compute the Mann-Whitney statistic \(U_1=u_1\). Similarly, we rank observations of the groups 
+\((2,1)\) and \((2,2)\) and get \(U_2=u_2\). The likelihood of the result \(u_1\) and \(u_2\) under \(\mathcal{H}_0\) can be computed 
 as the product of the likelihood when maximised using a common parameter estimate. The likelihood under \(\mathcal{H}_A\) 
-is given by the product of the likelihoods when a separate estimation is performed. The distribution of \(U_1\) and \(U_2\) are both 
-shifted Wilcoxon but the population sizes are different. So, the weight \(w_u\) are different and the range is also different (\(n_1m_1\) 
-versus \(n_1m_1\)). The weight \(w_u\) are also different. In order to limit the use of indexes and complicate formulas we will use 
-\(v_u\; u=0,\ldots \, n_1m_1\) and \(w_u\; u=0,\ldots \, n_2m_2\) to differenciate. 
+is given by the product of the likelihoods when a separate estimation is performed. 
 
+The probability distributions of \(U_1\) and \(U_2\) are both 
+shifted Mann-Whitney but the population sizes are potentially different. To avoid confusion, we must specify completely the 
+probabilities of the weight \(w_{n_1,m_1}(u)\) of the distribution of \(U_1\) and the weight \(w_{n_2,m_2}(u)\) of \(U_2\) which
+may be different if the design is not balanced. Further, \(U_1\) ranges from 0 to \(n_1m_1\), while \(U_2\) goes from 0 to  \(n_2m_2\). 
+The normalizing constant could also different even under \(\mathcal{H}_0\) because the 
+ranges are. We will write \(K_{n_1,m_1}(\lambda)\), \(K_{n_2,m_2}(\lambda)\) for these constants under \(\mathcal{H}_0\) and \(K_{n_1,m_1}(\lambda_1)\), \(K_{n_2,m_2}(\lambda_2)\) under 
+\(\mathcal{H}_A\). Then \(\mathcal{H}_0\) is \(\lambda_1 = \lambda_2 = \lambda\) and \(\mathcal{H}_A \) is \(\lambda_1 \neq \lambda_2 \). The parameter \(\lambda\) 
+without index simply means that it does not depend on the factor being analysed.
 
-In the discussion below, to simplify notation, we will only mention parameter \(\lambda\). But it has to be understood that if we are maximizing 
-the likelihood of \(U_1\) or \(U_2\), we mean that we will use \(\hat{\eta}\) instead of \(\hat{\lambda}\) when the Mann-Whitney statistic is 
-larger that the mean value \(n_1m_1/2\) or \(n_2m_2/2\). The likelihood of the observation will also change from equation~\ref{eq.problowdhift} 
-to~\ref{eq.probhighshift} to correspond to a shift to higher ranks. This simplification is implicit for the remaining of this paper.
-
-We will use \(\lambda_{c}\) to refer to the ``common'' \(\lambda\) parameter under \(\mathcal{H}_0\) and \(\lambda_1 \) and \(\lambda_2 \) for 
-the disctict distributions under \(\mathcal{H}_A\).
-
-The normalizing constants of each distribution of \(U_1\) and \(U_2\) are also different, even if the shift parameters are the same because to the sample size differences. 
-We shall use \({K_1(\lambda_1)} \) to indicate the normalizing constants for the first groups with size \(n_1,m_1\) 
-when the parameter is estimated seperately (\(\mathcal{H}_A\)) and \({K_1(\lambda_{c})} \) when the combined parameter is used (\(\mathcal{H}_0\)).
-Similarly, for the second group of size \(n_2,m_2\), we shal use \({K_2(\lambda_2)} \) and \({K_2(\lambda_{c})} \). 
-So, \(K_1(\lambda) \) and \(K_2(\lambda) \) are not equal even if the shift parameter is the same, unless \(n_1= n_2\) and \(m_1= m_2\). 
-
-The null hypothesis is therefore \(\mathcal{H}_0:\;\lambda_1 = \lambda_2 = \lambda_{c} \) and the joint distribution of \(U_1\) and \(U_2\) is given by:  
-\begin{equation}
-P_{\lambda_{c}}\left( U_1=u, U_2=l \right) = \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}
-\end{equation}\label{eq.probH0}
-with
+Under \(\mathcal{H}_0\), we have:
 \[
-{K_1(\lambda_{c})} = \sum_{u=0}^{n_1m_1} w_u{(1-\lambda_{c})}^u \mbox{ and } {K_2(\lambda_{c})} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_{c})}^l
+\begin{aligned}
+ P_{\lambda \, \eta}(u_1) = & \frac{w_{n_1,m_1}(u_1) {(1-\lambda)}^{u_1}{(1-\eta)}^{n_1m_1-u_1}}{K_{n_1,m_1}(\lambda)K_{n_1,m_1}(\eta)} \\
+ P_{\lambda \, \eta}(u_2) = & \frac{w_{n_2,m_2}(u_2) {(1-\lambda)}^{u_2}{(1-\eta)}^{n_2m_2-u_2}}{K_{n_2,m_2}(\lambda)K_{n_2,m_2}(\eta)}
+\end{aligned}
+\]
+and under \(\mathcal{H}_A\) we have:
+\[
+\begin{aligned}
+ P_{\lambda_1 \, \eta_1}(u_1) = & \frac{w_{n_1,m_1}(u_1) {(1-\lambda_1)}^{u_1}{(1-\eta_1)}^{n_1m_1-u_1}}{K_{n_1,m_1}(\lambda_1)K_{n_1,m_1}(\eta_1)} \\
+ P_{\lambda_2 \, \eta_2}(u_2) = & \frac{w_{n_2,m_2}(u_2) {(1-\lambda_2)}^{u_2}{(1-\eta_2)}^{n_2m_2-u_2}}{K_{n_2,m_2}(\lambda_2)K_{n_2,m_2}(\eta_2)}
+\end{aligned}
 \]
 
-The joint distribution of \(U_1\) and \(U_2\) under \(\mathcal{H}_A\) is given by:
+The random viriables \(U_1\) and \(U_2\) are independant under both \(\mathcal{H}_0\) and \(\mathcal{H}_A \) and the joint distribution, 
+under \(\mathcal{H}_0\), is given by:  
+\begin{equation}
+P_{\lambda \, \eta}( u_1, u_2 ) = P_{\lambda \, \eta}(u_1) \, P_{\lambda \, \eta}(u_2) 
+\label{eq.probH0}
+\end{equation}
+
+Under \(\mathcal{H}_A\), the joint distribution is given by: 
+\begin{equation}
+P_{\lambda_1 \, \lambda_2 \, \eta_1 \, \eta_2}( u_1, u_2 ) = P_{\lambda_1 \, \eta_1}(u_1) \, P_{\lambda_2 \, \eta_2}(u_2) 
+\label{eq.probHA}
+\end{equation}
+
+The maximum likelihood estimators for \(\lambda_1 \) and \(\lambda_2 \) we defined and analysed in Section~\ref{sect.twopopulations}. The maximum likelihood 
+estimator of \(\lambda \) is similar except that the maximization must be perform simultaneously for both probabilities with a common parameter value. Since 
+the joint distribution is the product of the individual distributions, the logarithm of the joint distribution is the sum of the logarithm of the 
+individual distributions. Then the analysis of the first and second derivatives is almost identical to the individual case. Therefore, the maximum exists 
+and is unique.
+
+Using the same method as in Section~\ref{sect.lowshift}, we have:
 \[
-P_{\lambda_1\, \lambda_2}\left( U_1=u, U_2=l \right) = \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}
-\] 
-where  
+E_{\hat{\lambda}} \left[ U_1 \right] + E_{\hat{\lambda}} \left[ U_2 \right] = u_1 + u_2
+\]
+and
 \[
-{K_1(\lambda_1)} = \sum_{u=0}^{n_1m_1} w_u{(1-\lambda_1)}^u \mbox{ and } {K_2(\lambda_2)} = \sum_{l=0}^{n_2m_2} v_l{(1-\lambda_2)}^l
+E_{\hat{\eta}} \left[ U_1 \right] + E_{\hat{\eta}} \left[ U_2 \right] = u_1 + u_2
+\]
+So, \(\hat{\lambda}\) and \(\hat{\eta}\) are the values of \(\lambda\) and \(\eta\) such that the sum of the expected values of \(U_1\) and \(U_2\) is equal to 
+the sum of the observed statistics. 
+
+The asymptotic approximation for \(\hat{\lambda}\) is then given by:
+\[
+\hat{\lambda} \approx 1 - \exp \left( \frac{u_1 - \mu_{n_1m_1} + u_2 - \mu_{n_2m_2} }{\sigma_1^2 + \sigma_1^2 } \right)
+\]
+and
+\[
+\hat{\eta} \approx 1 - \exp \left( \frac{\mu_{n_1m_1} - u_1 + \mu_{n_2m_2} - u_2 }{\sigma_1^2 + \sigma_1^2 } \right)
 \]
 
-The likelihood ratio test is then given by:
+Having \(\hat{\lambda} \), \(\hat{\eta} \), \(\hat{\lambda_1} \), \(\hat{\lambda_2} \), \(\hat{\eta_1} \) and \(\hat{\eta_2} \) 
+we can now calculate the maximum likelihood under each hypothesis. And, the maximum likelihood ratio test is given by:
 \begin{equation}
-%\frac{\mathcal{L}_\theta}{\mathcal{L}_{\lambda\gamma}} =
-\mathcal{L}(u,l) = \frac{P_{\lambda_{c}}\left( U_1=u, U_2=l \right)}{P_{\lambda_1\, \lambda_2}\left( U_1=u, U_2=l \right)} = 
-%\frac{ \frac{w_u{(1-\lambda_{c})}^{u}}{{K_1(\lambda_{c})}} \frac{v_l{(1-\lambda_{c})}^{l}}{{K_2(\lambda_{c})}}  }{ \frac{w_u{(1-\lambda_1)}^{u}}{{K_1(\lambda_1)}} \frac{v_l{(1-\lambda_2)}^{l}}{{K_2(\lambda_2)}}  } =
-\frac{w_u{(1-\lambda_{c})}^{u}v_l{(1-\lambda_{c})}^{l}}{{K_1(\lambda_{c})} {K_2(\lambda_{c})}}
-\frac{{K_1(\lambda_1)}{K_2(\lambda_2)}}{w_u{(1-\lambda_1)}^{u}v_l{(1-\lambda_2)}^{l}}
-\end{equation}\label{eq.likelihoodratio}
+L = \frac{P_{\hat{\lambda} \, \hat{\eta}}( u_1, u_2 )}{P_{\hat{\lambda}_1\, \hat{\lambda}_2 \, \hat{\eta}_1\, \hat{\eta}_2}( u_1, u_2 )} 
+\label{eq.likelihoodratio}
+\end{equation}
 
-In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u,l\) that the couple of 
-random variable \(U_1\) and \(U_2\) can take. We also need to compute the probability of the couple \(u,l\) under the null hypothesis: \(\lambda_{c}\). 
-Then we pick all couples \(u,l\) with the smallest likelihood ratio so that the sum of their probabilities is less or equal 
+The negative value of the logarithm of the maximum likelihood ration is usually used because of the normal distribution. We shall also 
+adopt this procedure:
+\begin{equation}
+    %\begin{aligned}
+    \mathcal{L}(u_1,u_2) = -\log ( L ) = \, %&
+    \log (P_{\hat{\lambda}_1 \, \hat{\eta}_1}(u_1)) + \log(P_{\hat{\lambda}_2 \, \hat{\eta}_2}(u_2)) %\\ &
+    -  \log(P_{\hat{\lambda} \, \hat{\eta} }(u_1)) - \log( P_{\hat{\lambda} \, \hat{\eta} }(u_2))
+\label{eq.loglikelihoodratio}
+\end{equation}
+The testing procedure is to reject \(\mathcal{H}_0\) when \(\mathcal{L}(u_1, u_2)\) is large.
+
+Since \(u_1\) and \(u_2\) can only be in the sets \(\{ 0,\ldots, n_1m_1\}\) and \(\{ 0,\ldots, n_2m_2\}\) respectively, the rejection region 
+can be viewed as a finite subset of entries in a \(n_1m_1 \times n_2m_2\) table. 
+These entries are the ones with the largest values of \(\mathcal{L}(u_1,u_2)\) 
+and the sum of their probabilities must be close, ideally equal, to the level 1 error \(\alpha \).
+
+Although it is clear in which order we can add the entries \(u_1, u_2\) in the rejection subset, it is unclear when we should stop given that the probability of 
+the rejection region will depend on the value of \(\lambda \) which is unknown. The rejection region will consist of the entries that are the farthest from the 
+diagonal of the table. The element near the diagonal represent situation where \(u_1 \) and \(u_2 \) will yield values of \(\lambda_1\) and 
+\(\lambda_2 \) that will be close. Hence the combined estimation will be similar as well and the maximum 
+likelihood for both hypothesis will be relatively equal, leading to the acceptance of the null hypothesis.
+On the other hand, entries far from the diagonal correspond to \(u_1 \) and \(u_2 \) disagreeing 
+on their estimation. The estimation under \(\mathcal{H}_0\) will sit in between but will 
+have a much lower likelihood so, \(\mathcal{L}(u_1, u_2 )\) will be much larger.
+
+Instead of using a rejection region, it is customary to compute the p-value of a test instead and let the user decide if the null hypothesis is acceptable or not. 
+the computation of the p-value would be done by seleting all \(u_1, u_2 \) pair that have a similar or larger log-likelihood value and compute the sum of the probabilities 
+for all these cases. But the probability of observing \(u_1, u_2 \) depends on the true, but unknown, value of \(\lambda \) and \(\eta \).
+
+In order to build the acceptance region for the test we need to compute the maximum likelihood ratio for all possible couples \(u_1, u_2 \) that the couple of 
+random variable \(U_1\) and \(U_2\) can take. We also need to compute the probability of the couple \(u_1, u_2 \) under the null hypothesis of a common: \(\lambda, \eta \). 
+Then we pick all couples \(u_1, u_2 \) with the largest log-likelihood ratio so that the sum of their probabilities is less or equal 
 to \(\alpha \) (ususally 10\% or 5\%). This will be our rejection region.
+
+Unfortunately, even under the hypothesis of same values for the parameters, the probability of the log-likelihood ratio statistic will depend on the unknown 
+value of these parameters. One solution is to be either conservative and minimise the rejection region by finding the value of \(\lambda, \eta \) minimizing the 
+region. Another option is to be liberal and maximize the rejection region over \(\lambda, \eta \). 
 
 In detail the steps are as follow:
 \begin{enumerate}
-    \item From \(n_1,m_1, n_2,m_2\) build a \(n_1m_1 \times n_2m_2\) tables for each possible values of \(u\) and \(l\). Each entry in the table is computed using equation~\ref{eq.likelihoodratio}. 
-        The combined parameter estimate \(\hat{\lambda}_{c}\) and the individual estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
+    \item From \(n_1,m_1, n_2,m_2\) build a \(n_1m_1 \times n_2m_2\) tables for each possible values of \(u_1\) and \(u_2\). 
+    Each entry in the table is computed using equation~\ref{eq.loglikelihoodratio}. 
+        The combined parameter estimate \(\hat{\lambda}\) and the individual maximum likelihood estimates \(\hat{\lambda}_{1}\) and \(\hat{\lambda}_{2}\) have to be 
         computed for each table element.
-    \item Build a second table of the same size as the previous one and compute the probability of the couple \(u,l\) using equation~\ref{eq.probH0}
-    \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha\) pick
+    \item Build a second table of the same size as the previous one and compute the probability of the couple \(u,v\) using equation~\ref{eq.probH0} 
+    \item Pick entries in the first table with the lowest value. If the corrsponding probability in the second table is not superior to \(\alpha \) pick
         another entry in the first table with the second lowest value and add its corresponding probability to the first selected entry. Proceed like
-        that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha\). These entries correspond
-        to the couples \(u,l\) that are ine the rejection region.
+        that until you have selected enough entries for the sum of their probabilities to be the closest you can to \(\alpha \). These entries correspond
+        to the couples \(u_1, u_2\) that are ine the rejection region.
     \item Perform the experiment and compute \(U_1\) and \( U_2\) after ranking along one of the factor. See if is falls in the rejection region. If so 
         the null hypothesis must be rejected and an interaction factor is significant in your experiment.
     \item If the null hypothesis is not rejected, then one may proceed with a standard Mann-Whitey test on each factor to see if any has a significant impact.
 \end{enumerate}
 
-The proposed procedure may seem a bit complex since it involve three function maximisation for each \(n_1m_1n_2m_2\) entries, plus the computation of the Wilcoxon 
+The proposed procedure may seem a bit complex since it involve three function maximisation for each \(n_1m_1n_2m_2\) entries, plus the computation of the Mann-Whitney 
 distribution prior to these. But nowadays, a simple personnal computer can easily achieve this tacks. A Julia package has been produced for that~(\cite{altranks}).
 
 The main difference in our approach to the rank transform is that we perform the ranking seperately for the two possible values of one factor. The values 
 of the Mann-Whitney statistic are then compared to see if they differ significantly.
-
-Let 
-\begin{equation}\label{eq.G2x2}
-	\begin{aligned}
-		G(u,l) = &- \log \left(\frac{\mathcal{L}_0}{\mathcal{L}_A} \right) \\
-		=& u \left[ \log \left( 1- \hat{\lambda}(u,l) \right) - \log \left( 1- \hat{\lambda}(u) \right) \right] +
-		 l \left[ \log \left( 1- \hat{\lambda}(u,l) \right) - \log \left( 1- \hat{\lambda}(l) \right) \right] + \\
-		 & \log \left( K_{\hat{\lambda}(u)} \right) + \log \left( L_{\hat{\lambda}(l)} \right) -
-		 \log \left( K_{\hat{\lambda}(u,l)} \right) - \log \left( L_{\hat{\lambda}(u,l)} \right)
-	\end{aligned}
-\end{equation}
-
-\begin{table} [ht!]
-\centering
-\begin{tabular}{lccccc}
-\(u \backslash l\) & 0 & 1 & 2 & \(\cdots \) & \(n_2m_2\) \\
-\toprule \\
-\(0\) & \(G(0,0)\) & \(G(0,1)\) & \(G(0,2)\)& \(\cdots \) & \(G(0, n_2m_2)\) \\
-\(1\) & \(G(1,0)\) & \(G(1,1)\) & \(G(1,2)\)& \(\cdots \) & \(G(1, n_2m_2)\) \\
-\(2\) & \(G(2,0)\) & \(G(2,1)\) & \(G(2,2)\)& \(\cdots \) & \(G(2, n_2m_2)\) \\
-\(\vdots \) &\(\vdots \) &\(\vdots \) &\(\vdots \) &  &\(\vdots \) \\
-\(n_1m_1 \) & \(G(n_1m_1,0) \) & \(G(n_1m_1,1) \) & \(G(n_1m_1,2)\) & \(\cdots \) & \(G(n_1m_1, n_2m_2)\) \\
-\end{tabular}
-\caption{Table of statistic \(G\)for all possible values of \(u,l\)}\label{tbl.G}
-\end{table}
-
-Under \(\mathcal{H}_0\), the distribution of \(G\) depends on the true value of \(\lambda \), which is unknown. 
-However, we know that \(\hat{\lambda}(u,l)\) is the most favorable value, so we may use it to compute 
-\[
-P\left(G = g \right) = P_{\hat{\lambda}(u,l)}\left( U_1 = u, U_2=l \right)
-\]
-The values of \(G\) for all possible couples \(u,l\) can be computed and its associated probabilities as well. It is then 
-possible to select, all the couples \(u,l\) with the smallest so that the sum of their probabilities is less or equal to 
-\(\alpha \). This will be our rejection region.
 
 We have considered the problem of comparing the ranking of \(N_{11}\) versus \(N_{12}\) and \(N_{21}\) versus \(N_{22}\) but one might 
 ask what would have happened if, instead, we would have ranked \(N_{11}\) versus \(N_{21}\) and \(N_{12}\) versus \(N_{22}\). Would 
@@ -758,7 +908,7 @@ We now compare the use of the test a presented in Section~\ref{sect.2x2} on two 
 and the second one is from~\cite{borkowski}.
 
 The data of example 1 is presented in Table~\ref{tabl.mongomrery}. 
-\begin{table}
+\begin{table}[!h]
     \centering
     \begin{tabular}{lccc}
         \toprule \\
@@ -773,53 +923,410 @@ The data of example 1 is presented in Table~\ref{tabl.mongomrery}.
     \caption{Data set from Mongomery~\cite{montgomery}, page 181}\label{tabl.mongomrery}
 \end{table} 
 
-The second data set is presented in table~\ref{tabl.borkowski}.
-\begin{table}
+The second data set is presented in table~\ref{tabl.borkowski}. This is a good example of an extreme case where ranking shows too much robustness, 
+to the point of hiding the obvious. The impact of teatment A+ compared to A- on the first factor is obvious. However, the impact when treatment B+ 
+is applied is far more important than when B- is applied. But from a ranking point of view, the stretch is the same.
+\begin{table}[!h]
     \centering
-    \begin{tabular}{lccccc}
+    \begin{tabular}{ccccccc}
         \toprule \\
-        Treatment & \multicolumn{3}{c}{Replicate} \\
-        Combinaison & I & II & III \\
-        A minus, B minus & 18.2 & 18.9 & 12.9 & 14.4 \\
-        A plus, B minus & 27.2 & 24.0 & 22.4 & 22.5 \\
-        A minus, B plus & 15.9 & 14.5 & 15.1 & 14.2 \\
-        A plus, B plus & 41.0 & 43.9 & 36.3 & 39.9 \\
+        \multicolumn{2}{c}{Treatment} & \multicolumn{3}{c}{Replicate} \\
+        F1 & F2 & I & II & III \\
+        A- & B- & 18.2 & 18.9 & 12.9 & 14.4 \\
+        A+ & B- & 27.2 & 24.0 & 22.4 & 22.5 \\
+        A- & B+ & 15.9 & 14.5 & 15.1 & 14.2 \\
+        A+ & B+ & 41.0 & 43.9 & 36.3 & 39.9 \\
         \bottomrule
     \end{tabular}
     \caption{Data set from Borkowski~\cite{borkowski}, page 40}\label{tabl.borkowski}
 \end{table} 
 
-\subsection{The \(2 \times J\) experiment}\label{sect.2xJ}
-Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( 2 \times J\) experiment. 
-There are two ways to look at the problem. The first on is rather simple. We can compute, for all \(J\) different values of 
-the second factor the Mann-Whitney statistic and perform the same trick as we did in Section~\ref{sect.2x2} and simply multiply 
-the likelihoods for each case. Under \(\mathcal{H}_0\) we compute a global estimate of \(\lambda \), which we could write as 
-\(\hat{\lambda}(u_1,u_2,\ldots,u_J)\) and all individual estimates under \(\mathcal{H}_A\): 
-\(\hat{\lambda}(u_1),\hat{\lambda}(u_2),\ldots,\hat{\lambda}(u_J)\)
-In this case, the statistic \(G\) would take the form:
-\begin{equation}
-	\begin{aligned}
-		G(u_1,u_2,\ldots,u_J) = &\sum_{j=1}^J u_j \left[ \log \left( 1- \hat{\lambda}(u_1,u_2,\ldots,u_J) \right) - 
-		\log \left( 1- \hat{\lambda}(u_j) \right) \right] \\
-		&+ \sum_{j=1}^J
-		\log \left( K_{\hat{\lambda}(u_j)} \right) - \log \left( K_{\hat{\lambda}(u_1,u_2,\ldots,u_J)} \right)
-	\end{aligned}
-\end{equation}\label{eq.G2xJ}
-This would, of course, need to generate the \(n_1m_1 \times n_2m_2 \times \cdot \times n_j m_j\) table 
-for all possible configurations.
+When looking at ranks across factor F2 we see no diffrence on the rank behaviour.
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{rrrrrr}
+    \multicolumn{6}{@{}c@{}}{\textbf{{\(2 \times 2\) ANORA, Response=Y, Fixed factor=F1, Across factor=F2}}} \\
+    \toprule
+    & \textbf{U} & \textbf{lambda} & \textbf{eta} & \textbf{\(-\log(L)\)} & \textbf{p-value} \\
+    \midrule
+    \textbf{F1 = 0} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{F1 = 1} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{Combined} & 0.0 & 1.0 & 0.0 & 2.38108e-7 & 1.0 \\
+    \bottomrule
+    \end{tabular}
+    \caption{ANORA of Borkowski data across factor F2}\label{tabl.ANORAborkowskiF2}
+\end{table} 
 
-Unfortunately, the statistic given by equation~\ref{eq.G2xJ} is not useful to treat the \(I \times J\) experiment.
-Another way of looking at the \(2 \times J\) experiment is too look at a fixed 
-value of the first factor and consider the ranking of \(J\) populations.
-Under the null hypothesis, each population has the same distribution \(f\) so that any 
-distribution of the ranks among the populations is equaly likely. The Kruskal-Wallis 
-statistic~\cite{kruskal} was designed to take this into account.
+
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{rrrrrr}
+    \multicolumn{6}{@{}c@{}}{\textbf{{\(2 \times 2\) ANORA, Response=Y, Fixed factor=F2, Across factor=F1}}} \\
+    \toprule
+    & \textbf{U} & \textbf{lambda} & \textbf{eta} & \textbf{\(-\log(L)\)} & \textbf{p-value} \\
+    \midrule
+    \textbf{F2 = 0} & 9.0 & 0.0 & 0.0804577 & 2.26078 & 0.785714 \\
+    \textbf{F2 = 1} & 0.0 & 1.0 & 0.0 & -0.0 & 0.0142857 \\
+    \textbf{Combined} & 0.0 & 0.272631 & 0.0 & 3.22503 & 0.148564 \\
+    \bottomrule
+    \end{tabular}
+    \caption{ANORA of Borkowski data across factor F1}\label{tabl.ANORAborkowskiF1}
+\end{table} 
+
+The standard ANOVA provides the following results:
+\begin{table}
+    \centering
+    \begin{tabular}{lr}
+    \toprule
+                & \multicolumn{1}{c}{Y} \\ 
+    \midrule
+    (Intercept)    &             16.100*** \\ 
+                &               (1.222) \\ 
+    F1             &              7.925*** \\ 
+                &               (1.729) \\ 
+    F2             &                -1.175 \\ 
+                &               (1.729) \\ 
+    F1 $\times$ F2 &             17.425*** \\ 
+                &               (2.445) \\ 
+    \midrule
+    $N$            &                    16 \\ 
+    $R^2$          &                 0.958 \\ 
+    \bottomrule
+    \end{tabular}
+    \caption{ANOVA of Borkowski data}\label{tabl.ANOVAborkowski}
+\end{table} 
+
+\subsection{The multivariate shifted Mann-Whitney distribution}
+We now consider the case where we have an experiments with a factor having \(I\) possible values. For each we will compute the Mann-Whitney U staistic. 
+For each case, we have \(n_i\) observations \(X_{i_1},\ldots,X{i_{n_i}}\), for a total of \(N=\sum_i n_i\) measurements. For the \(i\)-th case we 
+compute \(U_i\) which compares its \(n_i\) obeservations against the remaining \(N-n_i=m_i\) others. We therefore get a vector of random variables 
+\(\mathbf{U} = [U_1, \ldots, U_{I-1}]\), and the sum of all \(I-1\) \(U_i\)s is less or equal to \(T=({(\sum_i n_i)}^2 - \sum_i n_i) / 2\). 
+
+We have that \( U_i \in s_i = \{0,\ldots, n_i(N-n_i)\} \), so that \(mathbf{U}\) is defined on the cartesian product of those \(I\) finite sets. However, 
+since the sum of all elements of \(\mathbf{U}\) is always equal to \(T\), the distribution is degenerated. 
+We will therefor restrict our analysis to \(U_1, \ldots,U_{I-1}\), which is defined on \(\mathbf{S}\) the subset of \( s_1 \times \cdots \times s_{I-1}\) 
+with the restriction that \(\sum_{i=1}^{I-1} U_i \leq T\).
+
+We also define \(\mathbf{S}_i\) to be the subset of \(\mathbf{S}\) where \(U_i=0\).
+
+Under the hypothesis that the factor has no influence whatsoever on the probability distribution of the measurements, the distribution of 
+\(\mathbf{U}\) is similar to the Mann-Whitney distribution and requires a recursive formula to be computed. We call this distribution 
+the multivariate Mann-Whitney distribution. Hence,
+\[
+w_\mathbf{n} (u_1,\ldots,u_{I-1})  = P_{00}(U_1=u_1, \ldots,U_I=u_{I-1}) \text{ where } [u_1,\ldots,u_{I-1}] \in \mathbf{S}
+\]
+form the basis for a multivariate shifted Mann-Whitney distribution defined by:
+\[
+P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) = P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) = 
+\frac{w_{\mathbf{n}} (\mathbf{u}) }{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )} \prod_{i=1}^{I-1} 
+{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{m_i - u_i}.
+\]
+where \(m_i = n_i(N-n_i)\) is the maximum value of \(U_i\) and the parameters \(\boldsymbol{\lambda} = [\lambda_1, \ldots,\lambda_{I-1}]\) and 
+\(\boldsymbol{\eta} = [\eta_1, \ldots, \eta_{I-1}]\) have the 
+same characteristics as in the univariate case. Let 
+\[
+g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n}) = \prod_{k=1}^{I-1} {(1-\lambda_k)}^{v_k} {(1-\eta_k)}^{m_k - v_k}
+\]
+Then 
+\[
+P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{U} \right) = P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) = 
+\frac{w_{\mathbf{n}} (\mathbf{u}) }{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )} g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n})
+\]
+and the normalizing constant \(K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )\) is defined by 
+\[
+K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) = \sum_{\mathbf{v} \in \mathbf{S}} w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n})
+\]
+and
+\[
+\frac{d }{d\lambda_i} g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n}) = 
+\begin{cases}
+    0 & \text{ if } v \in S_i \\
+    \frac{-v_i}{1-\lambda_i} g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n}) & \text{ otherwise}
+\end{cases}
+\]
+The derivative of \(g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n})\) is null if \(\mathbf{v}\) is in \(S_i\) because the power over \(1-\lambda_i \) 
+is zero. Outside of \(S_i\), we see that it is a decreasing function of \(\lambda_i \), because \(g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n})\) 
+is strictly positive.
+
+So,
+\[
+\frac{d K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )}{d\lambda_i} = \sum_{v_i \in S \backslash S_i} w_{\mathbf{n}} (\mathbf{v}) 
+\frac{-v_i}{1-\lambda_i} g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n})
+\]
+\begin{equation}
+\begin{aligned}
+\frac{d P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right)}{d\lambda_i} 
+= & \frac{w_{\mathbf{n}} (\mathbf{u}) }{K_{\mathbf{n}}^2(\boldsymbol{\lambda, \eta} )} 
+\left[  \frac{d}{d\lambda_i} g(\mathbf{u}, \boldsymbol{\lambda, \eta}, \mathbf{n}) K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) - 
+ g(\mathbf{u}, \boldsymbol{\lambda, \eta}, \mathbf{n})  \frac{d}{d\lambda_i}  K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} ) \right]\\
+= & \frac{w_{\mathbf{n}} (\mathbf{u}) }{K_{\mathbf{n}}^2(\boldsymbol{\lambda, \eta} )} \left[  \frac{-u_i}{1-\lambda_i} 
+g(\mathbf{u}, \boldsymbol{\lambda, \eta}, \mathbf{n}) 
+\sum_{\mathbf{v} \in \mathbf{S}} w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n}) - \right. \\
+& \hspace{2cm} \left. g(\mathbf{u}, \boldsymbol{\lambda, \eta}, \mathbf{n}) 
+\sum_{\mathbf{v} \in \mathbf{S}\backslash \mathbf{S}_i} \frac{-v_i}{1-\lambda_i}
+w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\lambda, \eta}, \mathbf{n}) \right]
+\end{aligned}
+\end{equation}\label{eq.grossederivee}
+
+If we define \(\hat{\boldsymbol{\lambda}}\) to be the value of \(\boldsymbol{\lambda}\) where the derivative is zero, we see that the multiplying 
+factor in fron of the left bracket in equation~\ref{eq.grossederivee} is always positive, so the terms in the brackets must be null. That is after 
+simplifications:
+\[
+u_i \sum_{\mathbf{v} \in \mathbf{S}} w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n}) =
+\sum_{\mathbf{v} \in \mathbf{S}\backslash \mathbf{S}_i} v_i w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n})
+\]
+
+Dividing the sum on the left by the sum on the right, which is nothing but \(K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )\):
+\[
+u_i = \frac{\sum_{\mathbf{v} \in \mathbf{S}\backslash \mathbf{S}_i} v_i w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n})
+}{\sum_{\mathbf{v} \in \mathbf{S}} w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n})} =
+E_{\hat{\boldsymbol{\lambda}}}(U_i)
+\]
+This is the same result as above for the \(I=2\) case of Section~\ref{sect.lowshift}.
+
+We can split the sum over \(\mathbf{S}\) in two, the first part being over \(\mathbf{S}_i\) and the second over 
+\(\mathbf{S} \backslash \mathbf{S}_i \) and move the second sum to the left. We get:
+\[
+u_i \sum_{\mathbf{v} \in \mathbf{S}_i} w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n}) =
+\sum_{\mathbf{v} \in \mathbf{S}\backslash \mathbf{S}_i} (v_i-1) w_{\mathbf{n}}(\mathbf{v}) g(\mathbf{v}, \boldsymbol{\hat{\lambda}, \eta}, \mathbf{n})
+\]
+The RHS is not dependand on \(\boldsymbol{\hat{\lambda}}_i\) because the function \(g\) does not involve \(\boldsymbol{\lambda}_i\)
+over \(\mathbf{S}_i\). Again, similarly to the simpler 
+\(I=2\) case, \(\boldsymbol{\hat{\lambda}}\) is uniquely defined because the sum of the LHS is strictly decreasing.
+
+\subsection{The \(I \times 2\) experiment}\label{sect.2xJ}
+Have presented a rank based method for a \(2 \times 2 \) experiment, we now proceed with the \( I \times 2\) experiment where 
+the first factor takes \(I\) possible values while the second has 2 cases. For each \(I\) cases we have 
+\(n_i\) and \(m_i\) observations \(X_{ijk}\) where \(i=1,\ldots,I\), \(j=1,2\) and \(k=1,\ldots,n_{ij}\). 
+
+There are two ways to look at the problem. The first one is rather simple. We can divide the experiment into \(J\) experiments 
+with two possible outcome. In this case we have \(J\) parameters \(\lambda_1,\ldots,\lambda_J\) which, under the null hypothesis, 
+are the same. Since they are independant, we can add the log-likelihood ratios of equation~\ref{eq.loglikelihoodratio} for each of the \(J\) cases and reject 
+the null hypothesis when this is too large. The distribution of this new statistic is the product of the individual probabilities and an 
+rejection region can easily be found in a now \(n_1\times m_1 \times \dots, n_J \times m_J\) dimentional table.
+
+So, we will, firstly, devine a distribution for the \(U\) statistic in the \(J\) groups case, as we did for only two groups. We will 
+then parametrize the distribution in a similar fashion with a low and a high shift parameter for the \(U\) statistic of \(J-1\) of 
+the groups.
+
+Under the null hypothesis that observations of all \(J\) goups have the same distribution, the resulting distribution of the sum of 
+ranks is similar to the Mann-Whitney distribution and has been used for the Kruskal-Wallis statistic~\cite{kruskal},~\cite{kruskal2}. So, we ranks all observations in 
+the \(J\) groups and compute the sum of the ranks minus \(n_j(n_j-1)\), yielding to \(J\) Mann-Whitney statistics
+\(\mathbf{U} = [U_1,U_2,\ldots,U_{K}]\). The observed values of \(\mathbf{U}\) will be noted \(\mathbf{u} = [u_1,\ldots,u_{K}]\). 
+
+Under the null hypothesis:
+\[
+P_{\boldsymbol{0 0}} (\mathbf{U} = \mathbf{u}) = P_{\boldsymbol{0 0}} (\mathbf{u}) = w(\mathbf{u}) = w([u_1,\ldots,u_{K}])
+\]
+where the probabilities \(w(\mathbf{u})\) can be computed using recursive formula such as those provided by~\cite{vandeWiel} 
+\[
+H_{\bar{S}_{\bar{u}}}(\bar{x}) = \sum_{j \in D:u_j>0} H_{\bar{S}_{\epsilon(\bar{u},j)}}(\bar{x}) x_j^{a(u_1+u_j)}
+\]
+or by~\cite{mayer}, as a special case with \(J=3\):
+\[
+\begin{aligned}
+(r_1,r_2,r_3)W(n_1,n_2,n_3) =& (r_1-N,r_2,r_3)W(n_1-1,n_2,n_3) \\
+& + (r_1,r_2-N,r_3)W(n_1,n_2-1,n_3) + (r_1,r_2,r_3-N)W(n_1,n_2,n_3-1) \\
+(r_1,\ldots,r_I)W(n_1,\ldots,n_I) =& \sum_{i=1}^I (r_1,\ldots,r_i-N,\ldots,r_I)W(n_1,\ldots,n_i-1,\ldots,n_I)
+\end{aligned}
+\]
+
+Again, we assume that the distribution of \(\mathbf{U}\) is given by:
+\begin{equation}
+P_{\boldsymbol{\lambda, \eta}} \left( \mathbf{u} \right) = \frac{w(\mathbf{u}) }{K_{\mathbf{n}}(\boldsymbol{\lambda, \eta} )} \prod_{i=1}^{I-1} 
+{(1-\lambda_i)}^{u_i} {(1-\eta_i)}^{n_i (N-n_i) - u_i}
+\label{eq.prob1XJ}
+\end{equation}
+The last group is simply ignored in equation~\ref{eq.prob1XJ} as in the \(2 \times 2 \) case because it provide no additional information.
+
+We seek the maximum likelihood estimator for \([\mathbf{\lambda}] = [\lambda_1, \ldots,\lambda_{J-1}]\) and \([\mathbf{\eta}] = [\eta_1, \ldots, \eta_{J-1}]\).
+The logarithm of the probability given by~\ref{eq.prob1XJ} is the sum of the logarithms for each of the 
+\(J-1\) and hence has the same properties with regard to existance and uniqueness of the 
+solution.
+
+Testing the hypothesis of no interactions between two factors in a \(2 \times J\) experiment is then similar to the simpler case. In 
+this case we have two values for the first factor and \(J\) for the second. For each value of the first factor we can compute an 
+independant estimation of the parameters, corresponding to \(\mathcal{H}_A\). Then a joined estimation for both case simultineously 
+for \(\mathcal{H}_0\).
+and the logarithm of the maximum likelihood is given by:
+\[
+\log \left( P_{\boldsymbol{\lambda \eta}} \left( \mathbf{U} = \mathbf{u} \right) \right) = \log (w(\mathbf{u})) +
+    \sum_{j=1}^{J-1} {u_j}\log(1-\lambda_j) + ({n_j m_j - u_j})\log(1-\eta_j)
+\]
+
+It follows readily from a result in~\cite{kruskal2} that the distribution of the \(J\)-dimensional vector made of the following random variables
+\[
+Z_i = \sqrt{12} \, \frac{U_i - n_i (N-n_i)/2}{N^{3/2}} 
+\]
+can be approximated by a multivariate normal distribution of zero mean and covariance matrix whose \(i,j\) entry is equal to 
+\(\delta_{ij} n_i/N - (n_i n_j)/N^2\).
 
 \subsection{The \(I \times J\) experiment}\label{sect.IxJ}
+
 
 \section{Examples of use and comparison with other methods}\label{sect.examples}
 
 \section{Conclusions}\label{sect.conclusion}
+
+\appendix
+\section{Simulation comparaisons}
+
+
+The same simulations were also run for two logistic distributions. As one can see, the impact of 
+the mean difference is felt more slowly.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist0.0.png}
+        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-0.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.0.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.5.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogistic}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist0.0_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-0.5_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.0_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Logist0.0_vs_Logist-1.5_unbiaised.png}
+        \caption{\(L(0.0,1)\) vs \(L(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two logistic distributions with different mean}\label{fig.simulationsLogisticunbiaised}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel0.0.png}
+        \caption{\(G(0.0,1)\) vs \(G(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-0.5.png}
+        \caption{\(G(0.0,1)\) vs \(G(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.0.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.5.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Gumbel distributions with different mean}\label{fig.simulationsgumbel}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel0.0_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(0.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-0.5_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.0_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Gumbel0.0_vs_Gumbel-1.5_unbiaised.png}
+        \caption{\(G(0.0,1)\) vs \(G(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Gumbel (Laplace or double exponential) distributions with different mean}\label{fig.simulationsgumbelunbiaised}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy0.0.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-0.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.0.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.5.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchy}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy0.0_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-0.5_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-0.5,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.0_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.0,1)\)}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.43\textwidth}
+        \centering
+		\includegraphics[width=0.92\textwidth]{histogram_Cauchy0.0_vs_Cauchy-1.5_unbiaised.png}
+        \caption{\(C(0.0,1)\) vs \(C(-1.5,1)\)}
+    \end{subfigure}
+    \caption{Simulation of \(U\) for two Cauchy distributions with different mean}\label{fig.simulationsCauchyunbiaised}
+\end{figure}
+
 
 \bibliography{ReferencesDenys}{}
 \bibliographystyle{plainurl}

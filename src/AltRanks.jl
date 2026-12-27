@@ -304,6 +304,9 @@ end
 Base.show(io::IO, swil::uniSMW) = prtuniSMW(io, swil)
 
 export graphique!
+"""
+	function graphique!(swil::uniSMW, couleur:: Symbol)
+"""
 function graphique!(swil::uniSMW, couleur:: Symbol)
 	origine = range(minimum(swil), step=1, stop=maximum(swil))
 	abcisse = zeros(Float64, length(origine))
@@ -573,6 +576,9 @@ struct multiMW <: DiscreteMultivariateDistribution
 end
 
 export multiSMW
+"""
+	struct multiSMW <: DiscreteMultivariateDistribution
+"""
 struct multiSMW <: DiscreteMultivariateDistribution
 	n::Vector{Int64}
 	pdf::Array{Float64}
@@ -1177,7 +1183,10 @@ end
 # Approximate estimation 
 #
 
-export approxlikelihoodestimate
+export approxestimate
+"""
+	function approxestimate(n::Int, m::Int, U::Int)
+"""
 function approxestimate(n::Int, m::Int, U::Int)
 	param = [0.0, 0.0]
 	denominator = n*m*(n+m+1)
@@ -1197,7 +1206,7 @@ function approxestimate(wil::uniMW, U::Int)
 	return approxestimate(wil.n, wil.m, U)
 end
 
-export alllikelihoodestimate
+export allestimate
 """
 	function allestimate(wil::uniMW)
 
