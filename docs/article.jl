@@ -4,10 +4,10 @@ using Combinatorics, NamedArrays, FreqTables, Plots, Optim, Latexify, LaTeXStrin
 
 n = [3,4,3]
 r = [15, 32, 8]
-KWrecur(r,n)
+multiMWrecur(r,n)
 n = [3,4,3]
 r = [10, 26, 19]
-W = KruskalWallis3(n);
+W = multiMW(n);
 
 n = 6
 m = 7
