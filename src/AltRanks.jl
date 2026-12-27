@@ -338,13 +338,13 @@ function Distributions.pdf(swil::Union{uniMW, uniSMW})::Vector{Float64}
 	return w
 end
 
-function likepdf(param::Vector{Float64}, wil::uniMW, k::Int)
+function negpdf(param::Vector{Float64}, wil::uniMW, u::Int)
 	swil = uniSMW(wil, param)
-	value = -Distributions.pdf(swil, k)
+	value = -Distributions.pdf(swil, u)
 	return value
 end
 
-function likepdf(param::Vector{Float64}, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
+function negpdf(param::Vector{Float64}, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
 	swil1 = uniSMW(wil1, param)
 	swil2 = uniSMW(wil2, param)
 	value = -(Distributions.pdf(swil1, k1) * Distributions.pdf(swil2, k2))
@@ -653,7 +653,7 @@ function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, pdf::
 	for j in 1:length(pdf)
 		coord = collect(Tuple(CartesianIndices(pdf)[j])) 
 		#coord = coord .- 1 # shift to 0 based values (again!)
-		for i in 1:(I-1) 
+		for i in 1:I
 			max = n[i] * (N - n[i]) # the equivalent of n*m for the one dimensional case.
 			pdf[coord...] = pdf[coord...] * (1.0 - lambda_eta[i][1])^(coord[i]-1) * (1.0 - lambda_eta[i][2])^(max - coord[i] + 1)
 		end
@@ -667,15 +667,24 @@ function shiftMWpdf!(n::Vector{Int64}, lambda_eta::Array{Vector{Float64}}, pdf::
 	return K
 end
 
-function Distributions.length(d::multiMW)::Int
+function Base.minimum(mwil::Union{multiMW, multiSMW}, i::Int)::Int
+	return 0
+end
+
+function Base.maximum(mwil::Union{multiMW, multiSMW}, i::Int)::Int
+	N = sum(mwil.n)
+	return(mwil.n[i]*(N-mwil.n[i]))
+end
+
+function Distributions.length(d::Union{multiMW, multiSMW})::Int
 	return size(d.n)[1]
 end
 
-function Distributions.size(d::multiMW)::Int
+function Distributions.size(d::Union{multiMW, multiSMW})::Int
 	return (size(d.n)[1],)
 end
 
-function Distributions.eltype(d::multiMW)::Int
+function Distributions.eltype(d::Union{multiMW, multiSMW})::Int
 	return (eltype(d.n))
 end
 
@@ -687,6 +696,18 @@ function Distributions.mean(d::multiMW)::Vector{Float64}
 	return moyenne
 end
 
+function Distributions.mean(d::multiSMW)::Vector{Float64}
+	I = size(d.n)[1]
+	mu = zeros(Float64, I)
+	for j in 1:length(d.pdf)
+		coord = collect(Tuple(CartesianIndices(d.pdf)[j])) 
+		for i1 in 1:I
+			mu[i1] += (coord[i1]-1) * pdf[coord...]
+		end
+	end
+	return mu
+end
+
 function Distributions.var(d::multiMW)::Vector{Float64}
 	n2 = Float64.(d.n)
 	N = sum(n2)
@@ -695,33 +716,67 @@ function Distributions.var(d::multiMW)::Vector{Float64}
 	return variance
 end
 
-function Distributions.std(d::multiMW)::Vector{Float64}
-	n2 = Float64.(d.n)
-	N = sum(n2)
-	m = N .- Float64.(n2)
-	variance = (n2 .*m) .* (n2 .+ m .+ 1) ./ 12
+function Distributions.var(d::multiSMW)::Vector{Float64}
+	I = size(d.n)[1]
+	variance = zeros(Float64, I)
+	for j in 1:length(d.pdf)
+		coord = collect(Tuple(CartesianIndices(d.pdf)[j])) 
+		for i in 1:I
+			mu[i] += (coord[i]-1) * pdf[coord...]
+		end
+	end
+	mu = mean(d)
+	for i in 1:I
+		variance[i] += (mu[i] * mu[i])
+	end
+	return variance
+end
+
+function Distributions.std(d::Union{multiMW, multiSMW})::Vector{Float64}
+	variance = var(d)
 	standarddeviation = sqrt.(variance)
 	return standarddeviation
 end
 
-function Distributions.cov(d::multiMW)::Array{Float64}
-	sigma = zeros(Float64, size(d.n)[1], size(d.n)[1])
+function Distributions.cov(d::Union{multiMW, multiSMW})::Array{Float64}
+	I = size(d.n)[1]
+	sigma = zeros(Float64, I, I)
+	for j in 1:length(d.pdf)
+		coord = collect(Tuple(CartesianIndices(d.pdf)[j])) 
+		for i1 in 1:I
+			for i2 in 1:I
+				sigma[i1,i2] += (coord[i1]-1) * (coord[i2]-1) * pdf[coord...]
+			end
+		end
+	end
+	mu = mean(d)
+	for i1 in 1:I
+		for i2 in 1:I
+			sigma[i1,i2] -= (mu[i1] * mu[i2])
+		end
+	end
 	return sigma
 end
 
-function Distributions.cor(d::multiMW)::Array{Float64}
+function Distributions.cor(d::Union{multiMW, multiSMW})::Array{Float64}
+	I = size(d.n)[1]
 	sigma = cov(d)
+	standard = std(d)
+	for i1 in 1:I
+		for i2 in 1:I
+			sigma[i1,i2] /= (standard[i1] * standard[i2])
+		end
+	end
 	return sigma
 end
 
-function Distributions.entropy(d::multiMW)
-	sigma = cov(d)
-	return sigma
-end
-
-function Distributions.entropy(d::multiMW, base::Real)
-	sigma = cov(d)
-	return sigma
+function Distributions.entropy(d::Union{multiMW, multiSMW})
+	entropy = 0.0
+	descartes = CartesianIndices(d.pdf)
+	for j in 1:length(d.pdf)
+		entropy -= descartes[j] * log(descartes[j])
+	end
+	return entropy
 end
 
 function Distributions.insupport(d::Union{multiMW,multiSMW}, x::AbstractArray)::Bool
@@ -959,6 +1014,11 @@ function multiMWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64 # en fait c'est
 	return total
 end
 
+#
+# Parameter estimation for shifted uniSMW
+#
+
+#=
 function slikelihood(param::Vector{Float64}, wil::uniMW, k::Integer)::Float64
 	swil = uniSMW(wil, param)
 	return(Distributions.pdf(swil, k))
@@ -979,8 +1039,9 @@ function someslikelihood(wil::uniMW, k::Integer, nb_step::Integer)
 	end
 	return(lambdas, likelihoods)
 end
+=#
 
-function oneparamlikelihood(zeta::Float64, wil::uniMW, k::Int)
+function altpdf(zeta::Float64, wil::uniMW, u::Int)
 	if abs(zeta) > LIMITETHRESHOLD
 		return LIMITE
 	end
@@ -990,10 +1051,10 @@ function oneparamlikelihood(zeta::Float64, wil::uniMW, k::Int)
 	else
 		param[1] = zeta
 	end
-	return (likepdf(param, wil, k))
+	return (negpdf(param, wil, u))
 end
 
-function oneparamlikelihood(zeta::Float64, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
+function altpdf(zeta::Float64, wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
 	if abs(zeta) > LIMITETHRESHOLD
 		return LIMITE
 	end
@@ -1003,12 +1064,12 @@ function oneparamlikelihood(zeta::Float64, wil1::uniMW, k1::Int, wil2::uniMW, k2
 	else
 		param[1] = zeta
 	end
-	return (likepdf(param, wil1, k1, wil2, k2))
+	return (negpdf(param, wil1, k1, wil2, k2))
 end
 
-export likelihoodestimate
+export estimate
 """
-	function likelihoodestimate(n::Int, m::Int, k::Int)
+	function estimate(n::Int, m::Int, U::Int)
 
 This method will return a vector of two Float64 numbers containing the maximum likelihood 
 estimated values of the shift parameters for two set of ranked observations with size 'n' and 'm' 
@@ -1017,27 +1078,27 @@ with those estimates can then be computed using the parameters.
 
 Usage:
 
-	param = likelihoodestimate(n, m, k)
+	param = estimate(n, m, u)
 	swil = uniSMW(n, m, param)
-	likelihood = pdf(swil, k)
+	likelihood = pdf(swil, u)
 
-	function likelihoodestimate(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
+	function estimate(n1::Int, m1::Int, u1::Int, n2::Int, m2::Int, u2::Int)
 
 Returns the joint maximum likelihood estimator of two shifted uniMW distributions when the observed values 
 are k1 and k2. n1 and m1 are the parameter of the first distribution while n2, m2 are those of the 
 second distribution. It retruns a vector of two parameters: [λ, η]
 
-	function likelihoodestimate(wil1::uniMW, k1::Int, wil2::uniMW, k2::Int)
+	function estimate(wil1::uniMW, u1::Int, wil2::uniMW, u2::Int)
 
 Same as the first use but two uniMW distributions are passed as arguments instead of n1,m1,n2,m2. This
 is a bit faster since the uniMW distributions do not have to be generated as in the first method.
 """
-function likelihoodestimate(n::Int, m::Int, U::Int)
+function estimate(n::Int, m::Int, U::Int)
 	wil = uniMW(n, m)
-	likelihoodestimate(wil, U)
+	estimate(wil, U)
 end
 
-function likelihoodestimate(wil::uniMW, U::Int)
+function estimate(wil::uniMW, U::Int)
 	param = [0.0, 0.0]
 	if U == 0
 		param = [LIMITE, 0.0]
@@ -1048,7 +1109,7 @@ function likelihoodestimate(wil::uniMW, U::Int)
 		return(param)
 	end
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil, U), -LIMITE , LIMITE) 
+	res = optimize(zeta -> altpdf(zeta, wil, U), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -1070,26 +1131,26 @@ function likelihoodestimate(wil::uniMW, U::Int)
 	return(param)
 end
 
-function likelihoodestimate(wil::uniMW, Us::Vector{Int})
+function estimate(wil::uniMW, Us::Vector{Int})
 	params = Matrix{Float64}(undef, size(Us)[1], 2)
 	i = 1
 	for U in Us
-		param = likelihoodestimate(wil, U)
+		param = estimate(wil, U)
 		params[i,1] = param[1]
 		params[i,2] = param[2]
 	end
 	return params
 end
 
-function likelihoodestimate(n1::Int, m1::Int, U1::Int, n2::Int, m2::Int, U2::Int)
+function estimate(n1::Int, m1::Int, U1::Int, n2::Int, m2::Int, U2::Int)
 	wil1 = uniMW(n1, m1)
 	wil2 = uniMW(n2, m2)
-	return likelihoodestimate(wil1, U1, wil2, U2)
+	return estimate(wil1, U1, wil2, U2)
 end
 
-function likelihoodestimate(wil1::uniMW, U1::Int, wil2::uniMW, U2::Int)
+function estimate(wil1::uniMW, U1::Int, wil2::uniMW, U2::Int)
 	zeta = 0.0
-	res = optimize(zeta -> oneparamlikelihood(zeta, wil1, U1, wil2, U2), -LIMITE , LIMITE) 
+	res = optimize(zeta -> altpdf(zeta, wil1, U1, wil2, U2), -LIMITE , LIMITE) 
 	if (abs(res.minimizer) < 0.00000001)
 		zeta = 0.0
 	else
@@ -1112,8 +1173,12 @@ function likelihoodestimate(wil1::uniMW, U1::Int, wil2::uniMW, U2::Int)
 	return(param)
 end
 
+#
+# Approximate estimation 
+#
+
 export approxlikelihoodestimate
-function approxlikelihoodestimate(n::Int, m::Int, U::Int)
+function approxestimate(n::Int, m::Int, U::Int)
 	param = [0.0, 0.0]
 	denominator = n*m*(n+m+1)
 	if U < n*m/2.0
@@ -1128,22 +1193,22 @@ function approxlikelihoodestimate(n::Int, m::Int, U::Int)
 	return param
 end
 
-function approxlikelihoodestimate(wil::uniMW, U::Int)
-	return approxlikelihoodestimate(wil.n, wil.m, U)
+function approxestimate(wil::uniMW, U::Int)
+	return approxestimate(wil.n, wil.m, U)
 end
 
 export alllikelihoodestimate
 """
-	function alllikelihoodestimate(wil::uniMW)
+	function allestimate(wil::uniMW)
 
 Will compute the complete table of likelihood estimates based on the 
 provided Wilcoxon distribution. 
 Returns a (nm+1) X 4 array with columns U, λ, η and P(U)
 """
-function alllikelihoodestimate(wil::uniMW)
+function allestimate(wil::uniMW)
 	params = Matrix{Float64}(undef, maximum(wil)-minimum(wil)+1, 4)
 	for U in minimum(wil):maximum(wil)
-		parametres = likelihoodestimate(wil, U)
+		parametres = estimate(wil, U)
     	parametres[1] = round(parametres[1], sigdigits=5)
     	parametres[2] = round(parametres[2], sigdigits=5)
     	params[U + 1, 1] = Float64(U)
@@ -1164,7 +1229,7 @@ The table of all estimated values is created and then the expected value is comp
 lambda.
 """
 function lambdaexpected(lambda::Float64, wil::uniMW)
-	table = alllikelihoodestimate(wil)
+	table = allestimate(wil)
 	assumedrealparam = [lambda, 0.0]
 	expectedparam = [ 0.0, 0.0]
 	swil = uniSMW(wil, assumedrealparam)
@@ -1175,12 +1240,10 @@ function lambdaexpected(lambda::Float64, wil::uniMW)
 	return expectedparam
 end
 
-#function expectedminus(lambda::Float64, wil::uniMW)
-#	expected
-#find_zero(paramexpected, (0.0,  1.0))
 #
-# On va faire 4 fonctions: 1-ANORA2x2, 2-extractANORA2x2, 3-calculANORA2x2 et 4-presentANORA2x2.
+# Hypothesis testing for 2x2 design
 #
+
 export ANORA2x2
 """
 	function ANORA2x2(n1::Int, m1::Int, k1::Int, n2::Int, m2::Int, k2::Int)
@@ -1231,16 +1294,16 @@ end
 
 function calculANORA2x2(rankinfo::NamedTuple)
 	willy1 = uniMW(rankinfo.n1, rankinfo.m1)
-	parametres1 = likelihoodestimate(willy1, rankinfo.u1)
+	parametres1 = estimate(willy1, rankinfo.u1)
 	swilly1 = uniSMW(willy1, parametres1)
 	like1 = pdf(swilly1, rankinfo.u1)
 	p_value1 = twosideduniMW(willy1, rankinfo.u1)
 	willy2 = uniMW(rankinfo.n2, rankinfo.m2)
-	parametres2 = likelihoodestimate(willy2, rankinfo.u2)
+	parametres2 = estimate(willy2, rankinfo.u2)
 	swilly2 = uniSMW(willy2, parametres2)
 	like2 = pdf(swilly2, rankinfo.u2)
 	p_value2 = twosideduniMW(willy2, rankinfo.u2)
-	parametresc = likelihoodestimate(willy1, rankinfo.u1, willy2, rankinfo.u2)
+	parametresc = estimate(willy1, rankinfo.u1, willy2, rankinfo.u2)
 	loglikeli, probloglikeli = analyseANORA2x2(rankinfo.n1, rankinfo.m1, rankinfo.n2, rankinfo.m2, like1, like2, parametresc)
 	minuslogratio = loglikeli[rankinfo.u2+1, rankinfo.u1+1]
 	p_valuec = 0.0
@@ -1322,6 +1385,152 @@ function twosideduniMW(will::uniMW, u::Int)::Float64
 	end
 	return pvalue
 end
+
+#
+# Parameter estimation for multiSMW 
+#
+
+function negpdf(params::Array{Vector{Float64}}, wil::multiMW, u::Vector{Int})
+	smwil = multiSMW(wil, params)
+	value = -Distributions.pdf(smwil, u)
+	return value
+end
+
+function negpdf(params::Array{Vector{Float64}}, mwil1::multiMW, u1::Vector{Int}, mwil2::multiMW, u2::Vector{Int})
+	smwil1 = multiSMW(mwil1, params)
+	smwil2 = multiSMW(mwil2, params)
+	value = -(Distributions.pdf(smwil1, u1) * Distributions.pdf(smwil2, u2))
+	return value
+end
+
+function altpdf(zeta::Vector{Float64}, mwil::multiMW, u::Vector{Int})
+	if sum(abs.(zeta) .> LIMITETHRESHOLD) != 0
+		return LIMITE
+	end
+	params = Array{Vector{Float64}}(undef, size(zeta)[1])
+	for i in 1:size(zeta)[1] 
+		params[i] = zeros(Float64, 2) 
+		if zeta[i] < 0 
+			parms[i][2] = -zeta
+		else
+			params[i][1] = zeta
+		end
+	end
+	return (negpdf(param, mwil, u))
+end
+
+function altpdf(zeta::Vector{Float64}, mwil1::multiMW, u1::Vector{Int}, mwil2::multiMW, u2::Vector{Int})
+	if sum(abs.(zeta) .> LIMITETHRESHOLD) != 0
+		return LIMITE
+	end
+	params = Array{Vector{Float64}}(undef, size(zeta)[1])
+	for i in 1:size(zeta)[1] 
+		params[i] = zeros(Float64, 2) 
+		if zeta[i] < 0 
+			parms[i][2] = -zeta
+		else
+			params[i][1] = zeta
+		end
+	end
+	return (negpdf(params, mwil1, u1, mwil2, u2))
+end
+
+function estimate(n::Vector{Int}, u::Vector{Int}, exact::Bool)
+	mwil = multiMW(n, exact)
+	estimate(mwil, u)
+end
+
+function estimate(mwil::multiMW, u::Vector{Int})
+	params = Array{Vector{Float64}}(undef, size(zeta)[1])
+	for i in 1:size(u)[1] 
+		params[i] = zeros(Float64, 2) 
+		if u[i] == 0
+			params[i] = [LIMITE, 0.0]
+		else
+			if u[i] == maximum(mwil, i)
+				params[i] = [0.0, LIMITE]
+			end
+		end
+	end
+	zeta = zeros(Float64, size(mwil.n)[1]-1)
+	initial_x = zero(Float64, size(zeta)[1])
+	lower = zero(Float64, size(zeta)[1])
+	upper = zero(Float64, size(zeta)[1])
+	for i in 1:size(zeta)[1]
+		initial_x[i] = 0.0
+		lower[i] = -LIMITE
+		upper[i] = LIMITE
+	end
+	optimize(f, lower, upper, initial_x, NelderMead())
+	for i in 1:size(res.minimizer)[1]
+		if (abs(res.minimizer[i]) < 0.00000001)
+			zeta[i] = 0.0
+		else
+			zeta[i] = res.minimizer[i]
+		end
+		if zeta[i] < 0.0
+			if zeta[i] < -LIMITETHRESHOLD
+				params[i][2] = LIMITE
+			else
+				params[i][2] = - zeta[i]
+			end
+		else
+			if zeta[i] > LIMITETHRESHOLD
+				params[i][1] = LIMITE
+			else
+				params[i][1] = zeta[i]
+			end
+		end
+	end
+	return(params)
+end
+#=
+function estimate(wil::uniMW, Us::Vector{Int})
+	params = Matrix{Float64}(undef, size(Us)[1], 2)
+	i = 1
+	for U in Us
+		param = estimate(wil, U)
+		params[i,1] = param[1]
+		params[i,2] = param[2]
+	end
+	return params
+end
+
+function estimate(n1::Int, m1::Int, U1::Int, n2::Int, m2::Int, U2::Int)
+	wil1 = uniMW(n1, m1)
+	wil2 = uniMW(n2, m2)
+	return estimate(wil1, U1, wil2, U2)
+end
+
+function estimate(wil1::uniMW, U1::Int, wil2::uniMW, U2::Int)
+	zeta = 0.0
+	res = optimize(zeta -> altpdf(zeta, wil1, U1, wil2, U2), -LIMITE , LIMITE) 
+	if (abs(res.minimizer) < 0.00000001)
+		zeta = 0.0
+	else
+		zeta = res.minimizer
+	end
+	param = [0.0, 0.0]
+	if zeta < 0.0
+		if zeta < -LIMITETHRESHOLD
+			param[2] = LIMITE
+		else
+			param[2] = - zeta
+		end
+	else
+		if zeta > LIMITETHRESHOLD
+			param[1] = LIMITE
+		else
+			param[1] = zeta
+		end
+	end
+	return(param)
+end
+=#
+
+#
+# Simulation functions
+#
 
 export simulranks
 """

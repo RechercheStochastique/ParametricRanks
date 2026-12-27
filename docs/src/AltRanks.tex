@@ -44,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-We propose a method, based on ranks to perform hypothesis testing of factorial models with more than one factor.
+We propose a method, based on ranks to perform hypothesis testing of \(I\times J\) factorial models.
 \end{abstract}
 
 \keywords{Factorial model, ANOVA, ranks, nonparametric, parameter estimation, hypothesis testing, maximum likelihood ratio test.}
@@ -63,16 +63,16 @@ so-called ``null hypothesis'', noted \(\mathcal{H}_0\) that some parameters of t
 One of the main reason for the success of ANOVA is the natural way that variance is
 decomposed into the effect of the factors and the remaining variance left once the impact of model is removed. The formula make sense event before 
 probabilities are considered. As a matter of fact, one could argue that the ANOVA table can be explained and justified almost entirely without considering 
-probabilities. These are only needed at the end to compute the p-value, providing a maximum value over which there is an agreement that the null
+probabilities. These are only needed at the end to compute the so-called p-value, providing a maximum value over which there is an agreement that the null
 hypothesis of not significant parameters,should be rejected. The assumption of a normally distributed independant random noise with constant 
-variance is only needed then to provide a limit that makes sense.
+variance is only needed to provide an acceptation/rejection threshold that makes sense.
 
 Issues with ANOVA are well known since it has been studied extensively in the past to validate, or not, its power. One of the main weakness is its lack of 
 robustness raising concerns about the p-value for small samples or with random errors having distribution very dissimilar to the Gauss-Laplace equation.
-The introduction of rank based tests of hypothesis was mainly drived by the need to find an alternative not suffering the same shortcommings. 
+The introduction of rank based tests of hypothesis was mainly drived by the need to find a alternatives not requiring this assumption. 
 Unfortunately is has proven difficult to generelize ranks based statistics for factorial experients of more than one factor. The Kruskal-Wallis statistics
-has remained the limits so far given that the behaviour of the ranks when comparing populations influenced by two or more 
-factors does not have a simple distribution even under the null hypothesis. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
+has remained the limits so far. The behaviour of the ranks, when comparing two or more populations tha do have exactly the same distribution,
+is complex and will depend on the differences. Textbooks on rank based statistics~\cite{lehmannranks},~\cite{kolassa} 
 will discuss the correlation Spearman coefficient, Kendall's \(\tau \) or regression analysis. However, the full potential of ANOVA to treat 
 experiments with an arbitrary number of factors has not been matched by a similar rank based methodology. Alternative approaches have been proposed, 
 such as the rank transform method~\cite{conover} or the aligned rank transform method~\cite{mansouri}.
