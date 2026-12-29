@@ -959,6 +959,54 @@ function approxmultiMWpdf(n::Vector{Int64})
 	return W
 end
 
+function approxmultiMWpdf2(n::Vector{Int64})
+	Ustat, min, max, A = prepareMWpdf(n)
+	I = size(n)[1]
+	N = sum(n)
+	N2 = sum(n .* n)
+	v = n[1:I-1] ./ N
+	average = Vector{Float64}(undef, I-1)
+	stddev = Vector{Float64}(undef, I-1)
+	for i in 1:I-1
+		average[i] = Float64(n[i]*m[i]/2)
+		stddev[i] = sqrt(Float64(n[i]*m[i](n[i]+m[i]+1)/12))
+	end
+	covnormal = (Diagonal(v) - v*transpose(v)) .* sqrt(N^3/12)
+	chol = cholesky(covnormal)
+	W = vector{uniMW}(undef, I-1)
+	for i in 1:I-1
+		W[i] = uniMW(n[i], m[i])
+	end
+	D = Vector{Float64}(undef, I-1)
+	E = Vector{Float64}(undef, I-1)
+	F = Vector{Int64}(undef, I-1)
+	probac = 0.0
+	for j in 1:length(A)
+		coord = collect(Tuple(CartesianIndices(A)[j])) 
+		probac = 0.0
+		for i in 1:I-1
+			probac *= pdf(W[i], coord[i])
+		end
+		for i in 1:I-1
+			D[i] = (Float64(coord[i]) - average[i]) / stddev[i]
+		end
+		for i1 in 1:I-1
+			E[i1] = 0.0
+			for i2 in 1:I-1
+				E[i1] += D[i2] * chol[i1,i2]
+			end
+		end
+		for i in 1:I-1
+			D[i] = average[i] + (E[i] * stddev[i])
+		end
+		for i in 1:I-1
+			F[i] = Int64(round(D[i]))
+		end
+		A[F...] +=probac
+	end
+	return A
+end
+
 export multiMWrecur
 """
 	function multiMWrecur(r::Vector{Int64}, n::Vector{Int64})::Int64
